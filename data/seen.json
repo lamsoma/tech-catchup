@@ -1,1 +1,134 @@
-[]
+[
+  {
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://huggingface.co/blog/training-swarms-part-2",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://zenn.dev/moshjp/articles/b1f28ceda6ca48",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://huggingface.co/blog/hf-s3ream",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://zenn.dev/ai_mv_generator/articles/3d2a2c4010d9cb",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://zenn.dev/haru0515/articles/c1c9e06ec20d2b",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.16781",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://openai.com/index/investing-in-san-francisco-housing",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://huggingface.co/blog/allenai/google-cloud-neurips",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://zenn.dev/heki1224/articles/deepseek-harness-deepinfra",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://zenn.dev/hiouchiy/articles/8edf2bc5158414",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.14442",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://openai.com/index/honoring-human-rights-defenders",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://huggingface.co/blog/qvac/transcribepsy2",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://zenn.dev/penguin_2026/articles/506019c8f743ec",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.17326",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://openai.com/policies/au-privacy-information",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://huggingface.co/blog/phonon-15-languages",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://zenn.dev/beyond_fuji/articles/56905c09e5aa1a",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://zenn.dev/naokirin/articles/b85e77a49dec60",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.15297",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://huggingface.co/blog/color-speech",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://zenn.dev/riku546/articles/876a71daf4f943",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.17322",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.17312",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://zenn.dev/taskobo/articles/ffe86afe9957e2",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://zenn.dev/zundamon_tools/articles/herdr-app-cmd-click-open-file",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "url": "https://openai.com/index/vulnerability-response-with-ai",
+    "seen_at": "2026-12-13T07:39:00+09:00"
+  }
+]
