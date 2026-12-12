@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+_site/
+.issue_result.json
+data/*.tmp

@@ -1,0 +1,160 @@
+# 📡 Tech Catchup Dashboard
+
+GitHub Pages + GitHub Actions + GitHub Issues で動く、個人用の技術キャッチアップ＆読書メモのダッシュボードです。サーバー不要・無料枠だけで運用できます。
+
+| タブ | データ | 更新方法 |
+|---|---|---|
+| **Today's Feed** | `data/feeds.json` | 毎朝 7:00 JST に arXiv (cs.CL / cs.AI)・Zenn・AWS What's New から新着を取得し、Gemini で要約 |
+| **My Stock** | `data/stocks.json` | `stock` ラベル付き Issue に URL を書く → 本文を取得して要約・タグ付け |
+| **Reading Notes** | `data/books.json` | `book` ラベル付き Issue に学びを箇条書き → 整形して保存 |
+
+```
+.
+├── index.html / assets/        フロントエンド（ビルド不要の静的 HTML/CSS/JS）
+├── data/                       JSON データ（Actions が自動コミット）
+├── scripts/
+│   ├── common.py               JSON入出力・Gemini 呼び出し（共通）
+│   ├── fetch_feeds.py          新着収集 → 要約 → feeds.json
+│   └── process_issue.py        Issue → stocks.json / books.json、コメント＆クローズ
+└── .github/
+    ├── workflows/
+    │   ├── daily_fetch.yml     毎朝の収集 → コミット → デプロイ
+    │   ├── issue_trigger.yml   Issue のラベル付与 → 保存 → コミット → クローズ → デプロイ
+    │   └── deploy.yml          GitHub Pages へのデプロイ（上2つからも呼ばれる）
+    └── ISSUE_TEMPLATE/         Stock / Book 用 Issue フォーム
+```
+
+---
+
+## セットアップ
+
+### 1. リポジトリを作成して push
+
+GitHub で空のリポジトリ（例: `tech-catchup`）を作成し、このフォルダを push します。
+
+```powershell
+cd tech-catchup-dashboard
+git init -b main
+git add .
+git commit -m "init: tech catchup dashboard"
+git remote add origin https://github.com/<あなたのユーザー名>/tech-catchup.git
+git push -u origin main
+```
+
+> ⚠️ **公開範囲に注意**: GitHub Free で Pages を使うにはリポジトリを **Public** にする必要があります。Public の場合、ストックしたメモや読書メモ、Issue の内容も誰でも見られます。非公開にしたい場合は GitHub Pro 以上でプライベートリポジトリ＋Pages を使ってください（その場合も Pages のサイト自体は公開されます）。
+
+### 2. Gemini API キーを GitHub Secrets に登録
+
+1. [Google AI Studio](https://aistudio.google.com/apikey) で API キーを発行
+2. リポジトリの **Settings → Secrets and variables → Actions → Secrets タブ → New repository secret**
+   - Name: `GEMINI_API_KEY`
+   - Secret: 発行したキー
+
+任意の設定（同じ画面）:
+
+| 種類 | 名前 | 内容 |
+|---|---|---|
+| Secret | `JINA_API_KEY` | Jina Reader の API キー。無くても動作しますが、あるとレート制限が緩和されます |
+| Variable | `GEMINI_MODEL` | 使用モデル（既定 `gemini-3.5-flash-lite`）。利用可能なモデルは時期により変わるため、404 が出たらエラーメッセージで案内されたモデル名に変更してください |
+| Variable | `PER_SOURCE_LIMIT` | ソースごとの取得件数（既定 10） |
+| Variable | `MAX_NEW_ITEMS` | 1回で要約する最大件数（既定 30） |
+
+### 3. GitHub Pages を有効化
+
+**Settings → Pages → Build and deployment → Source** を **「GitHub Actions」** に変更します。
+
+その後 **Actions タブ → 「Deploy Pages」 → Run workflow** で初回デプロイします（手順 1 の push 時に失敗していても、これで OK）。
+公開 URL は `https://<ユーザー名>.github.io/<リポジトリ名>/` です。
+
+### 4. ラベルを作成
+
+**Issues → Labels → New label** で `stock` と `book` を作成します。GitHub CLI なら:
+
+```powershell
+gh label create stock --color 1f6feb --description "記事ストック"
+gh label create book  --color 8250df --description "読書メモ"
+```
+
+### 5. 初回のフィード取得
+
+**Actions → 「Daily Fetch」 → Run workflow** を実行。完了すると自動でコミット＆デプロイされ、Today's Feed に表示されます。以降は毎朝 7:00 JST に自動実行されます。
+
+> Actions が `permission denied` で push に失敗する場合は **Settings → Actions → General → Workflow permissions** を「Read and write permissions」にしてください。
+
+---
+
+## 使い方
+
+### 記事をストックする（My Stock）
+
+- ダッシュボード右上の **＋ Stock** → URL とメモを入力して Issue 作成
+- もしくは任意の Issue の本文に URL（＋メモ）を書いて `stock` ラベルを付ける
+
+数十秒後、Actions が本文を取得（[Jina Reader](https://jina.ai/reader/)）→ Gemini で3行要約・実務接点・タグを生成 → `stocks.json` に保存 → Issue に結果をコメントしてクローズします。
+
+**ブックマークレット**（今見ているページをワンクリックでストック）: 以下の `OWNER/REPO` を書き換えてブックマークの URL に登録します。
+
+```
+javascript:location.href='https://github.com/OWNER/REPO/issues/new?template=stock.yml&title='+encodeURIComponent('[stock] '+document.title)+'&url='+encodeURIComponent(location.href)
+```
+
+### 読書メモを書く（Reading Notes）
+
+- **＋ Book** → タイトルに `書籍名 / 章名`、「学び」に箇条書きを入力
+- テンプレートを使わない場合も、本文に `- ` / `* ` / `・` / `1.` の箇条書きを書いて `book` ラベルを付ければ OK
+- `#タグ` を書くかタグ欄に入力するとタグフィルタで絞り込めます
+
+### 再処理したいとき
+
+Issue を開き直してラベルを一度外し、付け直すと再実行されます（同じ Issue 番号のデータは上書き更新）。
+
+### セキュリティ
+
+`issue_trigger.yml` は **リポジトリオーナー自身がラベルを付けた場合のみ** 実行されます。公開リポジトリで第三者が Issue を立てても、データの書き込みや Gemini の API 枠消費は起きません。
+
+---
+
+## ローカルでの確認
+
+Python 3.11+ が必要です。
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+# 取得のみ（Gemini を呼ばない）
+python scripts/fetch_feeds.py --dry-run
+
+# 実際に要約して data/feeds.json を更新
+$env:GEMINI_API_KEY = "your-key"
+python scripts/fetch_feeds.py
+
+# フロントエンド確認（file:// では fetch できないためサーバー経由で開く）
+python -m http.server 8000
+# → http://localhost:8000/
+```
+
+Issue 処理のテスト（`sample_event.json` は GitHub の issues イベント形式。`issue.number / title / body / html_url` があれば動きます）:
+
+```powershell
+python scripts/process_issue.py --event sample_event.json --kind stock --dry-run
+```
+
+---
+
+## 仕組みと運用メモ
+
+- **無料枠対策**: フィード要約は 10 件ずつまとめて 1 リクエストで処理し、リクエスト間隔も空けています。レート制限・日次クォータに達したら中断し、未処理分は翌日に持ち越します。無料枠の上限はモデル・時期によって変わるため、[AI Studio のレート制限](https://aistudio.google.com/usage) を確認し、必要に応じて `MAX_NEW_ITEMS` や `GEMINI_MODEL` を調整してください。
+- **重複排除**: URL を正規化（utm パラメータ除去、arXiv はバージョン番号除去）して既存データと比較します。
+- **デプロイ**: `GITHUB_TOKEN` による push は他のワークフローを起動しないため、各ワークフローが `deploy.yml` を直接呼び出してデプロイします。手動で `index.html` などを push した場合は `deploy.yml` が push トリガーで動きます。
+- **同時実行**: Issue を連続で作成して push が競合した場合、最新の main を取得して結果だけ再適用します（Gemini は再実行しません）。
+- **データ量**: `feeds.json` は新しい順に最大 1000 件（`MAX_FEED_ITEMS`）を保持します。
+- **既読状態**: ブラウザの `localStorage` に保存するため、端末ごとに独立です。
+- **schedule の注意**: GitHub の cron は混雑時に遅れることがあります。また 60 日間リポジトリに動きが無いと schedule が自動停止しますが、毎日のコミットで通常は継続します。
+
+## カスタマイズ
+
+- **取得元の追加・変更**: `scripts/fetch_feeds.py` の `SOURCES` に `{"name": ..., "kind": "rss", "url": ...}` を追加
+- **推奨タグ / プロンプト**: `scripts/common.py` の `PREFERRED_TAGS` と `SYSTEM_INSTRUCTION`
+- **見た目**: `assets/style.css` の `:root` 変数（ソースごとのバッジ色は `.badge.src-<name>`）

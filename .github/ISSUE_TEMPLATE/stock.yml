@@ -1,0 +1,17 @@
+name: "📌 Stock"
+description: 記事をストック（自動で要約・タグ付けして My Stock に保存）
+title: "[stock] "
+labels: ["stock"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: URL
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: メモ
+      description: 気になった点・あとで試したいことなど（任意）

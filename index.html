@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Tech Catchup</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    // GitHub リポジトリ "owner/repo"。空なら URL（owner.github.io/repo/）から自動判定します。
+    window.DASHBOARD_CONFIG = { repo: "" };
+  </script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">📡</span>
+      <div>
+        <h1>Tech Catchup</h1>
+        <p class="sub" id="updated">読み込み中…</p>
+      </div>
+    </div>
+    <div class="header-actions" id="header-actions" hidden>
+      <a class="btn ghost" id="add-stock" target="_blank" rel="noopener">＋ Stock</a>
+      <a class="btn ghost" id="add-book" target="_blank" rel="noopener">＋ Book</a>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="セクション">
+    <button class="tab" role="tab" data-tab="feed">Today's Feed <span class="count" data-count="feed"></span></button>
+    <button class="tab" role="tab" data-tab="stock">My Stock <span class="count" data-count="stock"></span></button>
+    <button class="tab" role="tab" data-tab="books">Reading Notes <span class="count" data-count="books"></span></button>
+  </nav>
+
+  <section class="toolbar" aria-label="フィルタ">
+    <input id="q" class="search" type="search" placeholder="キーワード検索（/ でフォーカス）" autocomplete="off">
+    <div class="seg" id="read-filter" role="group" aria-label="既読フィルタ">
+      <button data-value="unread">未読</button>
+      <button data-value="all">すべて</button>
+      <button data-value="read">既読</button>
+    </div>
+    <select id="period" class="select" data-only="feed" aria-label="期間">
+      <option value="1">今日</option>
+      <option value="3">3日</option>
+      <option value="7">7日</option>
+      <option value="30">30日</option>
+      <option value="all">全期間</option>
+    </select>
+    <select id="source" class="select" data-only="feed" aria-label="ソース"></select>
+    <button class="btn" id="mark-all">表示中を既読に</button>
+  </section>
+
+  <div class="tagbar" id="tagbar"></div>
+  <p class="result-info" id="result-info"></p>
+  <main id="cards" class="cards" aria-live="polite"></main>
+
+  <footer class="app-footer">
+    既読状態はこのブラウザの localStorage に保存されます ・ <kbd>/</kbd> 検索 ・ <kbd>Esc</kbd> 検索クリア
+  </footer>
+</body>
+</html>

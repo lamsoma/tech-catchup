@@ -1,0 +1,86 @@
+name: Process Issue
+
+on:
+  issues:
+    # Issue 作成時にラベルが付いていても "labeled" イベントが発火するため、これだけで足ります
+    # （opened も購読すると二重実行になる）
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  process:
+    # リポジトリのオーナーが付けた stock / book ラベルのみ処理
+    # （公開リポジトリで第三者の Issue から書き込まれたり API 枠を消費されたりするのを防ぐ）
+    if: >-
+      github.event.sender.login == github.repository_owner &&
+      (github.event.label.name == 'stock' || github.event.label.name == 'book')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    env:
+      ISSUE_LABEL: ${{ github.event.label.name }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Process issue
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+        run: python scripts/process_issue.py
+
+      - name: Commit & push
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit() {
+            git add data/
+            if git diff --cached --quiet; then return 1; fi
+            git commit -m "chore(data): ${ISSUE_LABEL} from issue #${ISSUE_NUMBER}"
+          }
+          if ! commit; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          for i in 1 2 3 4 5; do
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            # 同時に別の Issue が処理された等で push が拒否された場合:
+            # 最新の main に結果だけ再適用する（Gemini は再実行しない）
+            echo "::warning::push が拒否されたため最新に再適用します ($i/5)"
+            sleep $((i * 3))
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard "origin/$GITHUB_REF_NAME"
+            python scripts/process_issue.py --apply
+            commit || { echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; }
+          done
+          echo "::error::push に失敗しました"
+          exit 1
+
+      - name: Comment & close issue
+        run: python scripts/process_issue.py --finalize
+
+  deploy:
+    needs: process
+    if: needs.process.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml

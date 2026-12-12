@@ -1,0 +1,517 @@
+[
+  {
+    "id": "068a877b72d5",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/",
+    "title": "OpenAI GPT-6.3 Astra is generally available on Amazon Bedrock",
+    "source": "AWS",
+    "published": "2026-12-12T03:54:00+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "Amazon Bedrockにおいて、フラッグシップモデルであるOpenAI GPT-6.3 Astraの一般提供が開始された。\n複雑なコーディング、ビジュアルデザイン、専門的業務における高度な推論とコンテキスト維持の能力を備えている。\nAWSのセキュリティ、ガバナンス、監視機能を活用しながら、プログラムやコンソール経由でセキュアに利用できる。",
+    "relevance": "最新の高性能LLMをセキュアなAWS環境上で迅速に業務システムへ組み込み、開発やデータ分析の効率を高めたいエンジニアに有効です。",
+    "tags": [
+      "AWS",
+      "LLM",
+      "Cloud",
+      "Backend"
+    ]
+  },
+  {
+    "id": "e6bd72e7bac7",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-cloudformation-cdc-streams/",
+    "title": "Amazon Aurora DSQL now supports AWS CloudFormation for CDC streams",
+    "source": "AWS",
+    "published": "2026-12-12T01:56:00+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "Amazon Aurora DSQLが、変更データキャプチャ（CDC）ストリーム用のAWS CloudFormationをサポートした。\n新リソースにより、クラスターやKinesisターゲットと同じスタック内でCDCストリームをコードとして管理できる。\nマルチリージョンクラスターでの変更キャプチャやタグのインプレース更新などが全提供リージョンで利用可能になる。",
+    "relevance": "Aurora DSQLを利用したデータベース構成や、Kinesisを用いたCDCストリームのインフラストラクチャ・アズ・コード（IaC）管理を効率化できます。",
+    "tags": [
+      "AWS",
+      "Database",
+      "Cloud",
+      "Backend"
+    ]
+  },
+  {
+    "id": "6aed01a5ea07",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-additional-storage-volumes-cross-region-automated-backup/",
+    "title": "Amazon RDS for SQL Server and Oracle now support cross-Region automated backups on additional storage volumes",
+    "source": "AWS",
+    "published": "2026-12-12T00:58:00+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "Amazon RDS for SQL ServerおよびOracleが、追加ストレージボリュームを使用するDBインスタンスのクロスリージョン自動バックアップに対応した。\nバックアップのレプリケーションを数ステップで設定でき、トランザクションログが頻繁に転送されることで数分以内のRPOを達成する。\nソースリージョン障害などの災害時に、最小限のデータ損失でターゲットリージョンへのポイントインタイムリカバリが可能になる。",
+    "relevance": "RDSを利用する重要システムのディザスタリカバリ（DR）設計や、クロスリージョンでのバックアップ自動化要件を満たす際に有用です。",
+    "tags": [
+      "AWS",
+      "Database",
+      "Cloud",
+      "Security"
+    ]
+  },
+  {
+    "id": "e005ad8968e1",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-vectors-server-access-logging/",
+    "title": "Amazon S3 Vectors now supports server access logging",
+    "source": "AWS",
+    "published": "2026-12-11T23:00:00+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "Amazon S3 Vectorsがサーバーアクセスログのサポートを開始したことが発表されている。\nベクトルバケットおよびインデックスへのリクエスト詳細を追跡し、セキュリティ監査やコスト配分に活用できる。\n追加料金なしでログ配信が行われ、AthenaやDuckDBなどの既存クエリエンジンで分析が可能である。",
+    "relevance": "S3上でベクトルデータを運用する際のセキュリティ監査やコスト分析を、既存のログ分析ワークフローを流用して実現できます。",
+    "tags": [
+      "AWS",
+      "Database",
+      "Data"
+    ]
+  },
+  {
+    "id": "9df95a8b569a",
+    "url": "https://zenn.dev/turing_motors/articles/60be102bac7cb4",
+    "title": "富岳を超えて：1000GPU超の計算基盤「Gaggle Cluster 2」を構成する技術",
+    "source": "Zenn",
+    "published": "2026-12-11T17:00:06+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "自動運転AIの開発において、性能を左右する計算量とデータ量の増大に対応する大規模計算基盤について解説している。\nチューリング株式会社が開発するE2E自動運転AIの文脈において、1000GPU超の計算基盤の構成技術に言及している。\n全国の多様な環境での走行実験を支える基盤技術の背景や変遷を理解するために活用できる。",
+    "relevance": "大規模なAI学習基盤の構築や、膨大な計算資源を要する機械学習インフラの設計に関わるエンジニアにとって参考になります。",
+    "tags": [
+      "ML",
+      "Cloud",
+      "Architecture",
+      "Data"
+    ]
+  },
+  {
+    "id": "b043c3a759a5",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/nlb-supports-quic-cid-encryption/",
+    "title": "AWS Network Load Balancer now supports QUIC Connection ID Encryption",
+    "source": "AWS",
+    "published": "2026-12-11T17:00:00+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "AWS Network Load BalancerがQUICコネクションID暗号化のサポートを開始したことが紹介されている。\nQUICコネクションIDに含まれるルーティング情報を暗号化することでセッションプライバシーを保護する。\nAWS Secrets Managerでキーが自動ローテーションされ、外部オブザーバーによる追跡を防ぐ。",
+    "relevance": "ロードバランサー配下でのQUIC通信において、ネットワーク上の外部監視から接続の追跡を防ぎセキュリティを強化できます。",
+    "tags": [
+      "AWS",
+      "Cloud",
+      "Security"
+    ]
+  },
+  {
+    "id": "afe808f43c47",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-sign-in-vpc-govcloud-us/",
+    "title": "AWS Sign-In now supports interface VPC endpoints in AWS GovCloud (US) Regions",
+    "source": "AWS",
+    "published": "2026-12-11T17:00:00+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "AWS Sign-InがAWS GovCloud (US)リージョンにおいてインターフェイスVPCエンドポイントのサポートを開始した。\nパブリックインターネットを経由せずにAmazon VPCやオンプレミスネットワークからサインインエンドポイントにアクセスできる。\nネットワークの隔離およびアクセス制御の要件を満たしながら、AWSサインインおよび認可ワークフローを利用可能にする。",
+    "relevance": "高セキュリティが要求される環境において、パブリックインターネットを経由せずにAWSサインイン機能へ安全に接続できます。",
+    "tags": [
+      "AWS",
+      "Security",
+      "Cloud"
+    ]
+  },
+  {
+    "id": "c0887d700dc1",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/iam-extends-no-cost-analyzer/",
+    "title": "AWS IAM extends the no-cost unused access analyzer to all accounts that disable role manager",
+    "source": "AWS",
+    "published": "2026-12-11T17:00:00+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "AWSは、ロールマネージャーを無効化している全アカウントに対し、120日間の無償アクセスアナライザーの提供を開始した。\nロールや権限を変更せずに未使用の権限をレポートすることで、最小権限の原則に基づいたスコープダウンを支援する。\n最小権限の管理やセキュリティ向上を図るAWS環境の監査や権限見直し作業に活用できる。",
+    "relevance": "クラウドインフラストラクチャのセキュリティ管理において、IAMの権限最適化とコスト削減を同時に進めるための重要なアップデートです。",
+    "tags": [
+      "AWS",
+      "Cloud",
+      "Security"
+    ]
+  },
+  {
+    "id": "6110b9f53576",
+    "url": "https://zenn.dev/karamage/articles/b43b54961559ea",
+    "title": "地獄への道は、AI駆動開発の「非決定論×非決定論」で舗装されている",
+    "source": "Zenn",
+    "published": "2026-12-11T11:41:16+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "AI駆動開発において、非決定論的なLLMの上に非決定論的な仕様やレビューを積み上げる構造的欠陥について指摘している。\n安全のために工程やルールを増やした結果、AIの解釈の揺らぎが掛け算で膨らみ、全体のフローが不安定になる現象を解説している。\nAIを活用した開発プロセスにおける過剰な複雑化やトークン消費の増大を防ぐための警鐘として機能する。",
+    "relevance": "LLMを用いた開発フローや仕様駆動開発のプロセス設計を見直し、非効率や過剰な不安定化を回避するための知見が得られます。",
+    "tags": [
+      "LLM",
+      "Productivity",
+      "DevOps",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "eb3b971f1814",
+    "url": "https://zenn.dev/estie/articles/45f10970472d52",
+    "title": "Rust の統合テストを1本のバイナリに束ねたらうれしいことだらけだった",
+    "source": "Zenn",
+    "published": "2026-12-11T10:00:10+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "Rustのプロジェクトにおける統合テストの実行時間増加やディスク容量圧迫の課題を取り上げている。\nテストを1本のバイナリに束ねるアプローチにより、ビルドやテストのオーバーヘッドを削減するメリットを解説している。\n大規模なRust製ウェブアプリケーション開発におけるCI/CDやローカル開発環境の効率化に貢献する。",
+    "relevance": "Rustを用いた開発現場で、ビルド時間の肥大化やテスト実行の遅延に悩むエンジニアの生産性改善に直接役立ちます。",
+    "tags": [
+      "Python",
+      "Productivity",
+      "Backend",
+      "Tool"
+    ]
+  },
+  {
+    "id": "db65110032e9",
+    "url": "https://zenn.dev/kauche/articles/1f9c1f993164ee",
+    "title": "iOS開発におけるSoftware Factory の実現に向けてIntegration Test を拡充させる",
+    "source": "Zenn",
+    "published": "2026-12-11T09:21:26+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "カウシェのモバイルチームにおけるSoftware Factory実現に向けたIntegration Test拡充について述べている。\nコーディングエージェントが自発的かつ継続的に改善活動を行える安全な開発環境を模索している。\nモバイルアプリ開発においてエージェントを活用した自律的開発プロセスを構築したい場合に参考になる。",
+    "relevance": "AIエージェントによる自動開発環境をモバイルアプリ開発に導入する際、安全性とテスト拡充の観点で参考になります。",
+    "tags": [
+      "Agent",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "7f51a65963c5",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-opensearch-intelligent-ingestion-domain-structured-data-s3",
+    "title": "Amazon OpenSearch Service supports intelligent ingestion of structured data from Amazon S3",
+    "source": "AWS",
+    "published": "2026-12-11T06:22:00+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "Amazon OpenSearch ServiceがAmazon S3からの構造化データのインテリジェント取り込みをサポートした。\nパイプラインの構築や実行なしで、コンソールやAPIから1クリックでS3データを検索可能にする点が新規性である。\nJSONなどのデータを自動インデックス化し、キーワード検索とセマンティック検索を同時に実現したいシステムで利用できる。",
+    "relevance": "S3上のデータをOpenSearchへ手軽に統合し、ベクトル検索やセマンティック検索を迅速に導入するための強力な機能です。",
+    "tags": [
+      "AWS",
+      "Database",
+      "Cloud"
+    ]
+  },
+  {
+    "id": "565867ee471d",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-available-in-south-america-sao-paulo-region/",
+    "title": "AWS Quick is now available in the South America (São Paulo) Region",
+    "source": "AWS",
+    "published": "2026-12-11T04:57:00+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "南アメリカ（サンパウロ）リージョンにおいて、ビジネスチーム向けのAWS Quickが利用可能になった。\nチャット、リサーチ、エージェント機能などを通じて、ビジネスデータや接続アプリからの情報活用を効率化する点が特徴である。\n社内データの横断検索やカスタムエージェントの構築、ドキュメントの自動ドラフト作成などに活用できる。",
+    "relevance": "AWS環境における生成AIを活用した社内業務の効率化や、データ活用の選択肢をグローバルに広げるアップデートです。",
+    "tags": [
+      "AWS",
+      "Agent",
+      "Cloud"
+    ]
+  },
+  {
+    "id": "0f8147405317",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-asia-pacific-mumbai-region/",
+    "title": "AWS Quick is now available in the Asia Pacific (Mumbai) Region",
+    "source": "AWS",
+    "published": "2026-12-11T04:52:00+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "アジアパシフィック（ムンバイ）リージョンにおいて、AWS Quickが利用可能になった。\nダッシュボードに加え、チャットやリサーチ、エージェント機能をビジネスチームが利用できる点が特徴である。\n社内データや接続アプリを活用した情報収集、ドキュメント作成、カスタムエージェントの構築に利用できる。",
+    "relevance": "AWS環境で生成AIを活用した業務効率化ツールをインド地域でも展開・導入する際に直接関わるアップデートです。",
+    "tags": [
+      "AWS",
+      "Agent",
+      "Cloud"
+    ]
+  },
+  {
+    "id": "e55fd325b35a",
+    "url": "https://arxiv.org/abs/2612.17347",
+    "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
+    "source": "arXiv",
+    "published": "2026-12-11T03:59:59+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "マルチモーダル大規模言語モデルの外部検索・推論能力を評価するMI-MMSearchベンチマークを提案している。\n複数の画像や外部知識を横断する複雑なタスクにおいて、画像枚数が増加するにつれて現行エージェントの性能が低下することを明らかにした。\n将来のマルチモーダル研究エージェント開発における、視覚証拠のより深い統合の必要性を示している。",
+    "relevance": "マルチモーダルAIを活用した検索・調査エージェントの性能限界や設計課題を把握し、次世代システムの評価手法を検討する際に役立ちます。",
+    "tags": [
+      "Multimodal",
+      "Agent",
+      "LLM",
+      "Evaluation"
+    ],
+    "authors": [
+      "Kartik Narayan",
+      "Tian Cao",
+      "Zhen Yang",
+      "Peng Zhou",
+      "Vishal M. Patel"
+    ]
+  },
+  {
+    "id": "2b7ed072fd5b",
+    "url": "https://arxiv.org/abs/2612.17336",
+    "title": "Agentic Video Motion Editing with Point Tracks",
+    "source": "arXiv",
+    "published": "2026-12-11T03:59:33+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "指示ベースのエディタや生成モデルが困難とする、動画内のアクションや物理的イベントを変更する編集手法を提案している。\nコーディングエージェントがビジョンツールでポイントトラックを測定し、プロンプトに合わせたターゲットトラックのコードを生成する。\nトラッキング条件付きの動画生成モデルにより、編集対象外のシーンを維持しつつ精度高く動画を編集できる。",
+    "relevance": "動画生成や編集パイプラインへのエージェント導入、およびビジョン系モデルの具体的な応用技術を模索している場合に役立ちます。",
+    "tags": [
+      "Multimodal",
+      "Agent",
+      "Tool",
+      "Research"
+    ],
+    "authors": [
+      "Cheng-De Fan",
+      "Mian-Heng Shan",
+      "Ming-Lun Lee",
+      "Kun-Ru Wu",
+      "Yu-Chee Tseng"
+    ]
+  },
+  {
+    "id": "d6231f7d662b",
+    "url": "https://arxiv.org/abs/2612.17333",
+    "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+    "source": "arXiv",
+    "published": "2026-12-11T03:59:30+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "フロンティアモデルの開発ループを模倣するオープンエンドな研究タスク群からなるベンチマークMini-Frontier-Labを提案している。\n事前学習やSFT、RLを含む一連のタスクをチェーン形式で繋ぎ、エージェントがLLMをゼロから構築できるかを評価する。\n現行のトップモデルの正解率は低く、現在のAI能力と完全な再帰的自己改善との間には大きなギャップがあることを示している。",
+    "relevance": "AIによる研究自動化やLLMの学習プロセス全体を自律化するエージェント技術の最先端トレンドと評価手法を理解するのに最適です。",
+    "tags": [
+      "LLM",
+      "Agent",
+      "Research",
+      "Evaluation"
+    ],
+    "authors": [
+      "Jiacheng Zhu",
+      "Yuxiang Wei",
+      "Fred Zhang",
+      "Kilian Lieret",
+      "John Yang"
+    ]
+  },
+  {
+    "id": "a2e954f0c8ba",
+    "url": "https://arxiv.org/abs/2612.17326",
+    "title": "Cognitive Zeitgeist: Interactive Framework to map how Tools impact Humans",
+    "source": "arXiv",
+    "published": "2026-12-11T03:58:48+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "人類が歴史的に道具を活用してきたことが人間の認知機能に与えた影響を多角的にマッピングするフレームワークを提案している。\n言語モデルや脳コンピュータインターフェースを含む多様なテクノロジーが認知的努力の配分にどう影響するかを分析している。\n160以上の論文分析に基づくインタラクティブツールKChartを導入し、ツールごとの認知への影響追跡を可能にしている。",
+    "relevance": "AIや最新ツールが人間の認知プロセスや社会に与える影響を長期的視点で俯瞰し、今後の技術設計を考えるエンジニアに示唆を与えます。",
+    "tags": [
+      "LLM",
+      "Research",
+      "Multimodal",
+      "Productivity"
+    ],
+    "authors": [
+      "Nataliya Kosmyna",
+      "Eugene Hauptmann",
+      "Diane Balallo",
+      "Pattie Maes"
+    ]
+  },
+  {
+    "id": "a1189d143a5d",
+    "url": "https://arxiv.org/abs/2612.17324",
+    "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
+    "source": "arXiv",
+    "published": "2026-12-11T03:58:45+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "物理的な手順をシミュレーション環境に落とし込み、ロボットの物理的経験を獲得する手法PhysHowを提案している。\nコーディングエージェントがテキストのガイドからシーンや安全制約付きのサブゴールを自動生成し環境を検証する。\nシミュレーションで獲得した経験により、追加の人的指導なしで実世界のロボットのタスク成功率が向上する。",
+    "relevance": "テキストの作業手順をシミュレーションとエージェントによって物理的なロボット制御へ落とし込む先端研究の動向を把握できます。",
+    "tags": [
+      "Agent",
+      "Research",
+      "Multimodal"
+    ],
+    "authors": [
+      "Jieneng Chen",
+      "Ruihong Shen",
+      "Chengxin Qian",
+      "Evans Han",
+      "Haowen Zhou"
+    ]
+  },
+  {
+    "id": "98fbc1cf0f92",
+    "url": "https://arxiv.org/abs/2612.17322",
+    "title": "Multi-Objective Layout Optimization for Multi-Robot Coordination in Automated Warehouse",
+    "source": "arXiv",
+    "published": "2026-12-11T03:58:23+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "自動倉庫における多数のロボット協調のための多目的レイアウト最適化問題を検討している論文である。\nスループットとストレージ容量のトレードオフを最適化するために、品質多様性アルゴリズムを多目的に拡張している。\n提案手法により、さまざまなロボットタスク分布やレイアウトサイズにおいて従来の多目的最適化手法を大きく上回る成果を示す。",
+    "relevance": "大規模なマルチロボットシステムの効率化や、スループットとストレージ容量のトレードオフを数理最適化する手法を学べます。",
+    "tags": [
+      "Research",
+      "Algorithm"
+    ],
+    "authors": [
+      "Yulun Zhang",
+      "Ren-jian Wang",
+      "Zixiang Jiang",
+      "Haopu Shang",
+      "Shishen Lin"
+    ]
+  },
+  {
+    "id": "a468c6b6c888",
+    "url": "https://arxiv.org/abs/2612.17319",
+    "title": "On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models",
+    "source": "arXiv",
+    "published": "2026-12-11T03:57:36+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "オンポリシー自己蒸留における推論モデルの思考崩壊現象とそのメカニズムを分析した研究である。\n特権コンテキストに依存した学習が推論を自動化・短縮化させ、タスク難易度上昇時の性能低下や安全性低下を招くことを示す。\n思考崩壊がトレーニングの不具合ではなく実践駆動型の自動化に起因することを明らかにし、モデルの堅牢性を考察する。",
+    "relevance": "LLMの事後学習手法である自己蒸留の限界や、推論プロセスが短絡化するメカニズム・安全性のリスクを理解できます。",
+    "tags": [
+      "LLM",
+      "Research",
+      "Evaluation"
+    ],
+    "authors": [
+      "Tommaso Green",
+      "Ava Batchkala",
+      "Henry Conklin",
+      "Seraphina Goldfarb-Tarrant"
+    ]
+  },
+  {
+    "id": "1877e7e80b7e",
+    "url": "https://arxiv.org/abs/2612.17312",
+    "title": "Learning Without Looking Back: Spherical Prototype Routing and Chebyshev Adaptation for Domain-Incremental Learning",
+    "source": "arXiv",
+    "published": "2026-12-11T03:56:02+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "ドメインインクラメンタル学習に向けた、リハーサル不要の新フレームワークScePAが提案されている。\n球面プロトタイプによるドメインルーティングと、パラメータ効率の高いChebyKAN適応を組み合わせている点が新規性である。\n過去の忘却を抑えつつ、複数ベンチマークにおいて高いルーティング精度と分類性能を実現している。",
+    "relevance": "継続的学習やドメイン適応における catastrophic forgetting を防ぐための最先端アプローチとして、機械学習の研究開発に役立ちます。",
+    "tags": [
+      "ML",
+      "Research",
+      "NLP"
+    ],
+    "authors": [
+      "Soham Lahiri",
+      "Bikash Santra"
+    ]
+  },
+  {
+    "id": "a5a2a786f40d",
+    "url": "https://arxiv.org/abs/2612.17306",
+    "title": "Smoke on the AI Waters: Benevolent Intentions, Unintended Consequences. A Perspective on AI Alignment through Representational Shifts",
+    "source": "arXiv",
+    "published": "2026-12-11T03:54:48+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "AIの倫理とガバナンスにおける整合性（アライメント）の課題を、社会学や歴史の視点から分析している。\n技術的制御と組織の責任を切り分け、制度的な説明責任とシステム挙動の妥当性を検証するフレームワークを提案している点が要点である。\nAIシステムの安全評価や、組織ガバナンスの設計プロセスを見直す際の分析道具として利用できる。",
+    "relevance": "AI開発における安全性やガバナンスのあり方を、技術だけでなく制度・組織の観点から深く考察するための視点を提供します。",
+    "tags": [
+      "AI",
+      "Evaluation",
+      "Research"
+    ],
+    "authors": [
+      "Augusto Camargo"
+    ]
+  },
+  {
+    "id": "8e0326d3c623",
+    "url": "https://arxiv.org/abs/2612.17287",
+    "title": "ATLAS: Agentic ASR Tuning for Research Labor Scaling",
+    "source": "arXiv",
+    "published": "2026-12-11T03:47:10+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "低リソース言語向け音声認識（ASR）のチューニングを自動化するエージェントワークフローATLASが提案されている。\n自然言語の目標と初期レシピを基に、エージェントが反復的な実験を行って試行錯誤を削減する点が新規性である。\n人間の手作業による試行錯誤を大幅に削減し、低リソース言語での効率的なASRモデル適応に利用できる。",
+    "relevance": "音声認識モデルの適応プロセスを自動化することで、多言語対応やリソースの限られた開発における研究・開発効率を大幅に高めます。",
+    "tags": [
+      "Agent",
+      "ML",
+      "Research"
+    ],
+    "authors": [
+      "Masao Someki",
+      "Samuele Cornell",
+      "Kuang-Da Wang",
+      "Shinji Watanabe"
+    ]
+  },
+  {
+    "id": "5aea14edacd9",
+    "url": "https://zenn.dev/prizmprograms/articles/excel-run-crash-64bit",
+    "title": "64bit の Excel が Application.Run で落ちるバグ",
+    "source": "Zenn",
+    "published": "2026-12-11T00:00:07+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "64bit版Excelにおいて別プログラムからApplication.Runで呼び出した関数を途中で終了すると落ちるバグについて述べている。\n文字列やオブジェクト、配列を返す関数を外部から型を指定して呼び出す特定の条件下で発生することが確認されている。\nMicrosoft 365の特定ビルド環境で問題となるため、VBAやPowerShell連携時のトラブルシューティングに役立つ。",
+    "relevance": "外部プログラムからExcel VBAを制御しているシステムで予期せぬクラッシュが発生した際の原因特定に役立ちます。",
+    "tags": [
+      "Backend"
+    ]
+  },
+  {
+    "id": "4690bb5edc2f",
+    "url": "https://zenn.dev/bita/articles/504ba1c06f18f3",
+    "title": "DGX Spark2台でDeepSeek-V4.1-Flashを高速化した記録",
+    "source": "Zenn",
+    "published": "2026-12-10T16:55:53+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "2台のNVIDIA DGX Spark上で動かすDeepSeekモデルの推論サーバーを高速化した記録について述べている。\n推論サーバーの複数世代にわたるチューニングにより、生成速度や長文読込、KVキャッシュ容量を大幅に向上させた。\nローカルLLMや社内向けコーディング支援基盤を運用する際のパフォーマンス改善の知見が得られる。",
+    "relevance": "ローカル環境で大規模言語モデルの推論基盤を構築・高速化する際の具体的なチューニング実績として参考になります。",
+    "tags": [
+      "LLM",
+      "ML",
+      "Infrastructure"
+    ]
+  },
+  {
+    "id": "dcd441b4ec8c",
+    "url": "https://zenn.dev/microcms/articles/b46c5028f73452",
+    "title": "人類とAIにuseEffectは早すぎたのでLintで禁止した",
+    "source": "Zenn",
+    "published": "2026-12-10T16:27:28+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "microCMSの管理画面開発において、扱いが難しいuseEffectをLintによって機械的に使用禁止にした取り組みである。\nuseEffectは人間の開発者にとってもAIエージェントにとっても適切な扱いに高度な判断を要するという背景がある。\nレビューや個人の意識に頼るのではなく、ルールファイルやエージェントスキルを用いて機械的に制限した事例である。",
+    "relevance": "AIエージェント全盛の時代において、人間やAIが誤った使い方をしがちなAPIをLint等の仕組みで強制排除する設計判断の参考になります。",
+    "tags": [
+      "Frontend",
+      "TypeScript",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "a1d08cd43b03",
+    "url": "https://zenn.dev/levtech/articles/how-to-write-zenn-at-2026-11",
+    "title": "生成AIを使ってちゃんとテックブログを書く",
+    "source": "Zenn",
+    "published": "2026-12-10T12:00:08+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "生成AIを活用して質の高いテックブログ記事を書くための執筆プロセスについて解説している。\n自身の執筆手順を言語化し、生成AIで代替可能な部分を切り出すことで効率化を図っている点が特徴である。\n技術ブログやドキュメント作成の生産性を高めたいエンジニアの執筆活動に広く応用できる。",
+    "relevance": "技術的な知見を対外発信する際、生成AIをどのようにプロセスに組み込んで高品質な文章を書くかという実践的なノウハウが得られます。",
+    "tags": [
+      "Productivity",
+      "LLM",
+      "Career"
+    ]
+  },
+  {
+    "id": "5780d7496fa7",
+    "url": "https://zenn.dev/counterworks/articles/5859b9b190a47f",
+    "title": "駆け出しエンジニアがAI承認マシーンにならないために",
+    "source": "Zenn",
+    "published": "2026-12-10T11:00:07+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "駆け出しエンジニアがAIに過度に依存せず、自ら手を動かして土台を作る重要性について論じている。\nAIの活用が進む中でも基礎的なスキルを磨くことが、結果的にAIをより深く使いこなすことにつながる点が要点である。\nジュニアエンジニアが自身の成長機会を確保し、AI開発ツールを主体的に使いこなすための心構えとして参考になる。",
+    "relevance": "AIツールが日常化した開発現場において、エンジニアとしての基礎力をいかに維持・向上させるべきかを考えるきっかけになります。",
+    "tags": [
+      "Career",
+      "Productivity",
+      "LLM"
+    ]
+  },
+  {
+    "id": "e1d71f309e47",
+    "url": "https://zenn.dev/dress_code/articles/phone-number-validation",
+    "title": "電話番号って、調べると面倒くさい",
+    "source": "Zenn",
+    "published": "2026-12-10T10:00:09+09:00",
+    "fetched_at": "2026-12-12T10:41:07+09:00",
+    "summary": "電話番号のデータ処理やバリデーションにおける複雑さと特有の面倒さについて解説している。\n国番号やライブラリの仕様の違いにより、不正な入力が検証を通過してしまう問題がある点が要点である。\n外部サービス連携やCSV取込、ユーザー登録画面などで電話番号を厳密に扱うシステムの開発に役立つ。",
+    "relevance": "データバリデーションの細かいエッジケースや、実務でハマりがちな国際標準仕様の扱いに直面した際のトラブルシューティングに有効です。",
+    "tags": [
+      "Backend",
+      "Database"
+    ]
+  }
+]

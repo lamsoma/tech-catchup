@@ -1,0 +1,49 @@
+name: Deploy Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - "assets/**"
+      - "data/**"
+      - .github/workflows/deploy.yml
+  workflow_dispatch:
+  # daily_fetch.yml / issue_trigger.yml から呼び出される
+  # （GITHUB_TOKEN による push は他のワークフローを起動しないため、明示的に呼ぶ）
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # 呼び出し元が直前に push したコミットを含む最新のブランチ先頭を取得
+          ref: ${{ github.ref }}
+
+      - name: Build site
+        run: |
+          mkdir -p _site
+          cp -r index.html assets data _site/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

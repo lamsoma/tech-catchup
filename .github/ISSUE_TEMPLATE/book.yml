@@ -1,0 +1,27 @@
+name: "📖 Book"
+description: 読書メモ（タイトルは「書籍名 / 章名」）
+labels: ["book"]
+body:
+  - type: markdown
+    attributes:
+      value: "Issue タイトルに **書籍名 / 章名** を入力してください（例: `データ指向アプリケーションデザイン / 5章 レプリケーション`）"
+  - type: textarea
+    id: learnings
+    attributes:
+      label: 学び
+      description: 箇条書きで1行1項目。`#タグ` を書くとタグとして扱います
+      value: |
+        -
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: タグ
+      description: カンマ区切り（任意）
+      placeholder: Architecture, Database
+  - type: textarea
+    id: memo
+    attributes:
+      label: メモ
+      description: 感想・次に読むところなど（任意）
