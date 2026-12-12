@@ -1,5 +1,192 @@
 [
   {
+    "id": "8375e5681167",
+    "url": "https://zenn.dev/minewo/articles/surface-ultra-hybrid-qa",
+    "title": "もしSurface Laptop Ultraを手に入れたら、E2E失敗分析をローカルLLMから始めたい",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-13T07:18:41+09:00",
+    "fetched_at": "2026-12-13T07:57:54+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "Surface Laptop Ultraを活用したハイブリッドLLM環境の構築構想について述べている記事である。\nE2Eテストの失敗ログ分析や原因候補の洗い出しをローカルLLMで手元で行う仕組みを提案している。\n大容量メモリを活かしたローカルでの初期トリアージと、必要に応じたクラウド連携の使い分けに活用できる。",
+    "impact": "開発端末におけるローカルLLMを用いたテスト失敗分析のアーキテクチャ設計や、ハイブリッド運用の実務的なアイデアを得られる。",
+    "tags": [
+      "LocalLLM",
+      "Testing",
+      "Architecture",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "1f9d6ce83c1a",
+    "url": "https://qiita.com/cloudgpuapp/items/67eb835a3e07f901af1b",
+    "title": "GGUF Q4_K_M vs AWQ / FP8 量子化比較：llama.cpp と vLLM の VRAM・同時接続性能とクラウド GPU 選定",
+    "source": "Qiita",
+    "source_type": "article",
+    "published": "2026-12-13T07:13:23+09:00",
+    "fetched_at": "2026-12-13T07:57:54+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "GGUF形式とAWQやFP8量子化方式のVRAM消費量および同時接続性能を比較検証している記事である。\n単発リクエストの個人検証にはGGUFとllama.cpp、APIサービングにはvLLMが適していると結論づけている。\nオープンウェイトLLMをクラウドGPU上で運用する際の適切な量子化手法とサービング基盤の選定に有用である。",
+    "impact": "LLMをクラウドでサービングする際のコストパフォーマンスやスループットを最適化するためのGPU・量子化方式選定に直結する。",
+    "tags": [
+      "LocalLLM",
+      "Quantization",
+      "Cloud",
+      "Backend"
+    ]
+  },
+  {
+    "id": "d27afd86f62b",
+    "url": "https://qiita.com/nakanokensetsu/items/122d9083799999cb056b",
+    "title": "同時64本でも1.7倍速いという ZAYA1.5-8B-Diffusion を、12GB×2 の vLLM で動かせるか調べた",
+    "source": "Qiita",
+    "source_type": "article",
+    "published": "2026-12-13T07:11:57+09:00",
+    "fetched_at": "2026-12-13T07:57:54+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "Zyphraが公開したMoEモデル「ZAYA1.5-8B-Diffusion」のvLLMでの動作検証結果について報じている。\n下書きと検証を同時に行う自己投機デコードを備えており、同時リクエスト処理での優位性がある。\n限られたVRAM環境における最新オープンウェイトモデルの実用性や推論性能を確認できる。",
+    "impact": "ローカル環境やオンデバイスへのオープンウェイトモデル導入において、推論最適化やデコード手法の選択肢を検討する材料となる。",
+    "tags": [
+      "LocalLLM",
+      "Quantization",
+      "ML",
+      "Research"
+    ]
+  },
+  {
+    "id": "212fdc6115fb",
+    "url": "https://zenn.dev/miyan/articles/claude-code-hooks-design-strategy-guide",
+    "title": "Claude Code Hooks 設計戦略 ── CLAUDE.md との使い分けと「制御しすぎない」設計判断",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-13T00:42:34+09:00",
+    "fetched_at": "2026-12-13T07:57:54+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "Claude Codeのチーム導入におけるCLAUDE.mdとHooksの使い分けの設計基準を解説している。\n静的制御・動的判断・柔軟なガイドラインの3層でルールの置き場所を決定するフレームワークを提示する。\n過度な自動化による技術的負債を防ぎつつ、チーム開発でのコーディングエージェントの統制を実現できる。",
+    "impact": "開発組織へのAIコーディングエージェント導入において、ガバナンスと生産性を両立させる具体的なルール設計の指針として活用できる。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Productivity",
+      "DevOps"
+    ]
+  },
+  {
+    "id": "07043740c116",
+    "url": "https://zenn.dev/google_cloud_jp/articles/google-genai-pydantic-hacks",
+    "title": "google-genai × Pydantic 構造化出力の実践テクニック 6 選（＋おまけ）",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-12T21:41:00+09:00",
+    "fetched_at": "2026-12-13T07:57:54+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "Google Cloudのコンサルタントが、google-genaiとPydanticを組み合わせた構造化出力の実践テクニックを解説した。\nプロトタイピングからプロダクション化、パフォーマンスチューニングまでを視野に入れた6つの手法を紹介している。\n信頼性の高いAIアプリケーションを開発するための具体的なコードと設計ノウハウを提供している。",
+    "impact": "プロダクション環境でLLMの出力を厳格に型安全に制御し、後続のシステム連携を安定させるための実用的な知見が得られる。",
+    "tags": [
+      "LLM",
+      "Python",
+      "Backend",
+      "Tool"
+    ]
+  },
+  {
+    "id": "65ec6555f396",
+    "url": "https://zenn.dev/s_orita/articles/08e7ef4bbbf8d1",
+    "title": "AIに任せる範囲を広げるために、検証のハーネスを組んだ",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-12T21:39:19+09:00",
+    "fetched_at": "2026-12-13T07:57:54+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "AIによるコード生成の高速化に伴い、検証プロセスの自動化と人間によるボトルネック解消が課題となる。\nAI自身に出力を検証させ、別セッションでレビューさせる「ハーネス」を構築して信頼性を担保する。\nAIに任せる範囲を安全に広げ、並列で開発を進めるための実践的な運用アプローチを提示している。",
+    "impact": "AIエージェントを活用した開発において、品質担保とレビューの効率化を両立させるための具体的なプロセス設計の参考になる。",
+    "tags": [
+      "Agent",
+      "Productivity",
+      "Python",
+      "Tool"
+    ]
+  },
+  {
+    "id": "cdb713280ca9",
+    "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+    "title": "GPT-6.3 Astra",
+    "source": "Simon Willison",
+    "source_type": "article",
+    "published": "2026-12-12T07:30:41+09:00",
+    "fetched_at": "2026-12-13T07:57:54+09:00",
+    "category": "AI情勢・トレンド",
+    "priority_flag": "NORMAL",
+    "relevance_score": 5,
+    "summary": "OpenAIが新フラグシップモデル「GPT-6.3 Astra」を発表し、各種ベンチマークで高い性能を示している。\nAPI利用時の速度向上や利用枠の3倍拡大に加え、長時間の持続的推論や動画理解機能が追加された。\nフロンティアモデルのコストパフォーマンスとマルチモーダル処理能力がさらに向上している。",
+    "impact": "最新のフロンティアモデルの性能や新機能（持続的推論、動画理解など）を把握し、自社プロダクトや業務プロセスへの導入計画をアップデートできる。",
+    "tags": [
+      "LLM",
+      "Multimodal",
+      "Research",
+      "Tool"
+    ]
+  },
+  {
+    "id": "371685fc9429",
+    "url": "https://arxiv.org/abs/2612.17282",
+    "title": "How AI Agents Refactor, and How We Perceive It",
+    "source": "arXiv",
+    "source_type": "paper",
+    "published": "2026-12-11T03:45:53+09:00",
+    "fetched_at": "2026-12-13T07:57:54+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "AIコーディングエージェントがソフトウェアのリファクタリング作業にどのように適用されているかを調査している。\n人間の開発者とOpenAI CodexやCursorなどの5つのAIエージェントによる11,345件のPRを分析している。\nドキュメント、意図、操作、レビュー負担の観点からリファクタリングの実践と影響を明らかにしている。",
+    "impact": "AIコーディングエージェントを活用したリファクタリング作業の傾向やレビューへの負荷を把握でき、開発組織へのAI導入やプロセス設計に役立つ。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Productivity",
+      "CodeReview"
+    ],
+    "authors": [
+      "Eman Abdullah AlOmar",
+      "Vaansh Virral Sanghrajka",
+      "Xing Qian",
+      "Anthony Peruma",
+      "Mohamed Wiem Mkaouer"
+    ]
+  },
+  {
+    "id": "3cabeb26b960",
+    "url": "https://www.publickey1.jp/blog/26/aisdlc2026.html",
+    "title": "「AIの急速な進展により、ソフトウェア開発ライフサイクル（SDLC）が再構築される。米ガートナーが2026年以後のソフトウェアエンジニアリングの重要トレンドを予想",
+    "source": "Publickey",
+    "source_type": "news",
+    "published": "2026-12-10T00:50:49+09:00",
+    "fetched_at": "2026-12-13T07:57:54+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "米ガートナーは、2026年以降のソフトウェアエンジニアリングに関する戦略的技術トレンドの予測を公開した。\nAIの急速な進展に伴い、ソフトウェア開発ライフサイクル（SDLC）そのものが再構築される見通しを示している。\n開発組織へのAI導入やプロセス自動化を見据えた、今後のIT戦略の重要な指針となる。",
+    "impact": "AIエージェントやAI駆動開発を見据えた組織体制や開発プロセスの刷新を検討する際の強力な裏付けとなる。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Productivity",
+      "Career"
+    ]
+  },
+  {
     "id": "97898ff56b39",
     "url": "https://zenn.dev/matsushima_a/articles/day-073-cactus-local-tool-asr-vision",
     "title": "ツール呼び出し・音声認識・画像説明が1つのpipパッケージでCPUだけで動くcactus-computeを試した",

@@ -1,36 +1,6 @@
 [
   {
     "item": {
-      "url": "https://arxiv.org/abs/2612.17282",
-      "title": "How AI Agents Refactor, and How We Perceive It",
-      "source": "arXiv",
-      "published": "2026-12-11T03:45:53+09:00",
-      "authors": [
-        "Eman Abdullah AlOmar",
-        "Vaansh Virral Sanghrajka",
-        "Xing Qian",
-        "Anthony Peruma",
-        "Mohamed Wiem Mkaouer"
-      ],
-      "source_type": "paper"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 5,
-      "summary": "AIコーディングエージェントがソフトウェアのリファクタリング作業にどのように適用されているかを調査している。\n人間の開発者とOpenAI CodexやCursorなどの5つのAIエージェントによる11,345件のPRを分析している。\nドキュメント、意図、操作、レビュー負担の観点からリファクタリングの実践と影響を明らかにしている。",
-      "impact": "AIコーディングエージェントを活用したリファクタリング作業の傾向やレビューへの負荷を把握でき、開発組織へのAI導入やプロセス設計に役立つ。",
-      "tags": [
-        "AISF",
-        "CodingAgent",
-        "Productivity",
-        "CodeReview"
-      ]
-    },
-    "evaluated_at": "2026-12-13T07:45:30+09:00"
-  },
-  {
-    "item": {
       "url": "https://arxiv.org/abs/2612.17228",
       "title": "AgentOpt v0.2 Technical Report: Cost-Efficient Multi-Objective Client-Side Optimization for LLM Agent Systems",
       "source": "arXiv",
@@ -86,29 +56,6 @@
       ]
     },
     "evaluated_at": "2026-12-13T07:45:30+09:00"
-  },
-  {
-    "item": {
-      "url": "https://zenn.dev/s_orita/articles/08e7ef4bbbf8d1",
-      "title": "AIに任せる範囲を広げるために、検証のハーネスを組んだ",
-      "source": "Zenn",
-      "published": "2026-12-12T21:39:19+09:00",
-      "source_type": "article"
-    },
-    "triage": {
-      "category": "エージェント・開発",
-      "priority_flag": "NORMAL",
-      "relevance_score": 4,
-      "summary": "AIによるコード生成の高速化に伴い、検証プロセスの自動化と人間によるボトルネック解消が課題となる。\nAI自身に出力を検証させ、別セッションでレビューさせる「ハーネス」を構築して信頼性を担保する。\nAIに任せる範囲を安全に広げ、並列で開発を進めるための実践的な運用アプローチを提示している。",
-      "impact": "AIエージェントを活用した開発において、品質担保とレビューの効率化を両立させるための具体的なプロセス設計の参考になる。",
-      "tags": [
-        "Agent",
-        "Productivity",
-        "Python",
-        "Tool"
-      ]
-    },
-    "evaluated_at": "2026-12-13T07:39:00+09:00"
   },
   {
     "item": {
@@ -841,5 +788,663 @@
       ]
     },
     "evaluated_at": "2026-12-13T07:45:30+09:00"
+  },
+  {
+    "item": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/",
+      "title": "Introducing Claude Managed Agents for Amazon Bedrock (preview)",
+      "published": "2026-12-12T01:12:47+09:00",
+      "source": "AWS",
+      "source_type": "news"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "AWSは、Amazon Bedrock向けの「Claude Managed Agents」のプレビュー提供を開始した。\nAnthropicの管理型エージェントループがAWSサービスとして動作し、IAMやセキュアなツール環境と連携する。\nカスタムのエージェントシステムを安全かつスケーラブルに構築するための仕組みを提供する。",
+      "impact": "AWS環境上でセキュアな業務AIエージェントを構築・運用する際の標準的なアーキテクチャ設計に直結する。",
+      "tags": [
+        "Agent",
+        "AWS",
+        "Cloud",
+        "Architecture"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://www.itmedia.co.jp/news/article/2612/12/2000003979/",
+      "title": "OpenAI、「GPT-6.3 Astra」リリース 動画・音声を直接理解、同料金で6.2の約3倍使える",
+      "published": "2026-12-12T09:26:31+09:00",
+      "source": "ITmedia AI+",
+      "source_type": "news"
+    },
+    "triage": {
+      "category": "AI情勢・トレンド",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "OpenAIは最上位AIモデル「GPT-6.3 Astra」を発表し、動画・音声の直接理解や長時間自律稼働に対応させた。\n標準速度であればChatGPTの同料金枠内で前世代の約3倍利用でき、API料金も据え置かれている。\nコーディングや専門業務、デザインなどの処理性能が全般的に向上している。",
+      "impact": "最新フラッグシップモデルの性能向上とコストパフォーマンスの改善により、AI活用の費用対効果が大きく変わる。",
+      "tags": [
+        "LLM",
+        "Multimodal",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/kakogenzai/articles/336990e9d8c031",
+      "title": "Claude Codeの料金は月$20のProから。上限次第でMax・Ultra",
+      "published": "2026-12-13T01:42:16+09:00",
+      "source": "Zenn",
+      "source_type": "article"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "コーディングエージェント「Claude Code」の料金体系と利用上限について、公式情報を基に整理して解説している。\n単体の料金はなく、Claudeの有料プラン（Pro/Max/Ultraなど）への加入またはAPI従量課金で利用する仕組みである。\n個人の開発者が業務で導入する際のコスト感やプラン選択の判断材料を提供している。",
+      "impact": "開発現場へのコーディングエージェント導入時におけるライセンスコストの試算やプラン選定に直接役立つ。",
+      "tags": [
+        "CodingAgent",
+        "AISF",
+        "Productivity",
+        "Tool"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://ollama.com/blog/open-models-long-horizon-agents",
+      "title": "Making open models work for long-horizon agentic workloads",
+      "published": "2026-11-16T09:00:00+09:00",
+      "source": "Ollama",
+      "source_type": "article"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "長期にわたるエージェントタスクにおいてオープンモデルを活用するためのアプローチについて解説している。\nプレフィックスキャッシングを活用することで、対話の長期化に伴うコーディングエージェントの速度低下を防ぐ仕組みを説明する。\nプロンプトやツール呼び出し、推論ルーティングの最適化によりモデルの処理結果を再利用可能にする。",
+      "impact": "複雑かつ長期化するAIコーディングエージェントのパフォーマンスとレスポンス速度を維持するための設計上の知見が得られる。",
+      "tags": [
+        "Agent",
+        "CodingAgent",
+        "LLM",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-jamf-built-an-agentic-ai-assistant-with-amazon-bedrock-agentcore/",
+      "title": "How Jamf built an agentic AI assistant with Amazon Bedrock AgentCore",
+      "published": "2026-12-11T07:29:27+09:00",
+      "source": "AWS",
+      "source_type": "news"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "JamfがAmazon Bedrock等を活用してApple端末フリートを自然言語でクエリできるエージェント型AIアシスタントを構築した事例である。\nAmazon Bedrock、Strands Agents SDK、AgentCoreを用いて本番環境のスケーラブルなシステムを実現している。\nマルチテナント環境におけるセキュリティとオブザーバビリティを担保したエンタープライズ向けAIエージェントのアーキテクチャを示している。",
+      "impact": "AWS環境でセキュアかつスケーラブルな業務向けAIエージェントを実装・運用するためのベストプラクティスを学べる。",
+      "tags": [
+        "Agent",
+        "AWS",
+        "Cloud",
+        "Security"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/",
+      "title": "Develop NVIDIA OptiX Applications Faster with MockOptix",
+      "published": "2026-12-11T02:00:00+09:00",
+      "source": "NVIDIA",
+      "source_type": "news"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "NVIDIA OptiXアプリケーションの開発においてMockOptixを活用してAIコーディングエージェントを効率化する手法を紹介している。\nAIコーディングエージェントによるAPIリファクタリングや機能追加を迅速に行うためのモック環境を提供する。\n複雑な構造体の変更やAPI呼び出しの修正を安全かつ高速に自動化する開発プロセスに寄与する。",
+      "impact": "専門性の高いグラフィックス開発領域において、AIコーディングエージェントの検証や実装をスムーズにする開発環境の整備手法を取り入れられる。",
+      "tags": [
+        "CodingAgent",
+        "AISF",
+        "Productivity",
+        "Tool"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/iroha1203/articles/6e545459a4aeef",
+      "title": "ArchSig: AI駆動開発と形式手法",
+      "published": "2026-12-13T04:30:40+09:00",
+      "source": "Zenn",
+      "source_type": "article"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "AI駆動開発の時代において形式手法や数学的計算核を取り入れる意義と思想について解説している。\n建築における構造計算のように、ソフトウェアの安全性や整合性を数学的に保証するアプローチを提案する。\nAIによるコード生成の信頼性を高めるための品質保証や検証のあり方に新たな示唆を与える。",
+      "impact": "AIによる自動生成コードの品質や安全性に懸念がある開発組織において、形式手法を用いた厳密な検証アプローチを導入する際の理論的背景となる。",
+      "tags": [
+        "AISF",
+        "Testing",
+        "Evaluation",
+        "Research"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/ebizuka/articles/6e029d0ba72bb2",
+      "title": "Claude Code に毎回読ませる文書が16万字に育ったので、決まり・今の状態・記録に分けた",
+      "published": "2026-12-13T01:30:51+09:00",
+      "source": "Zenn",
+      "source_type": "article"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Claude Codeを用いた個人開発において、肥大化したコンテキスト文書の構造化と管理方法を共有している。\n総計16万字に及んだCLAUDE.mdやプロンプトファイルを「決まり」「今の状態」「記録」に分離した。\nAIコーディングエージェントの長期運用におけるコンテキスト管理や開発プロセスの効率化に役立つ。",
+      "impact": "コーディングエージェントを大規模な開発や長期間のプロジェクトに適用する際、指示書や進捗記録の適切な分割管理によってエージェントのパフォーマンスを維持できる。",
+      "tags": [
+        "CodingAgent",
+        "Productivity",
+        "AISF",
+        "Tool"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://ollama.com/blog/speech-models",
+      "title": "Speech models in Ollama",
+      "published": "2026-10-24T09:00:00+09:00",
+      "source": "Ollama",
+      "source_type": "article"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Ollamaが音声モデルのサポートを開始し、第一弾としてGradiumの「Phonon」に対応した。\nテキストを5言語・多数の音声で読み上げ、ストリーミング生成をApple Silicon上で高速に実行できる。\nローカル環境での音声合成処理の実装や、オンデバイスAIの用途拡大に寄与する。",
+      "impact": "ローカル環境で動作する音声合成機能をアプリケーションに組み込む際の検証コストを大幅に引き下げ、開発の選択肢を広げる。",
+      "tags": [
+        "LocalLLM",
+        "Multimodal",
+        "Tool"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/build-conversational-voice-agents-on-webrtc-with-amazon-ivs/",
+      "title": "Build conversational voice agents on WebRTC with Amazon IVS",
+      "published": "2026-12-11T06:29:28+09:00",
+      "source": "AWS",
+      "source_type": "news"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "Amazon IVSとAmazon Nova 2.5 Sonicを用いたWebRTCでの会話型音声エージェントの構築方法を解説しています。\nヘッドレスなLinux GoサービスがIVSステージに参加し、ブラウザ音声をWebRTCで受領してBedrock経由でモデルに接続します。\n低遅延でリアルタイムな音声対話システムの実現に活用できます。",
+      "impact": "リアルタイム音声対話アプリをAWS環境で低遅延に実装する際の具体的なアーキテクチャ設計として参考になります。",
+      "tags": [
+        "Agent",
+        "Multimodal",
+        "AWS",
+        "Architecture"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/11/news039.html",
+      "title": "もう「AI＝新入社員」の企業も――GeminiのAIエージェント、日本含め提供開始 仕事のやり方はどう変わる？",
+      "published": "2026-12-11T18:00:00+09:00",
+      "source": "ITmedia AI+",
+      "source_type": "news"
+    },
+    "triage": {
+      "category": "AI情勢・トレンド",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "Google Cloudが「Geminiエージェント」のグローバル提供を開始したことを伝えています。\nGemini 4 Neonへの最適化や特化型AI「minis」、Microsoft Entra ID連携などのガバナンス機能が強化されています。\n企業の業務プロセスへのAIエージェント導入とセキュリティ統制の管理に利用されます。",
+      "impact": "エンタープライズ領域におけるAIエージェントの導入や、ID管理連携を含むガバナンス設計のトレンドを把握できます。",
+      "tags": [
+        "Agent",
+        "Cloud",
+        "Security"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://www.publickey1.jp/blog/26/openai_dotssalesforcechatgptforce.html",
+      "title": "OpenAI dotsと話すとSalesforceでの状況把握や見積もり作成など営業対応を実現、「ChatGPTforce」発表",
+      "published": "2026-12-08T00:16:33+09:00",
+      "source": "Publickey",
+      "source_type": "news"
+    },
+    "triage": {
+      "category": "AI情勢・トレンド",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "米SalesforceとOpenAIが提携を強化し、プロダクトを統合した「ChatGPTforce」を発表したというニュースです。\nChatGPTにヘッドレスのSalesforceを直接組み込むことで、状況把握や見積もり作成などの営業対応を実現します。\nCRMシステムと生成AIの高度な連携による業務効率化に活用されます。",
+      "impact": "主要なSaaSプラットフォームと生成AIの統合が進む中で、業務アプリケーションのアーキテクチャや機能拡張の方向性を理解できます。",
+      "tags": [
+        "Agent",
+        "Cloud",
+        "Database"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/bicerin_lab/articles/orca-coordinator-and-workers",
+      "title": "Orca で Claude を並べるとき、取りまとめ役に任せること・任せないこと",
+      "published": "2026-12-13T01:14:51+09:00",
+      "source": "Zenn",
+      "source_type": "article"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "複数のClaude Codeを並行稼働させる際に、取りまとめ役のAIをどのように配置し役割分担すべきかを解説しています。\n複数台の運用では単なる数や処理能力の増強以上に、全体を統括するオーケストレーションの設計が重要であるとしています。\n複数エージェントによる開発プロセスの自動化や組織的運用の知見として活用できます。",
+      "impact": "コーディングエージェントを複数並行させて開発プロセスを自動化・スケールさせる際のオーケストレーション設計に直結する知見を提供します。",
+      "tags": [
+        "Agent",
+        "CodingAgent",
+        "AISF",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/usia2525/articles/9c6e8b2d940593",
+      "title": "自宅インフラのAIセキュリティ監査に『学習』を入れる ― 誤検知を減らす評価ゲートの設計",
+      "published": "2026-12-12T22:02:23+09:00",
+      "source": "Zenn",
+      "source_type": "article"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "自宅インフラのセキュリティ監査にローカルLLMを用いた監査基盤「Aegis-Zero」の運用事例を紹介しています。\n脆弱性診断や侵入検知の判定にセキュリティ特化のローカルLLMを組み込み、誤検知を減らす評価ゲートを設計しています。\nインフラ運用やセキュリティ監査におけるAI生成結果の検証・品質保証プロセスに活用されます。",
+      "impact": "インフラ運用のセキュリティ監査や検証プロセスにおいて、ローカルLLMと評価ゲートを組み合わせて信頼性を担保する実践的なアプローチを学べます。",
+      "tags": [
+        "LocalLLM",
+        "Security",
+        "Evaluation",
+        "DevOps"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://qiita.com/satoshiota-schoo/items/355e10b968be44d4f0a0",
+      "title": "AIに書かせる前に人が仕切りを作る ── Vlad Khononov さんの基調講演「AI時代における3つの境界」から",
+      "published": "2026-12-13T07:11:53+09:00",
+      "source": "Qiita",
+      "source_type": "article"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "アーキテクチャカンファレンスでの基調講演をもとに、AI時代における開発の境界線と人の役割について論じています。\nAIにコードを書かせる前に人間側が明確な仕切りや境界設計を行うことの重要性を指摘しています。\nAI駆動開発における仕様定義やアーキテクチャ統制のあり方を考える際に利用されます。",
+      "impact": "AIによるコード生成プロセスを組織に導入する際、人間がどのような上流工程やガードレールを定義すべきかというガバナンスの示唆を与えます。",
+      "tags": [
+        "AISF",
+        "Architecture",
+        "CodeReview",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://ollama.com/blog/clef",
+      "title": "Clef is available on Ollama's cloud",
+      "published": "2026-10-19T09:00:00+09:00",
+      "source": "Ollama",
+      "source_type": "article"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Cloudflare製の27Bマルチモーダル意思決定モデル「Clef」がOllamaで利用可能になったことを伝えています。\nローカル環境およびOllamaのクラウド環境の両方で実行できるようになりました。\nオンデバイスまたはプライベート環境でのマルチモーダル推論モデルの検証・導入に活用されます。",
+      "impact": "比較的大規模なマルチモーダルオープンモデルを手元やプライベートクラウドで手軽に評価・実行できるようになり、検証プロセスの選択肢が広がります。",
+      "tags": [
+        "LocalLLM",
+        "Multimodal",
+        "LLM",
+        "Tool"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-databox-built-personalization-into-genie-with-amazon-bedrock-agentcore-memory/",
+      "title": "How Databox built personalization into Genie with Amazon Bedrock AgentCore Memory",
+      "published": "2026-12-11T05:12:17+09:00",
+      "source": "AWS",
+      "source_type": "news"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "Databox社がAmazon Bedrock AgentCore Memoryを用いてAIアナリストに長期記憶を実装した事例を紹介している。\nマネージドな記憶サービスを活用して各ユーザーの文脈を対話間で引き継ぐ仕組みを構築している。\n小規模なチームがマネージドサービスを導入して全ユーザーへ展開した際の実装アプローチと結果を示している。",
+      "impact": "LLMアプリにおけるステート管理や長期記憶の実装設計において、マネージドサービス活用の具体的な参考になります。",
+      "tags": [
+        "Agent",
+        "RAG",
+        "AWS",
+        "Backend"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/zirin/articles/dcc834ab1f4657",
+      "title": "立ち絵 1 枚から動く 2D キャラへ：AI が作った部品の「おかしい所」をプログラムに見つけさせる",
+      "published": "2026-12-13T03:36:46+09:00",
+      "source": "Zenn",
+      "source_type": "article"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "1枚の立ち絵から自動パイプラインで動く2Dキャラクターを作成する取り組みにおける品質検証の手法を解説している。\nAI生成されたアニメーションやパーツの不具合を、プログラムによって自動検出させる仕組みを取り上げている。\nAI生成物の品質保証や自動検証パイプラインを構築する際の具体的なアプローチと知見を提供している。",
+      "impact": "AIによる自動生成プロセスにおいて、生成物の品質不良を検知・検証するハーネス構築の実務的な知見が得られます。",
+      "tags": [
+        "Testing",
+        "Productivity",
+        "Python",
+        "Tool"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/bicerin_lab/articles/ai-says-not-found-hook",
+      "title": "AI はよく「無い」と言う ── Obsidian×Claude Code で早合点を止める hook",
+      "published": "2026-12-13T01:14:51+09:00",
+      "source": "Zenn",
+      "source_type": "article"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Claude Codeを用いたドキュメント管理において、AIの早合点や誤った断言を防ぐためのhook機構の実装を解説している。\n開発タスクを広範囲に自動化する際、AIが不正確な情報を自信を持って出力するリスクを抑制する仕組みを紹介している。\nコーディングエージェントの実務運用におけるハルシネーション対策やガードレールの構築に活用できる。",
+      "impact": "コーディングエージェントや開発支援AIの出力を制御し、実務における安全な運用と品質担保を向上させることができます。",
+      "tags": [
+        "CodingAgent",
+        "Agent",
+        "Productivity",
+        "Tool"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/microsoft/articles/261212-lean-at-zennfess",
+      "title": "#Zennfes Autumn 2026 で登壇しました (Lean 入門 + local LLM)",
+      "published": "2026-12-12T20:31:56+09:00",
+      "source": "Zenn",
+      "source_type": "article"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "イベントでの登壇において、Leanを用いた定理証明とローカルLLMを組み合わせたデモの実施事例を紹介している。\nローカル環境に特化したハードウェア上で小型のAIモデルを動作させ、数学的な推論や証明学習を実践している。\nオンデバイス環境でのローカルLLM活用や推論能力の検証における具体的なユースケースを示している。",
+      "impact": "ローカルLLMをオンデバイス環境で動作させ、高度な推論タスクや専門的なドメインへ応用する際の参考になります。",
+      "tags": [
+        "LocalLLM",
+        "Research",
+        "LLM"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+      "title": "Unpatched critical vulnerabilities in orjson",
+      "published": "2026-12-11T17:30:19+09:00",
+      "source": "Simon Willison",
+      "source_type": "article"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "Trail of Bits社がPythonとCで実装されたJSONパースライブラリorjsonに未修復の重大な脆弱性を発見した。\nメンテナ側がパッチをリリースできない状況であり、信頼できないソースの処理には直ちに対策が必要である。\nvLLMやDSPyなどの主要なAI・LLM関連パッケージも依存関係に含んでおり、影響範囲の確認と代替フォークへの移行が推奨される。",
+      "impact": "AI開発環境や推論フレームワーク（vLLM等）の依存ライブラリにおけるサプライチェーンリスクを確認し、セキュリティ対策を講じる必要があります。",
+      "tags": [
+        "Security",
+        "Python",
+        "Backend"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+      "title": "Try your Google AI Ultra plan in eligible coding agents",
+      "published": "2026-12-10T07:30:00+09:00",
+      "source": "Google",
+      "source_type": "news"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "Googleが対象となるコーディングエージェントでGoogle AI Ultraプランの利用が可能になったことを発表した。\nGeminiモデルを参加型コーディングエージェントから直接活用できるようになる機能連携の告知である。\n開発者は各種コーディング支援ツールやエージェント上で最新のGeminiを組み込んで利用できる。",
+      "impact": "AIエージェントを活用した開発ワークフローにおいて、Googleの最新モデルを選択肢に組み込むことで実装効率の向上が期待できます。",
+      "tags": [
+        "Agent",
+        "CodingAgent",
+        "Tool",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/",
+      "title": "Track agent failures with continuous insights in Amazon Bedrock AgentCore",
+      "published": "2026-12-11T04:11:01+09:00",
+      "source": "AWS",
+      "source_type": "news"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "Amazon Bedrock AgentCoreにエージェントの継続的な失敗を追跡する新機能Continuous insightsが追加された。\n評価済みセッションから繰り返し発生する障害を安定したIDを持つインサイトとしてグループ化する。\nプロンプト、ツール、モデルの変更が障害の解決に寄与したかを継続的に検証・追跡できるようになる。",
+      "impact": "本番運用中のAIエージェントにおけるトラブルシューティングや品質改善サイクルの効率化に直接活用できます。",
+      "tags": [
+        "Agent",
+        "AWS",
+        "Evaluation",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/chaoslabwork/articles/even-g2-antigravity-custom-agent-hub-widget",
+      "title": "Even G2 × ローカルAIエージェント統合！Custom Agent・ACPラッパー・Even Hub連携とTailscale境界防御",
+      "published": "2026-12-13T03:18:37+09:00",
+      "source": "Zenn",
+      "source_type": "article"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "スマートグラスEven Realities G2とローカルAIエージェントを統合するワークフローの工夫について解説している。\nHUD上の狭い表示領域に対する長文出力の課題やチャットとCLIの役割分担を解決する構成を示している。\nCustom AgentやACPラッパー、Tailscaleを用いた境界防御による実践的な連携ノウハウを提供している。",
+      "impact": "エッジデバイスやスマートグラスを活用したローカルLLM・エージェントシステムのアーキテクチャ設計やセキュリティ境界の構築に役立ちます。",
+      "tags": [
+        "LocalLLM",
+        "Agent",
+        "Security",
+        "Architecture"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/hama_jp/articles/6dbc3abe78d2c0",
+      "title": "ローカルのQwen4を6つのコーディングハーネスで動かしたら、差が出たのは「出力の量」と「直し方」だった",
+      "published": "2026-12-12T15:06:14+09:00",
+      "source": "Zenn",
+      "source_type": "article"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "ローカル環境でQwenモデルを6種類のコーディングハーネスで動作させ比較した実検証をまとめている。\nハーネスの違いによってモデルの出力量やエラーからの復旧方法に明確な差が出ることを明らかにしている。\nオープンウェイトモデルを実務のコーディング環境に組み込む際のハーネス選定や環境構築の知見が得られる。",
+      "impact": "ローカルLLMやオープンウェイトモデルを用いたAI開発環境の構築・評価において、適切な実行環境を選択するための参考になる。",
+      "tags": [
+        "LocalLLM",
+        "CodingAgent",
+        "Evaluation",
+        "Python"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+      "published": "2026-12-08T01:54:29+09:00",
+      "source": "GitHub",
+      "source_type": "news"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "AIコーディングタスクのターンごとにモデルやワークフロー、推論コストを動的に選択するCopilot Fusionを発表している。\nArtificial Analysis Coding Agent Indexで首位を獲得しつつ、コストを3分の1に抑えた実績を持つ。\nエージェントの最適化とコスト効率の両立を実現したアーキテクチャの方向性を示している。",
+      "impact": "AIコーディングエージェントの導入コストを抑えながらパフォーマンスを最大化するためのモデル選定・ワークフロー設計の参考になる。",
+      "tags": [
+        "Agent",
+        "CodingAgent",
+        "Productivity",
+        "Architecture"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://www.itmedia.co.jp/news/article/2612/11/2000003953/",
+      "title": "Google、音声文字起こし特化の「Gemini Transcribe 1」発表 YouTubeの字幕も高精度に",
+      "published": "2026-12-11T12:32:56+09:00",
+      "source": "ITmedia AI+",
+      "source_type": "news"
+    },
+    "triage": {
+      "category": "AI情勢・トレンド",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "Googleが音声文字起こし特化型AIモデル「Gemini Transcribe 1」およびリアルタイム用のLive 1を発表した。\n精度の大幅な向上とAPI料金の引き下げを実現し、開発者や企業向けに提供を開始している。\n一般向けにはGeminiアプリやYouTubeの自動字幕、Chrome等に順次展開される。",
+      "impact": "音声認識や文字起こし機能を組み込んだアプリケーションのコスト削減と精度向上の検討材料になる。",
+      "tags": [
+        "Multimodal",
+        "Tool",
+        "Cloud"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/saetag/articles/day21-act1-review",
+      "title": "【Day 21】DGX Sparkで20日遊んでわかったこと。ローカルAIの向き・不向きをふりかえる",
+      "published": "2026-12-12T12:01:17+09:00",
+      "source": "Zenn",
+      "source_type": "article"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "自宅のAI環境で様々な実験を行った長期連載の総括記事である。\n明細データの処理において、小さいAIに集計済みの表を渡す方が大きいAIに生データを渡すより結果が良好だった知見などを紹介している。\nローカル環境におけるモデルの規模感やタスクごとの向き・不向きの実践的な判断材料を提供する。",
+      "impact": "ローカルLLMやオンデバイス環境の導入において、データの的前処理の工夫やモデル選定の具体的な実務知見が得られる。",
+      "tags": [
+        "LocalLLM",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
+      "title": "How do you build securely when AI is writing more of the code?",
+      "published": "2026-12-03T03:30:34+09:00",
+      "source": "GitHub",
+      "source_type": "news"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "AIによるコード生成量が増加する中で、開発の安全性をどう担保するかを解説した記事である。\n静的解析とAIを活用したセキュリティ分析を開発ワークフローに組み込む手法を紹介している。\nAI駆動開発におけるセキュリティリスクへの対策やガバナンスのあり方を示している。",
+      "impact": "コーディングエージェントの導入やAIによる実装自動化を進める際、品質とセキュリティを維持するためのガバナンス設計に直結する知見が得られる。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Security",
+        "DevOps"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:57:54+09:00"
   }
 ]
