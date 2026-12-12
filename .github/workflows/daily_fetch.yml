@@ -37,6 +37,7 @@ jobs:
           DAILY_MAX: ${{ vars.DAILY_MAX }}
           MIN_SCORE: ${{ vars.MIN_SCORE }}
           MUST_WATCH_MAX: ${{ vars.MUST_WATCH_MAX }}
+          PAPER_MAX_PER_DAY: ${{ vars.PAPER_MAX_PER_DAY }}
           GEMINI_FALLBACK_MODELS: ${{ vars.GEMINI_FALLBACK_MODELS }}
         run: python scripts/fetch_feeds.py
 

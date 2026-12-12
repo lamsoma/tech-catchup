@@ -61,6 +61,7 @@ git push -u origin main
 | Variable | `DAILY_MAX` | 1日に掲載する最大件数（既定 9） |
 | Variable | `MIN_SCORE` | 掲載対象とする relevance_score の下限（既定 4） |
 | Variable | `MUST_WATCH_MAX` | 1日に優先確保する重点ウォッチの上限（既定 6） |
+| Variable | `PAPER_MAX_PER_DAY` | 1日に掲載する論文（arXiv）の上限（既定 1） |
 | Variable | `GEMINI_FALLBACK_MODELS` | 混雑時などの代替モデル（カンマ区切り。未指定なら自動選択） |
 
 ### 3. GitHub Pages を有効化
@@ -152,7 +153,7 @@ python scripts/process_issue.py --event sample_event.json --kind stock --dry-run
 
 ## 仕組みと運用メモ
 
-- **収集ソース**（`scripts/fetch_feeds.py` の `SOURCES`）: OpenAI News / Hugging Face Blog / Zenn（LLM・AI トピック）/ arXiv（`cat:cs.CL OR cat:cs.AI` の新着）に加え、取りこぼし防止用に arXiv のローカルLLM系クエリ（quantization, SLM, post-training, GRPO, distillation）と AISF（AI Software Factory）系クエリ（cs.SE のコーディングエージェント・コード生成・プログラム修正・テスト生成・コードレビュー等）を取得します。AISF は、AI でソフトウェア開発プロセスそのものを仕組み化・自動化する話題（仕様駆動開発、実装→検証→レビューのパイプライン、AI 生成コードの品質保証・統制など）を指します。
+- **収集ソース**（`scripts/fetch_feeds.py` の `SOURCES`）: 企業ニュース（OpenAI / Google DeepMind / Google AI / GitHub / AWS ML / NVIDIA / Hugging Face）、日本語の IT ニュース（ITmedia AI+ / Publickey）、技術記事（Zenn の LLM・AI・Claude Code・ローカルLLM トピック / Qiita / Simon Willison / Ollama）が中心です。論文は取りこぼし防止用に arXiv の AISF（AI Software Factory）系・ローカルLLM 系クエリを各 3 件だけ取得し、掲載は 1 日 1 本まで（`PAPER_MAX_PER_DAY`）にしています。AISF は、AI でソフトウェア開発プロセスそのものを仕組み化・自動化する話題（仕様駆動開発、実装→検証→レビューのパイプライン、AI 生成コードの品質保証・統制など）を指します。
 - **選別**: Gemini が各記事に `category`（AI情勢・トレンド / エージェント・開発 / AISF・ガバナンス / ローカルLLM）、`priority_flag`（MUST_WATCH / NORMAL）、`relevance_score`（1〜5）、3 行要約、業務への示唆（`impact`）を付けます。スコア 4 以上のうち MUST_WATCH を最大 6 本まで優先して確保し、残り枠をそれ以外のスコア上位で埋めて 1 日最大 9 本を掲載します（一般記事が足りない日は重点ウォッチで埋めます）。MUST_WATCH は記事の主題そのものが重点領域の場合に限り、キーワードが一致するだけの記事は対象外になるよう指示しています。同じ日に再実行した場合は残り枠の分だけ追加します。
 - **持ち越し**: スコア 4 以上なのに枠に入らなかった記事は、評価結果ごと `data/backlog.json` に 3 日間残し、翌日以降の候補にします（Gemini は呼び直しません）。スコア不足の記事と持ち越し期限が切れた記事の URL は `data/seen.json` に 60 日間記録し、再評価しません。
 - **混雑時**: Gemini が混雑（5xx）を返し続けたり、モデルが提供終了（404）だったりした場合は、API のモデル一覧から Flash 系の代替モデルを選んで切り替えます。

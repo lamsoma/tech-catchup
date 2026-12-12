@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """AI 関連の新着を収集し、Gemini で分類・採点・要約して、1日 8〜9 本を data/feeds.json に追記する。
 
-収集: OpenAI News / Hugging Face Blog / Zenn (LLM・AI トピック) / arXiv（全般＋ローカルLLM・AISF 重点クエリ）
+収集: 企業ニュース（OpenAI / Google / GitHub / AWS / NVIDIA / Hugging Face）、日本語ITニュース（ITmedia AI+ / Publickey）、
+      技術記事（Zenn / Qiita / Simon Willison / Ollama）を中心に、論文は arXiv の重点クエリを少数だけ（掲載は1日1本まで）
       ※ AISF = AI Software Factory（AI によるソフトウェア開発プロセスの仕組み化）
 選別: relevance_score >= MIN_SCORE の記事のうち、MUST_WATCH（AISF・ガバナンス / ローカルLLM）を最大 MUST_WATCH_MAX 本
       優先確保し、残り枠をそれ以外のスコア上位で埋める。枠に入らなかった記事は data/backlog.json に BACKLOG_DAYS 日
@@ -20,6 +21,7 @@
     DAILY_MAX           1日に掲載する最大件数（既定 9。同日に再実行した場合は残り枠のみ）
     MIN_SCORE           掲載対象とする relevance_score の下限（既定 4）
     MUST_WATCH_MAX      1日に優先確保する重点ウォッチの上限（既定 6。一般記事が足りない日はこれを超えて埋める）
+    PAPER_MAX_PER_DAY   1日に掲載する論文（arXiv）の上限（既定 1）
     BACKLOG_DAYS        枠外の評価済み記事を持ち越す日数（既定 3）
     GEMINI_FALLBACK_MODELS  混雑・提供終了時の代替モデル（カンマ区切り。未指定ならモデル一覧から Flash 系を自動選択）
     MAX_FEED_ITEMS      feeds.json に保持する最大件数（既定 1000）
@@ -53,25 +55,44 @@ DAILY_MAX = env_int("DAILY_MAX", 9)
 MIN_SCORE = env_int("MIN_SCORE", 4)
 MUST_WATCH_MAX = env_int("MUST_WATCH_MAX", 6)
 BACKLOG_DAYS = env_int("BACKLOG_DAYS", 3)
+PAPER_MAX_PER_DAY = env_int("PAPER_MAX_PER_DAY", 1)
 MAX_FEED_ITEMS = env_int("MAX_FEED_ITEMS", 1000)
 SEEN_RETENTION_DAYS = env_int("SEEN_RETENTION_DAYS", 60)
 CONTENT_LIMIT = 2500  # 1記事あたり LLM に渡す最大文字数
 
 ARXIV_API = "https://export.arxiv.org/api/query"
 
-# hint は Gemini に「どの重点クエリで拾った記事か」を伝える補助情報（分類の決め手にはしない）
-# 重点クエリを先に並べ、同じ論文が全般クエリにも出た場合は重点側として扱う
+# type: news（企業・メディアのニュース）/ article（技術記事）/ paper（論文。掲載は1日 PAPER_MAX_PER_DAY 本まで）
+# hint は Gemini に「どの経路で拾った記事か」を伝える補助情報（分類の決め手にはしない）
+# limit はソースごとの取得件数（省略時 PER_SOURCE_LIMIT）。投稿の多いソースは絞っている
 SOURCES = [
-    {"name": "arXiv", "kind": "arxiv", "hint": "AISF（AI Software Factory）重点クエリ",
+    # 企業ニュース・公式ブログ
+    {"name": "OpenAI", "type": "news", "url": "https://openai.com/news/rss.xml"},
+    {"name": "Google DeepMind", "type": "news", "url": "https://deepmind.google/blog/rss.xml"},
+    {"name": "Google", "type": "news", "url": "https://blog.google/technology/ai/rss/", "hint": "Google AI ブログ"},
+    {"name": "GitHub", "type": "news", "url": "https://github.blog/ai-and-ml/feed/", "hint": "GitHub Blog AI & ML"},
+    {"name": "AWS", "type": "news", "url": "https://aws.amazon.com/blogs/machine-learning/feed/",
+     "hint": "AWS Machine Learning Blog", "limit": 6},
+    {"name": "NVIDIA", "type": "news", "url": "https://developer.nvidia.com/blog/feed",
+     "hint": "NVIDIA Technical Blog", "limit": 6},
+    {"name": "Hugging Face", "type": "news", "url": "https://huggingface.co/blog/feed.xml"},
+    # 日本語の IT ニュース
+    {"name": "ITmedia AI+", "type": "news", "url": "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml"},
+    {"name": "Publickey", "type": "news", "url": "https://www.publickey1.jp/atom.xml"},
+    # 技術記事
+    {"name": "Zenn", "type": "article", "url": "https://zenn.dev/topics/llm/feed", "hint": "Zenn LLMトピック"},
+    {"name": "Zenn", "type": "article", "url": "https://zenn.dev/topics/ai/feed", "hint": "Zenn AIトピック"},
+    {"name": "Zenn", "type": "article", "url": "https://zenn.dev/topics/claudecode/feed", "hint": "Zenn Claude Codeトピック"},
+    {"name": "Zenn", "type": "article", "url": "https://zenn.dev/topics/localllm/feed", "hint": "Zenn ローカルLLMトピック"},
+    {"name": "Qiita", "type": "article", "url": "https://qiita.com/tags/llm/feed", "hint": "Qiita LLMタグ"},
+    {"name": "Simon Willison", "type": "article", "url": "https://simonwillison.net/atom/everything/", "limit": 6},
+    {"name": "Ollama", "type": "article", "url": "https://ollama.com/blog/rss.xml", "limit": 3},
+    # 論文（重点領域の取りこぼし防止用に少数だけ）
+    {"name": "arXiv", "type": "paper", "kind": "arxiv", "limit": 3, "hint": "AISF（AI Software Factory）重点クエリ",
      "query": 'cat:cs.SE AND (ti:agent OR ti:agentic OR ti:LLM OR ti:"code generation" OR ti:"program repair"'
               ' OR ti:"test generation" OR ti:"code review" OR ti:"software engineering" OR ti:SWE)'},
-    {"name": "arXiv", "kind": "arxiv", "hint": "ローカルLLM・推論最適化・Post-training 重点クエリ",
+    {"name": "arXiv", "type": "paper", "kind": "arxiv", "limit": 3, "hint": "ローカルLLM・推論最適化・Post-training 重点クエリ",
      "query": "cat:cs.CL AND (ti:quantization OR ti:SLM OR ti:post-training OR ti:GRPO OR ti:distillation)"},
-    {"name": "OpenAI", "kind": "rss", "url": "https://openai.com/news/rss.xml"},
-    {"name": "Hugging Face", "kind": "rss", "url": "https://huggingface.co/blog/feed.xml"},
-    {"name": "Zenn", "kind": "rss", "url": "https://zenn.dev/topics/llm/feed", "hint": "Zenn LLMトピック"},
-    {"name": "Zenn", "kind": "rss", "url": "https://zenn.dev/topics/ai/feed", "hint": "Zenn AIトピック"},
-    {"name": "arXiv", "kind": "arxiv", "query": "cat:cs.CL OR cat:cs.AI"},
 ]
 
 CATEGORIES = ("AI情勢・トレンド", "エージェント・開発", "AISF・ガバナンス", "ローカルLLM")
@@ -120,6 +141,7 @@ relevance_score（1〜5 の整数。実務家にとっての読む価値）:
 - 3: 余裕があれば読みたい
 - 2: 初心者向けの入門・ハンズオン、「〜してみた」程度の内容、単なるツール紹介や宣伝
 - 1: AIとほぼ無関係、または中身の乏しい記事
+企業の公式発表・業界ニュースと、現場の知見がある技術記事を重視すること。研究論文は、実務への具体的な示唆が明確な場合のみ 4 以上にする。
 
 summary: ちょうど3行。何の話か／要点・新規性／結果や使いどころ、の順を目安に。誇張や推測はしない。
 impact: SE・コンサル業務またはAIエンジニアの開発業務にとって「何が変わるか・どう使えるか」を1〜2文で具体的に。
@@ -188,7 +210,7 @@ def http_get(url: str, **kwargs) -> requests.Response:
 
 def fetch_feed(src: dict, limit: int) -> list[dict]:
     """RSS / Atom / arXiv API を取得してアイテム化。"""
-    if src["kind"] == "arxiv":
+    if src.get("kind", "rss") == "arxiv":
         resp = http_get(ARXIV_API, params={
             "search_query": src["query"], "sortBy": "submittedDate", "sortOrder": "descending",
             "max_results": limit,
@@ -203,12 +225,12 @@ def fetch_feed(src: dict, limit: int) -> list[dict]:
         if not link or not title:
             continue
         item = {
-            "url": canonical_url(link, src["kind"]),
+            "url": canonical_url(link, src.get("kind", "rss")),
             "title": title,
             "published": parse_date(e),
             "content": clean_text(e.get("summary") or e.get("description"), CONTENT_LIMIT),
         }
-        if src["kind"] == "arxiv":
+        if src.get("kind", "rss") == "arxiv":
             item["authors"] = [a["name"] for a in e.get("authors", []) if a.get("name")][:5]
         items.append(item)
     return items
@@ -219,6 +241,7 @@ def fetch_source(src: dict) -> list[dict]:
     items = fetch_feed(src, limit)
     for it in items:
         it["source"] = src["name"]
+        it["source_type"] = src.get("type", "article")
         if src.get("hint"):
             it["hint"] = src["hint"]
     return items
@@ -230,19 +253,42 @@ def interleave(lists: list[list[dict]]) -> list[dict]:
 
 
 # ---------------------------------------------------------------- selection
-def select_daily(pool: list[tuple[dict, dict]], slots: int, must_today: int = 0) -> list[tuple[dict, dict]]:
+def is_paper(item: dict) -> bool:
+    return item.get("source_type") == "paper" or item.get("source") == "arXiv"
+
+
+def select_daily(pool: list[tuple[dict, dict]], slots: int, must_today: int = 0,
+                 papers_today: int = 0) -> list[tuple[dict, dict]]:
     """MUST_WATCH を最大 MUST_WATCH_MAX 本まで優先確保し、残り枠を NORMAL のスコア上位で埋める。
-    NORMAL が足りずに枠が余った場合は、上限を超えた MUST_WATCH で埋める。"""
+    NORMAL が足りずに枠が余った場合は、上限を超えた MUST_WATCH で埋める。
+    論文は1日 PAPER_MAX_PER_DAY 本まで（同日に掲載済みの本数も数える）。"""
     def rank(x: tuple[dict, dict]):
         return (x[1]["relevance_score"], x[0].get("published") or "")
 
     eligible = [x for x in pool if x[1]["relevance_score"] >= MIN_SCORE]
     must = sorted((x for x in eligible if x[1]["priority_flag"] == "MUST_WATCH"), key=rank, reverse=True)
     normal = sorted((x for x in eligible if x[1]["priority_flag"] != "MUST_WATCH"), key=rank, reverse=True)
-    must_slots = max(0, min(slots, MUST_WATCH_MAX - must_today))  # 同日に掲載済みの重点ウォッチも上限に数える
-    picked = must[:must_slots]
-    picked += normal[:slots - len(picked)]
-    picked += must[must_slots:][:slots - len(picked)]
+    picked: list[tuple[dict, dict]] = []
+    taken: set[int] = set()
+    papers_left = max(0, PAPER_MAX_PER_DAY - papers_today)
+
+    def take(candidates: list[tuple[dict, dict]], limit: int) -> None:
+        nonlocal papers_left
+        n = 0
+        for x in candidates:
+            if len(picked) >= slots or n >= limit:
+                return
+            if id(x) in taken or (is_paper(x[0]) and papers_left <= 0):
+                continue
+            if is_paper(x[0]):
+                papers_left -= 1
+            picked.append(x)
+            taken.add(id(x))
+            n += 1
+
+    take(must, max(0, MUST_WATCH_MAX - must_today))  # 同日に掲載済みの重点ウォッチも上限に数える
+    take(normal, slots)
+    take(must, slots)
     return picked
 
 
@@ -252,6 +298,7 @@ def build_entry(item: dict, triage: dict, fetched_at: str) -> dict:
         "url": item["url"],
         "title": item["title"],
         "source": item["source"],
+        "source_type": item.get("source_type") or ("paper" if is_paper(item) else "article"),
         "published": item["published"],
         "fetched_at": fetched_at,
         **triage,
@@ -289,6 +336,7 @@ def main() -> int:
     todays = [f for f in feeds if (f.get("fetched_at") or "").startswith(today) and f.get("category")]
     picked_today = len(todays)
     must_today = sum(1 for f in todays if f.get("priority_flag") == "MUST_WATCH")
+    papers_today = sum(1 for f in todays if is_paper(f))
     slots = DAILY_MAX - picked_today
 
     per_source: list[list[dict]] = []
@@ -352,7 +400,7 @@ def main() -> int:
     fetched_at = now_iso()
     evaluated_at = {b["item"]["url"]: b["evaluated_at"] for b in backlog}
     pool = [(b["item"], b["triage"]) for b in backlog] + evaluated
-    picked = select_daily(pool, slots, must_today)
+    picked = select_daily(pool, slots, must_today, papers_today)
     picked_urls = {item["url"] for item, _ in picked}
     added = [build_entry(item, triage, fetched_at) for item, triage in picked]
 

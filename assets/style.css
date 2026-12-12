@@ -130,6 +130,12 @@ h1 { margin: 0; font-size: 21px; letter-spacing: .01em; }
 .badge.src-aws   { background: #3a2a0c; color: #ffb547; }
 .badge.src-openai       { background: #12302a; color: #6ee7c8; }
 .badge.src-hugging-face { background: #3a300c; color: #ffd451; }
+.badge.src-google-deepmind, .badge.src-google { background: #14284a; color: #8ab4f8; }
+.badge.src-github  { background: #262c36; color: #e6edf3; }
+.badge.src-nvidia  { background: #1f3310; color: #9ee35d; }
+.badge.src-itmedia-ai, .badge.src-publickey { background: #3a1830; color: #ff9bd2; }
+.badge.src-qiita   { background: #173a12; color: #7ee36a; }
+.badge.src-simon-willison, .badge.src-ollama { background: #2a2a2a; color: #d0d0d0; }
 
 /* カテゴリ（バッジとフィルタで共通の色） */
 .cat-trend { --c: 210; }
