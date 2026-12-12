@@ -34,6 +34,8 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           PER_SOURCE_LIMIT: ${{ vars.PER_SOURCE_LIMIT }}
           MAX_NEW_ITEMS: ${{ vars.MAX_NEW_ITEMS }}
+          DAILY_MAX: ${{ vars.DAILY_MAX }}
+          MIN_SCORE: ${{ vars.MIN_SCORE }}
         run: python scripts/fetch_feeds.py
 
       - name: Commit & push

@@ -4,9 +4,9 @@ GitHub Pages + GitHub Actions + GitHub Issues で動く、個人用の技術キ�
 
 | タブ | データ | 更新方法 |
 |---|---|---|
-| **Today's Feed** | `data/feeds.json` | 毎朝 7:00 JST に arXiv (cs.CL / cs.AI)・Zenn・AWS What's New から新着を取得し、Gemini で要約 |
+| **Today's Feed** | `data/feeds.json` | 毎朝 7:00 JST に AI 関連の新着を収集し、Gemini で分類・採点・要約して 1 日 8〜9 本を掲載（AISF・ガバナンス / ローカルLLM は「重点ウォッチ」として優先） |
 | **My Stock** | `data/stocks.json` | `stock` ラベル付き Issue に URL を書く → 本文を取得して要約・タグ付け |
-| **Reading Notes** | `data/books.json` | `book` ラベル付き Issue に学びを箇条書き → 整形して保存 |
+| **Reading Notes** | `data/books.json` | `book` ラベル付き Issue に学びを箇条書き → 書籍ごと・章ごとに整理して保存 |
 
 ```
 .
@@ -14,7 +14,7 @@ GitHub Pages + GitHub Actions + GitHub Issues で動く、個人用の技術キ�
 ├── data/                       JSON データ（Actions が自動コミット）
 ├── scripts/
 │   ├── common.py               JSON入出力・Gemini 呼び出し（共通）
-│   ├── fetch_feeds.py          新着収集 → 要約 → feeds.json
+│   ├── fetch_feeds.py          新着収集 → 分類・採点・要約 → 選別 → feeds.json
 │   └── process_issue.py        Issue → stocks.json / books.json、コメント＆クローズ
 └── .github/
     ├── workflows/
@@ -57,7 +57,9 @@ git push -u origin main
 | Secret | `JINA_API_KEY` | Jina Reader の API キー。無くても動作しますが、あるとレート制限が緩和されます |
 | Variable | `GEMINI_MODEL` | 使用モデル（既定 `gemini-3.5-flash-lite`）。利用可能なモデルは時期により変わるため、404 が出たらエラーメッセージで案内されたモデル名に変更してください |
 | Variable | `PER_SOURCE_LIMIT` | ソースごとの取得件数（既定 10） |
-| Variable | `MAX_NEW_ITEMS` | 1回で要約する最大件数（既定 30） |
+| Variable | `MAX_NEW_ITEMS` | 1回で Gemini に評価させる最大件数（既定 80） |
+| Variable | `DAILY_MAX` | 1日に掲載する最大件数（既定 9） |
+| Variable | `MIN_SCORE` | 掲載対象とする relevance_score の下限（既定 4） |
 
 ### 3. GitHub Pages を有効化
 
@@ -100,7 +102,9 @@ javascript:location.href='https://github.com/OWNER/REPO/issues/new?template=stoc
 
 ### 読書メモを書く（Reading Notes）
 
-- **＋ Book** → タイトルに `書籍名 / 章名`、「学び」に箇条書きを入力
+- **＋ Book** → タイトルに `『書籍名』 - 第X章: 章タイトル`（または `書籍名 / 章タイトル`）、「学び」に箇条書きを入力
+- 同じ書籍の章は 1 冊のカードにまとまり、章番号順に並びます。章を書かずに書籍名だけにすると「全体メモ」として保存されます
+- 同じ書籍・同じ章名で別の Issue を投稿すると、その章の内容が置き換わります
 - テンプレートを使わない場合も、本文に `- ` / `* ` / `・` / `1.` の箇条書きを書いて `book` ラベルを付ければ OK
 - `#タグ` を書くかタグ欄に入力するとタグフィルタで絞り込めます
 
@@ -145,7 +149,9 @@ python scripts/process_issue.py --event sample_event.json --kind stock --dry-run
 
 ## 仕組みと運用メモ
 
-- **無料枠対策**: フィード要約は 10 件ずつまとめて 1 リクエストで処理し、リクエスト間隔も空けています。レート制限・日次クォータに達したら中断し、未処理分は翌日に持ち越します。無料枠の上限はモデル・時期によって変わるため、[AI Studio のレート制限](https://aistudio.google.com/usage) を確認し、必要に応じて `MAX_NEW_ITEMS` や `GEMINI_MODEL` を調整してください。
+- **収集ソース**（`scripts/fetch_feeds.py` の `SOURCES`）: OpenAI News / Hugging Face Blog / Zenn（LLM・AI トピック）/ arXiv（`cat:cs.CL OR cat:cs.AI` の新着）に加え、取りこぼし防止用に arXiv のローカルLLM系クエリ（quantization, SLM, post-training, GRPO, distillation）と AISF・ガバナンス系クエリ（AI safety, guardrail, alignment, red teaming, governance）、日本 AISI のお知らせ（RSS が無いため一覧ページから抽出）を取得します。
+- **選別**: Gemini が各記事に `category`（AI情勢・トレンド / エージェント・開発 / AISF・ガバナンス / ローカルLLM）、`priority_flag`（MUST_WATCH / NORMAL）、`relevance_score`（1〜5）、3 行要約、業務への示唆（`impact`）を付けます。スコア 4 以上のうち MUST_WATCH を優先して確保し、残り枠をスコア上位で埋めて 1 日最大 9 本を掲載します。同じ日に再実行した場合は残り枠の分だけ追加します。選外になった記事の URL は `data/seen.json` に 60 日間記録し、再評価しません。
+- **無料枠対策**: フィード評価は 10 件ずつまとめて 1 リクエストで処理し、リクエスト間隔も空けています。レート制限・日次クォータに達したら中断し、未処理分は翌日に持ち越します。無料枠の上限はモデル・時期によって変わるため、[AI Studio のレート制限](https://aistudio.google.com/usage) を確認し、必要に応じて `MAX_NEW_ITEMS` や `GEMINI_MODEL` を調整してください。
 - **重複排除**: URL を正規化（utm パラメータ除去、arXiv はバージョン番号除去）して既存データと比較します。
 - **デプロイ**: `GITHUB_TOKEN` による push は他のワークフローを起動しないため、各ワークフローが `deploy.yml` を直接呼び出してデプロイします。手動で `index.html` などを push した場合は `deploy.yml` が push トリガーで動きます。
 - **同時実行**: Issue を連続で作成して push が競合した場合、最新の main を取得して結果だけ再適用します（Gemini は再実行しません）。

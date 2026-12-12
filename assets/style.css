@@ -128,6 +128,37 @@ h1 { margin: 0; font-size: 21px; letter-spacing: .01em; }
 .badge.src-arxiv { background: #3b1d22; color: #ff9b9b; }
 .badge.src-zenn  { background: #10284a; color: #7cb8ff; }
 .badge.src-aws   { background: #3a2a0c; color: #ffb547; }
+.badge.src-openai       { background: #12302a; color: #6ee7c8; }
+.badge.src-hugging-face { background: #3a300c; color: #ffd451; }
+.badge.src-japan-aisi   { background: #2c1840; color: #d2a8ff; }
+
+/* カテゴリ（バッジとフィルタで共通の色） */
+.cat-trend { --c: 210; }
+.cat-agent { --c: 160; }
+.cat-aisf  { --c: 0; }
+.cat-local { --c: 275; }
+.badge.cat { font-weight: 600; color: hsl(var(--c, 210) 80% 78%); background: hsl(var(--c, 210) 45% 20%); }
+
+.catbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 10px; }
+.catbar button {
+  padding: 4px 12px; border-radius: 99px; cursor: pointer; font-size: 13px;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+}
+.catbar button:hover { color: var(--text); }
+.catbar button[aria-pressed="true"] {
+  color: #fff; font-weight: 600;
+  background: hsl(var(--c, 210) 50% 30%); border-color: hsl(var(--c, 210) 60% 55%);
+}
+
+/* 重点ウォッチ */
+.card.must-watch { border-color: #a3423f; box-shadow: inset 3px 0 0 #f85149; }
+.card.must-watch:hover { border-color: #f85149; }
+.must-badge {
+  align-self: flex-start; margin-bottom: -2px;
+  padding: 2px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: .04em;
+  color: #ffd8d3; background: #5c1d1b; border: 1px solid #a3423f;
+}
+.score { color: #e3b341; letter-spacing: 1px; font-size: 11px; }
 .unread-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-left: auto; }
 .is-read .unread-dot { visibility: hidden; }
 
@@ -152,6 +183,21 @@ h1 { margin: 0; font-size: 21px; letter-spacing: .01em; }
   background: var(--surface-2); font-size: 14px;
 }
 .learnings li::before { content: "✓"; position: absolute; left: 9px; color: var(--good); font-weight: 700; }
+
+/* 読書メモ: 章 */
+.chapters { display: grid; gap: 6px; }
+.chapter-item { border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.chapter-item > summary {
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  padding: 7px 12px; cursor: pointer; list-style: none;
+}
+.chapter-item > summary::-webkit-details-marker { display: none; }
+.chapter-item > summary::before { content: "▸"; color: var(--muted); transition: transform .15s; }
+.chapter-item[open] > summary::before { transform: rotate(90deg); }
+.chapter-title { font-weight: 600; font-size: 14px; }
+.chapter-meta { margin-left: auto; color: var(--muted); font-size: 11.5px; }
+.chapter-item > :not(summary) { margin: 0 10px 10px; }
+.chapter-issue { display: inline-block; font-size: 12px; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .card-footer { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 4px; font-size: 12.5px; }

@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -128,11 +129,60 @@ def parse_learnings(text: str) -> list[str]:
     return bullets or plain
 
 
+WHOLE_BOOK = "全体メモ"
+BOOK_QUOTED_RE = re.compile(r"^\s*[『「]([^』」]+)[』」]\s*(.*)$")
+BOOK_SEP_RE = re.compile(r"\s*(?:／|｜|\||\s+/\s+|\s+[-–—－]\s+)\s*")
+LEADING_SEP_RE = re.compile(r"^\s*(?:[-–—－/／|｜:：]\s*)+")
+
+
 def split_book_title(title: str) -> tuple[str, str]:
-    parts = re.split(r"\s*(?:／|｜|\||\s/\s)\s*", title, maxsplit=1)
-    book = parts[0].strip()
-    chapter = parts[1].strip() if len(parts) > 1 else ""
-    return book, chapter
+    """「『書籍名』 - 第X章: 章タイトル」「書籍名 / 章タイトル」を (書籍名, 章タイトル) に分割。
+    区切りが無い場合は全体を書籍名とし、章タイトルは「全体メモ」とする。"""
+    m = BOOK_QUOTED_RE.match(title)
+    if m:
+        book, chapter = m.group(1), LEADING_SEP_RE.sub("", m.group(2))
+    else:
+        parts = BOOK_SEP_RE.split(title, maxsplit=1)
+        book = parts[0].strip("『』「」 ")
+        chapter = parts[1] if len(parts) > 1 else ""
+    return book.strip(), chapter.strip() or WHOLE_BOOK
+
+
+KANJI_NUM = {c: i for i, c in enumerate("〇一二三四五六七八九")}
+
+
+def _kanji_to_int(s: str) -> int | None:
+    """十・百までの簡易漢数字（例: 十二, 二十, 百五）を整数に。"""
+    if not s or any(c not in KANJI_NUM and c not in "十百" for c in s):
+        return None
+    total, num = 0, 0
+    for c in s:
+        if c in KANJI_NUM:
+            num = KANJI_NUM[c]
+        else:
+            total += (num or 1) * (10 if c == "十" else 100)
+            num = 0
+    return total + num
+
+
+def chapter_order(chapter: dict) -> tuple:
+    """章の並び順: 全体メモ → 章番号順 → 番号なし（作成日順）。"""
+    title = unicodedata.normalize("NFKC", chapter.get("chapter_title", ""))
+    if title == WHOLE_BOOK:
+        return (0, 0, "")
+    m = (re.search(r"第\s*(\d+|[〇一二三四五六七八九十百]+)\s*[章部回講]", title)
+         or re.match(r"\s*(?:chapter|ch\.?|part)\s*(\d+)", title, re.I)
+         or re.match(r"\s*(\d+)(?:\s*章|[.:：\s]|$)", title))
+    n = None
+    if m:
+        n = int(m.group(1)) if m.group(1).isdigit() else _kanji_to_int(m.group(1))
+    if n is not None:
+        return (1, n, chapter.get("created_at", ""))
+    return (2, 0, chapter.get("created_at", ""))
+
+
+def book_key(title: str) -> str:
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", title)).lower()
 
 
 # ---------------------------------------------------------------- article fetch
@@ -223,8 +273,10 @@ def build_stock(issue: dict, use_gemini: bool) -> tuple[dict, list[str]]:
 def build_book(issue: dict) -> tuple[dict, list[str]]:
     raw_title = re.sub(r"^\[book\]\s*", "", issue.get("title") or "", flags=re.I).strip()
     if not raw_title:
-        raise UserError("Issue タイトルに「書籍名 / 章名」を入れてください。")
+        raise UserError("Issue タイトルに「『書籍名』 - 第X章: 章タイトル」または「書籍名 / 章タイトル」を入れてください。")
     book, chapter = split_book_title(raw_title)
+    if not book:
+        raise UserError("Issue タイトルから書籍名を読み取れませんでした。")
 
     body = issue.get("body") or ""
     sections = parse_sections(body)
@@ -239,20 +291,86 @@ def build_book(issue: dict) -> tuple[dict, list[str]]:
     if not learnings:
         raise UserError("本文に学び（箇条書き）が見つかりませんでした。")
 
+    # 章1件分。books.json へは apply_book で書籍単位にマージする
     entry = {
         "id": make_id(f"book:{issue['number']}"),
-        "book": book,
-        "chapter": chapter,
-        "title": raw_title,
-        "learnings": learnings,
+        "book_title": book,
+        "chapter_title": chapter,
+        "content": "\n".join(f"- {l}" for l in learnings),
         "tags": parse_tags("\n".join(tags)),
+        "created_at": today(),
         "issue_number": issue["number"],
         "issue_url": issue.get("html_url", ""),
-        "added_at": now_iso(),
     }
     if memo:
         entry["memo"] = memo
     return entry, []
+
+
+def today() -> str:
+    return now_iso()[:10]
+
+
+def migrate_books(items: list[dict]) -> list[dict]:
+    """旧形式（1 Issue = 1 レコード）の books.json を書籍単位の形式に変換する。"""
+    books: list[dict] = []
+    for item in items:
+        if "chapters" in item:
+            books.append(item)
+            continue
+        if "book" not in item:
+            continue
+        chapter = {
+            "id": item.get("id") or make_id(f"book:{item.get('issue_number')}"),
+            "book_title": item["book"],
+            "chapter_title": item.get("chapter") or WHOLE_BOOK,
+            "content": "\n".join(f"- {l}" for l in item.get("learnings", [])),
+            "tags": item.get("tags", []),
+            "created_at": (item.get("added_at") or today())[:10],
+            "issue_number": item.get("issue_number"),
+            "issue_url": item.get("issue_url", ""),
+        }
+        if item.get("memo"):
+            chapter["memo"] = item["memo"]
+        books = merge_chapter(books, chapter)
+    return books
+
+
+def merge_chapter(books: list[dict], chapter: dict) -> list[dict]:
+    """章を該当書籍に追加・更新する。同じ Issue の章、または同じ書籍の同名の章は置き換える。"""
+    chapter = dict(chapter)
+    book_title = chapter.pop("book_title")
+    key = book_key(book_title)
+    created_at = None
+
+    # 同じ Issue の章は（書籍名を変えて再処理した場合も含め）いったん取り除く
+    for b in books:
+        for c in b["chapters"]:
+            if c.get("issue_number") is not None and c.get("issue_number") == chapter.get("issue_number"):
+                created_at = created_at or c.get("created_at")
+        b["chapters"] = [c for c in b["chapters"]
+                         if c.get("issue_number") is None or c.get("issue_number") != chapter.get("issue_number")]
+
+    book = next((b for b in books if book_key(b["book_title"]) == key), None)
+    if book is None:
+        book = {"id": make_id(f"book:{key}"), "book_title": book_title, "tags": [], "updated_at": "", "chapters": []}
+        books.append(book)
+    same_title = [c for c in book["chapters"] if c["chapter_title"] == chapter["chapter_title"]]
+    for c in same_title:
+        created_at = created_at or c.get("created_at")
+    book["chapters"] = [c for c in book["chapters"] if c not in same_title]
+
+    chapter["created_at"] = created_at or chapter["created_at"]
+    book["chapters"].append(chapter)
+    book["chapters"].sort(key=chapter_order)
+    book["updated_at"] = max(today(), book.get("updated_at") or "")
+    book["tags"] = parse_tags("\n".join(t for c in book["chapters"] for t in c.get("tags", [])))
+
+    books = [b for b in books if b["chapters"]]
+    for b in books:  # 章が減った書籍のタグも再計算
+        b["tags"] = parse_tags("\n".join(t for c in b["chapters"] for t in c.get("tags", [])))
+    books.sort(key=lambda b: b.get("updated_at") or "", reverse=True)
+    return books
 
 
 def build_message(kind: str, entry: dict, warnings: list[str]) -> str:
@@ -264,8 +382,8 @@ def build_message(kind: str, entry: dict, warnings: list[str]) -> str:
         if entry["relevance"]:
             lines += [f"💡 {entry['relevance']}", ""]
     else:
-        head = entry["book"] + (f" / {entry['chapter']}" if entry["chapter"] else "")
-        lines += [f"✅ **Reading Notes** に保存しました: {head}（学び {len(entry['learnings'])} 件）", ""]
+        n = len(entry["content"].splitlines())
+        lines += [f"✅ **Reading Notes** に保存しました: 『{entry['book_title']}』 {entry['chapter_title']}（学び {n} 件）", ""]
     if entry.get("tags"):
         lines += ["🏷️ " + " ".join(f"`{t}`" for t in entry["tags"]), ""]
     for w in warnings:
@@ -285,6 +403,11 @@ def result_path() -> Path:
 def apply_result(result: dict) -> None:
     kind, entry = result["kind"], result["entry"]
     items = load_json(FILES[kind])
+    if kind == "book":
+        books = merge_chapter(migrate_books(items), entry)
+        save_json(FILES[kind], books)
+        log(f"{FILES[kind]} に保存しました（{len(books)} 冊 / {sum(len(b['chapters']) for b in books)} 章）")
+        return
 
     def same(item: dict) -> bool:
         if item.get("issue_number") == entry["issue_number"]:

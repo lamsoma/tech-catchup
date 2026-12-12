@@ -4,8 +4,15 @@
   const TABS = {
     feed:  { file: 'data/feeds.json',  dateKey: (i) => i.fetched_at || i.published },
     stock: { file: 'data/stocks.json', dateKey: (i) => i.added_at },
-    books: { file: 'data/books.json',  dateKey: (i) => i.added_at },
+    books: { file: 'data/books.json',  dateKey: (i) => i.updated_at || i.added_at },
   };
+  const CATEGORY_CLASS = {
+    'AI情勢・トレンド': 'cat-trend',
+    'エージェント・開発': 'cat-agent',
+    'AISF・ガバナンス': 'cat-aisf',
+    'ローカルLLM': 'cat-local',
+  };
+  const isMust = (i) => i.priority_flag === 'MUST_WATCH';
   const READ_KEY = 'tcd.read.v1';
   const PREF_KEY = 'tcd.prefs.v1';
   const MAX_TAG_CHIPS = 30;
@@ -26,6 +33,7 @@
     q: '',
     tags: new Set(),
     source: 'all',
+    category: 'all',
     data: { feed: [], stock: [], books: [] },
     errors: {},
   };
@@ -83,9 +91,11 @@
   function searchText(item) {
     if (!textCache.has(item)) {
       textCache.set(item, [
-        item.title, item.summary, item.relevance, item.note, item.memo, item.book, item.chapter,
+        item.title, item.summary, item.relevance, item.impact, item.category, item.note, item.memo,
+        item.book, item.chapter, item.book_title,
         item.source, item.url, (item.tags || []).join(' '), (item.learnings || []).join(' '),
         (item.authors || []).join(' '),
+        ...(item.chapters || []).flatMap((c) => [c.chapter_title, c.content, c.memo]),
       ].filter(Boolean).join('\n').toLowerCase());
     }
     return textCache.get(item);
@@ -117,6 +127,7 @@
       if (prefs.readFilter === 'unread' && isRead(it.id)) return false;
       if (prefs.readFilter === 'read' && !isRead(it.id)) return false;
       if (tab === 'feed' && state.source !== 'all' && it.source !== state.source) return false;
+      if (tab === 'feed' && state.category !== 'all' && it.category !== state.category) return false;
       if (since && !(Date.parse(TABS[tab].dateKey(it)) >= since)) return false;
       if (terms.length) {
         const s = searchText(it);
@@ -129,8 +140,12 @@
       return true;
     });
     const key = TABS[tab].dateKey;
+    // 新しい取得日順 → 同じ回の中では重点ウォッチ → スコア → 公開日
     return items.sort((a, b) =>
-      (key(b) || '').localeCompare(key(a) || '') || (b.published || '').localeCompare(a.published || ''));
+      (key(b) || '').localeCompare(key(a) || '')
+      || (isMust(b) - isMust(a))
+      || ((b.relevance_score || 0) - (a.relevance_score || 0))
+      || (b.published || '').localeCompare(a.published || ''));
   }
 
   // ------------------------------------------------------------ rendering
@@ -162,6 +177,15 @@
       b.setAttribute('aria-pressed', String(b.dataset.value === prefs.readFilter));
     }
     $('#period').value = prefs.period;
+
+    const catCounts = {};
+    for (const i of state.data.feed) if (i.category) catCounts[i.category] = (catCounts[i.category] || 0) + 1;
+    for (const b of $$('#category button')) {
+      const v = b.dataset.value;
+      b.setAttribute('aria-pressed', String(v === state.category));
+      b.className = v === 'all' ? '' : CATEGORY_CLASS[v] || '';
+      b.title = v === 'all' ? '' : `${catCounts[v] || 0} 件`;
+    }
 
     const sel = $('#source');
     const sources = [...new Set(state.data.feed.map((i) => i.source).filter(Boolean))].sort();
@@ -223,7 +247,7 @@
     return {
       feed: ['まだフィードがありません', 'Actions の「Daily Fetch」を手動実行するか、毎朝 7:00 JST の自動実行を待ってください。'],
       stock: ['ストックはまだありません', 'Issue に URL を書いて stock ラベルを付けると、要約付きでここに追加されます。'],
-      books: ['読書メモはまだありません', 'Issue タイトルに「書籍名 / 章名」、本文に箇条書きの学びを書き、book ラベルを付けてください。'],
+      books: ['読書メモはまだありません', 'Issue タイトルに「『書籍名』 - 第X章: 章タイトル」、本文に箇条書きの学びを書き、book ラベルを付けてください。'],
     }[state.tab];
   }
 
@@ -231,15 +255,25 @@
     return h('div', { class: 'empty' }, h('strong', {}, title), detail);
   }
 
+  const slug = (s) => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
   function renderCard(tab, it) {
+    if (tab === 'books' && it.chapters) return renderBookCard(it);
     const url = safeUrl(it.url);
-    const card = h('article', { class: 'card' + (isRead(it.id) ? ' is-read' : ''), 'data-id': it.id });
+    const card = h('article', { class: 'card' + (isRead(it.id) ? ' is-read' : '') + (isMust(it) ? ' must-watch' : ''), 'data-id': it.id });
     const markOnOpen = () => { if (!isRead(it.id)) toggleRead(it, card, true); };
 
     // meta
     let meta;
     if (tab === 'feed') {
-      meta = [h('span', { class: `badge src-${(it.source || '').toLowerCase()}` }, it.source), fmtDate(it.published || it.fetched_at)];
+      if (isMust(it)) card.append(h('div', { class: 'must-badge' }, '🔴 重点ウォッチ'));
+      meta = [
+        h('span', { class: `badge src-${slug(it.source)}` }, it.source),
+        it.category ? h('span', { class: `badge cat ${CATEGORY_CLASS[it.category] || ''}` }, it.category) : null,
+        it.relevance_score ? h('span', { class: 'score', title: `relevance_score: ${it.relevance_score}/5` },
+          '★'.repeat(it.relevance_score)) : null,
+        fmtDate(it.published || it.fetched_at),
+      ].filter(Boolean);
     } else if (tab === 'stock') {
       meta = [h('span', { class: 'badge' }, hostOf(it.url) || 'link'), fmtDate(it.added_at)];
     } else {
@@ -260,7 +294,8 @@
     // body
     const summary = (it.summary || '').split('\n').map((s) => s.trim()).filter(Boolean);
     if (summary.length) card.append(h('ul', { class: 'summary' }, summary.map((s) => h('li', {}, s))));
-    if (it.relevance) card.append(h('p', { class: 'relevance' }, h('span', { class: 'label' }, '💡 実務との接点'), it.relevance));
+    if (it.impact) card.append(h('p', { class: 'relevance' }, h('span', { class: 'label' }, '💡 業務への示唆'), it.impact));
+    else if (it.relevance) card.append(h('p', { class: 'relevance' }, h('span', { class: 'label' }, '💡 実務との接点'), it.relevance));
     if (it.note) card.append(h('p', { class: 'note' }, h('span', { class: 'label' }, '📝 メモ'), it.note));
     if (it.learnings && it.learnings.length) {
       card.append(h('ul', { class: 'learnings' }, it.learnings.map((l) => h('li', {}, l))));
@@ -280,6 +315,39 @@
       h('span', { class: 'spacer' }),
       toggle));
     syncCard(card, it);
+    return card;
+  }
+
+  /** 読書メモ: 1冊 = 1カード、章は折りたたみで並べる */
+  function renderBookCard(b) {
+    const card = h('article', { class: 'card book' + (isRead(b.id) ? ' is-read' : ''), 'data-id': b.id });
+    card.append(h('div', { class: 'meta' },
+      h('span', { class: 'badge' }, '📖 BOOK'),
+      h('span', {}, `${b.chapters.length} 章`),
+      h('span', {}, `更新 ${fmtDate(b.updated_at)}`),
+      h('span', { class: 'unread-dot', title: '未読（新しい章あり）' })));
+    card.append(h('h3', {}, b.book_title));
+
+    const chapters = b.chapters.map((c, idx) => {
+      const lines = (c.content || '').split('\n')
+        .map((l) => l.replace(/^\s*(?:[-*+・•]\s*|\d+[.)．]\s+)/, '').trim()).filter(Boolean);
+      const issueUrl = safeUrl(c.issue_url);
+      return h('details', { class: 'chapter-item', open: b.chapters.length === 1 || idx === b.chapters.length - 1 },
+        h('summary', {}, h('span', { class: 'chapter-title' }, c.chapter_title),
+          h('span', { class: 'chapter-meta' }, `${lines.length} 件 ・ ${fmtDate(c.created_at)}`)),
+        lines.length ? h('ul', { class: 'learnings' }, lines.map((l) => h('li', {}, l))) : null,
+        c.memo ? h('p', { class: 'note' }, h('span', { class: 'label' }, '📝 メモ'), c.memo) : null,
+        issueUrl ? h('a', { class: 'chapter-issue', href: issueUrl, target: '_blank', rel: 'noopener' }, `Issue #${c.issue_number}`) : null);
+    });
+    card.append(h('div', { class: 'chapters' }, chapters));
+
+    if (b.tags && b.tags.length) {
+      card.append(h('div', { class: 'tags' }, b.tags.map((t) => tagChip(t, { active: state.tags.has(t), onclick: () => toggleTag(t) }))));
+    }
+    const toggle = h('button', { class: 'read-toggle', type: 'button' });
+    toggle.addEventListener('click', () => toggleRead(b, card, !isRead(b.id)));
+    card.append(h('div', { class: 'card-footer' }, h('span', { class: 'spacer' }), toggle));
+    syncCard(card, b);
     return card;
   }
 
@@ -320,6 +388,9 @@
     }
     $('#period').addEventListener('change', (e) => { prefs.period = e.target.value; savePrefs(); render(); });
     $('#source').addEventListener('change', (e) => { state.source = e.target.value; render(); });
+    for (const b of $$('#category button')) {
+      b.addEventListener('click', () => { state.category = b.dataset.value; render(); });
+    }
     $('#mark-all').addEventListener('click', () => {
       const targets = filterItems(state.tab).filter((i) => !isRead(i.id));
       if (!targets.length || !confirm(`表示中の ${targets.length} 件を既読にしますか？`)) return;
@@ -344,7 +415,12 @@
         const res = await fetch(`${cfg.file}?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error(`${cfg.file}: HTTP ${res.status}`);
         const json = await res.json();
-        state.data[tab] = Array.isArray(json) ? json.filter((i) => i && i.id) : [];
+        let items = Array.isArray(json) ? json.filter((i) => i && i.id) : [];
+        // 書籍は章が増える・更新されるたびに未読へ戻るよう、章数と更新日を既読キーに含める
+        if (tab === 'books') {
+          items = items.map((b) => (b.chapters ? { ...b, id: `${b.id}@${b.chapters.length}@${b.updated_at}` } : b));
+        }
+        state.data[tab] = items;
       } catch (err) {
         state.errors[tab] = String(err.message || err);
       }

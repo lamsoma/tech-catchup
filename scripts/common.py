@@ -112,11 +112,12 @@ class RateLimitError(RuntimeError):
     """リトライしても解消しないレート制限（日次クォータ超過など）。"""
 
 
-def _article_block(index: int, article: dict) -> str:
+def article_block(index: int, article: dict) -> str:
     return (
         f'<article index="{index}">\n'
         f"source: {article.get('source', '')}\n"
-        f"title: {article.get('title', '')}\n"
+        + (f"collected_by: {article['hint']}\n" if article.get("hint") else "")
+        + f"title: {article.get('title', '')}\n"
         f"content:\n{article.get('content', '')}\n"
         "</article>"
     )
@@ -158,11 +159,12 @@ class GeminiClient:
             time.sleep(wait)
         self._last_call = time.monotonic()
 
-    def _generate(self, prompt: str, schema: Any) -> Any:
+    def generate(self, prompt: str, schema: Any, system_instruction: str = SYSTEM_INSTRUCTION) -> Any:
+        """構造化出力（JSON）で生成。schema は pydantic モデルまたは list[モデル]。"""
         from google.genai import errors, types
 
         config = types.GenerateContentConfig(
-            system_instruction=SYSTEM_INSTRUCTION,
+            system_instruction=system_instruction,
             response_mime_type="application/json",
             response_schema=schema,
             temperature=0.3,
@@ -196,18 +198,18 @@ class GeminiClient:
 
     def digest_one(self, article: dict) -> dict:
         """1記事を要約。article = {title, content, source}"""
-        prompt = "次の記事を要約してください。\n\n" + _article_block(0, article)
-        result: Digest = self._generate(prompt, Digest)
+        prompt = "次の記事を要約してください。\n\n" + article_block(0, article)
+        result: Digest = self.generate(prompt, Digest)
         return _normalize_digest(result)
 
     def digest_batch(self, articles: list[dict]) -> dict[int, dict]:
         """複数記事を1リクエストで要約（無料枠のリクエスト数節約）。戻り値は {index: digest}。"""
-        blocks = "\n\n".join(_article_block(i, a) for i, a in enumerate(articles))
+        blocks = "\n\n".join(article_block(i, a) for i, a in enumerate(articles))
         prompt = (
             f"次の {len(articles)} 件の記事それぞれについて要約してください。"
             "各要素には対応する index を必ず含め、全件分を配列で返してください。\n\n" + blocks
         )
-        results: list[IndexedDigest] = self._generate(prompt, list[IndexedDigest])
+        results: list[IndexedDigest] = self.generate(prompt, list[IndexedDigest])
         out: dict[int, dict] = {}
         for r in results:
             if 0 <= r.index < len(articles) and r.index not in out:
