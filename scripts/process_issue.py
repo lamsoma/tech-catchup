@@ -272,14 +272,19 @@ def build_stock(issue: dict, use_gemini: bool) -> tuple[dict, list[str]]:
 
 def build_book(issue: dict) -> tuple[dict, list[str]]:
     raw_title = re.sub(r"^\[book\]\s*", "", issue.get("title") or "", flags=re.I).strip()
-    if not raw_title:
-        raise UserError("Issue タイトルに「『書籍名』 - 第X章: 章タイトル」または「書籍名 / 章タイトル」を入れてください。")
-    book, chapter = split_book_title(raw_title)
-    if not book:
-        raise UserError("Issue タイトルから書籍名を読み取れませんでした。")
-
     body = issue.get("body") or ""
     sections = parse_sections(body)
+
+    # Issue フォームの「書籍名」「章タイトル」欄を優先し、空ならタイトルから読み取る
+    form_book = (sections.get("書籍名") or "").strip().strip("『』「」 ")
+    if form_book:
+        book, chapter = form_book, (sections.get("章タイトル") or "").strip() or WHOLE_BOOK
+    else:
+        if not raw_title:
+            raise UserError("「書籍名」欄に書籍名を入れるか、Issue タイトルを「『書籍名』 - 第X章: 章タイトル」の形式にしてください。")
+        book, chapter = split_book_title(raw_title)
+    if not book:
+        raise UserError("書籍名を読み取れませんでした。「書籍名」欄に入力してください。")
     if "学び" in sections:
         learnings = parse_learnings(sections["学び"])
         tags = parse_tags(sections.get("タグ", "")) + [t for t in HASHTAG_RE.findall(sections["学び"])]

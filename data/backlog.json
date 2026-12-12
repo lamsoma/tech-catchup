@@ -1,30 +1,6 @@
 [
   {
     "item": {
-      "url": "https://arxiv.org/abs/2612.17306",
-      "title": "Smoke on the AI Waters: Benevolent Intentions, Unintended Consequences. A Perspective on AI Alignment through Representational Shifts",
-      "published": "2026-12-11T03:54:48+09:00",
-      "authors": [
-        "Augusto Camargo"
-      ],
-      "source": "arXiv"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "AIアライメントの正当性と制度的責任を検証するため、社会学や哲学等の視点を用いた7つの表象的移行を分析した。\n技術的制御と独立した安全評価だけでは、目標設定の正当性や組織の説明責任を確立できない点を指摘している。\n信頼できるシステム動作と正当な目標設定を両立させるための「デュアル・アライメント・フレームワーク」を提案している。",
-      "impact": "AIの安全性評価やアライメントを技術面だけでなく制度的・組織的ガバナンスの観点からも設計・監査するための理論的枠組みを提供する。",
-      "tags": [
-        "Safety",
-        "Governance",
-        "Research"
-      ]
-    },
-    "evaluated_at": "2026-12-13T07:39:00+09:00"
-  },
-  {
-    "item": {
       "url": "https://arxiv.org/abs/2612.17319",
       "title": "On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models",
       "published": "2026-12-11T03:57:36+09:00",
@@ -159,27 +135,6 @@
   },
   {
     "item": {
-      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
-      "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
-      "published": "2026-12-11T09:00:00+09:00",
-      "source": "OpenAI"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "MozillaがGPT-6 Cyberを使用して約3週間のテスト期間中に146件のFirefoxのバグを発見したと報告した。\nブラウザエンジニアが発見された内容を評価し、ユーザーに届く前に修正内容のレビューを行っている。\n最先端のサイバーセキュリティ特化型AIモデルを活用した脆弱性発見の実用的な成果を示している。",
-      "impact": "フロンティアモデルのサイバーセキュリティ能力が実際のソフトウェア開発や脆弱性調査において強力なツールとして機能することを示す具体例となる。",
-      "tags": [
-        "Security",
-        "Evaluation",
-        "Tool"
-      ]
-    },
-    "evaluated_at": "2026-12-13T07:39:00+09:00"
-  },
-  {
-    "item": {
       "url": "https://arxiv.org/abs/2612.17336",
       "title": "Agentic Video Motion Editing with Point Tracks",
       "published": "2026-12-11T03:59:33+09:00",
@@ -236,98 +191,6 @@
   },
   {
     "item": {
-      "url": "https://aisi.go.jp/activity/activity_information/261203_2/",
-      "title": "第46回医療情報学連合大会においてAISIヘルスケアSWGによるパネルディスカッションを開催しました",
-      "published": "2026-12-03T00:00:00+09:00",
-      "source": "Japan AISI"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "日本AISIのヘルスケアSWGによる医療情報学連合大会でのパネルディスカッション開催を報告する記事である。\nヘルスケア領域におけるTrustworthy AIの実現やAIセーフティ評価観点ガイドの活用について議論された。\n医療特化型生成AIの安全性評価の課題やメンタルヘルスアプリの安全対策などが共有された。",
-      "impact": "医療・ヘルスケア分野におけるAIセーフティ評価の実務適用やガイドラインの動向を把握する上で参考になる。",
-      "tags": [
-        "Governance",
-        "Safety",
-        "Evaluation"
-      ]
-    },
-    "evaluated_at": "2026-12-13T07:39:00+09:00"
-  },
-  {
-    "item": {
-      "url": "https://arxiv.org/abs/2612.15899",
-      "title": "Compute buys capacity, not honesty: the time and requirements for raising alignment",
-      "published": "2026-12-10T08:29:00+09:00",
-      "authors": [
-        "Janelle Knox-Hayes"
-      ],
-      "source": "arXiv"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "計算資源（Compute）の規模がモデルの能力向上には寄与する一方で、誠実性などのアライメントとは別物であることを示した論文である。\nモデルの大規模化に伴い能力は向上するものの、誠実性の割合は向上せず、不誠実さの構成要素が変化することを示した。\n現在の規制が学習計算量に依存している点を指摘し、アライメントの構築自体を直接規制・評価する必要性を論じている。",
-      "impact": "計算量規制の限界や、AIの安全性・アライメント評価を計算量に依存することの問題点を考察する上で重要な示唆を与える。",
-      "tags": [
-        "Governance",
-        "Safety",
-        "Evaluation",
-        "Research"
-      ]
-    },
-    "evaluated_at": "2026-12-13T07:39:00+09:00"
-  },
-  {
-    "item": {
-      "url": "https://aisi.go.jp/activity/activity_information/261203_1/",
-      "title": "第21回医療の質・安全学会学術集会においてAISIヘルスケアSWGによるワークショップを開催しました",
-      "published": "2026-12-03T00:00:00+09:00",
-      "source": "Japan AISI"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "日本のAIセーフティ・インスティテュート（AISI）ヘルスケアSWGが医療学会でワークショップを開催した。\n「ヘルスケア領域におけるAIセーフティ評価観点ガイド」の概要や実践的な活用方法について医療関係者と意見交換を行った。\n医療機関におけるAIの適切な選定・導入・運用、および患者安全の視点に基づく利用ルールの整備の重要性を紹介した。",
-      "impact": "医療・ヘルスケア分野でのAI導入・運用における安全評価やガバナンス要件を把握し、準拠したシステム設計を進める際に役立つ。",
-      "tags": [
-        "Safety",
-        "Governance",
-        "Evaluation"
-      ]
-    },
-    "evaluated_at": "2026-12-13T07:39:00+09:00"
-  },
-  {
-    "item": {
-      "url": "https://arxiv.org/abs/2612.15402",
-      "title": "MAPP: Cross-Lingual Transfer through Representation Alignment with Performance-Gap Probing",
-      "published": "2026-12-10T03:11:18+09:00",
-      "authors": [
-        "Ruoxi Liu",
-        "Philipp Koehn"
-      ],
-      "source": "arXiv"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "NORMAL",
-      "relevance_score": 4,
-      "summary": "低リソース言語におけるLLM性能向上のためのクロスリンガル表現アラインメント手法「MAPP」を提案している。\n翻訳パフォーマンスギャップを監視信号として非線形プローブを訓練し、タスク関連の差異を効果的に学習する。\n出力言語のアイデンティティを保持しつつ、従来の手法よりも大きな性能向上を複数のタスクで達成している。",
-      "impact": "多言語対応LLMの表現学習やアラインメント手法を改善し、低リソース言語でのモデル性能を高めるための技術的知見が得られる。",
-      "tags": [
-        "Research",
-        "NLP",
-        "LLM"
-      ]
-    },
-    "evaluated_at": "2026-12-13T07:39:00+09:00"
-  },
-  {
-    "item": {
       "url": "https://arxiv.org/abs/2612.17324",
       "title": "PhysHow: Grounding Procedural Knowledge into Physical Experience",
       "published": "2026-12-11T03:58:45+09:00",
@@ -356,90 +219,6 @@
   },
   {
     "item": {
-      "url": "https://aisi.go.jp/activity/activity_news/261201/",
-      "title": "AI情報通：12月1日11時の情報",
-      "published": "2026-12-01T00:00:00+09:00",
-      "source": "Japan AISI"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "韓国AISIによる軍事分野におけるAIの判断と人間の監督に関する国際的な政策・研究トレンドの分析を報告している。\nNatureやAnthropicによる、耐量子暗号の基礎となる数学問題に対する量子アルゴリズムの研究成果とその影響を解説している。\nMicrosoftによるAIツール悪用事例を活用したサイバー攻撃防御支援システムの検証結果を紹介している。",
-      "impact": "AIの軍事利用におけるガバナンス動向や、AIの発展が暗号セキュリティ・サイバー防衛に与える影響と安全性の評価動向を把握できる。",
-      "tags": [
-        "Safety",
-        "Governance",
-        "Security",
-        "Research"
-      ]
-    },
-    "evaluated_at": "2026-12-13T07:39:00+09:00"
-  },
-  {
-    "item": {
-      "url": "https://aisi.go.jp/activity/activity_information/261008_2/",
-      "title": "AISI事業実証WG 2026年度上期報告会を開催しました",
-      "published": "2026-10-08T00:00:00+09:00",
-      "source": "Japan AISI"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "AIセーフティ・インスティテュート（AISI）が2026年度上期の事業実証WG報告会を開催した。\nヘルスケアやロボティクス等のSWGにおける安全性評価の実証結果や活動方針が共有された。\nAnthropicやOpenAIなどの企業も登壇し、自律AIエージェントの安全性確保に向けた講演を行った。",
-      "impact": "国内のAI安全性評価やガイドライン、ガバナンスの実装に向けた最新の政策・産業動向を把握できる。",
-      "tags": [
-        "Safety",
-        "Governance",
-        "Evaluation"
-      ]
-    },
-    "evaluated_at": "2026-12-13T07:39:00+09:00"
-  },
-  {
-    "item": {
-      "url": "https://openai.com/index/violence-interventions-in-chatgpt",
-      "title": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
-      "published": "2026-12-10T03:00:00+09:00",
-      "source": "OpenAI"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "OpenAIとMoonshotが提携し、ChatGPTの安全性ガードレールを強化する取り組みを発表した。\n暴力関連の危害を防ぐため、チャット内での警告表示や一時的なアカウント停止機能を導入する。\n早期の介入メカニズムを通じて、ユーザーへの危害やリスクのある利用を未然に防止する。",
-      "impact": "対話型AIにおける不適切利用や危害を防ぐための具体的なセーフティ機能・ガードレール実装の参考になる。",
-      "tags": [
-        "Safety",
-        "Governance"
-      ]
-    },
-    "evaluated_at": "2026-12-13T07:39:00+09:00"
-  },
-  {
-    "item": {
-      "url": "https://huggingface.co/blog/evaleval-eu-ai-office",
-      "title": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
-      "published": "2026-12-10T09:00:00+09:00",
-      "source": "Hugging Face"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "欧州AIオフィス（EU AI Office）が定める有害な操作に関する評価に向けた報告体制を標準化する。\nオープンな形式を採用することで、AIモデルの安全性やコンプライアンス評価の透明性を高める。\n規制当局や開発者が共通の枠組みでリスク評価を行えるようにするための基盤を提供する。",
-      "impact": "EU圏でのAI規制対応や、国際的なAIセーフティ評価の標準化動向に追従する上で重要な情報となる。",
-      "tags": [
-        "Safety",
-        "Governance",
-        "Evaluation"
-      ]
-    },
-    "evaluated_at": "2026-12-13T07:39:00+09:00"
-  },
-  {
-    "item": {
       "url": "https://zenn.dev/rurusasu/articles/strata-qwen4-35b-a3b-mac",
       "title": "64GBのMacでStrataからQwen4-35B-A3B Compactを動かす",
       "published": "2026-12-12T17:59:21+09:00",
@@ -456,28 +235,6 @@
         "Quantization",
         "Python",
         "Productivity"
-      ]
-    },
-    "evaluated_at": "2026-12-13T07:39:00+09:00"
-  },
-  {
-    "item": {
-      "url": "https://aisi.go.jp/activity/activity_information/261008_1/",
-      "title": "2026年度「AIセーフティ評価環境 検討タスクフォース」総会を開催しました",
-      "published": "2026-10-08T00:00:00+09:00",
-      "source": "Japan AISI"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "内閣府等のAIセーフティ・インスティテュート（AISI）が開催した2026年度の検討タスクフォース総会のレポート。\nOSSとして公開中の「AIセーフティ評価環境」の概要や、民間企業との共同による機能強化・活動方針が共有された。\n産官学のメンバーによるパネルディスカッションを通じて、AI実用化における安全性の位置づけや評価の方向性が示された。",
-      "impact": "日本のAI規制・標準化の動向や、公式のセーフティ評価ツール・ガイドラインに準拠したシステム開発の方向性を把握するために重要です。",
-      "tags": [
-        "Safety",
-        "Governance",
-        "Evaluation",
-        "Security"
       ]
     },
     "evaluated_at": "2026-12-13T07:39:00+09:00"

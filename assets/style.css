@@ -130,7 +130,6 @@ h1 { margin: 0; font-size: 21px; letter-spacing: .01em; }
 .badge.src-aws   { background: #3a2a0c; color: #ffb547; }
 .badge.src-openai       { background: #12302a; color: #6ee7c8; }
 .badge.src-hugging-face { background: #3a300c; color: #ffd451; }
-.badge.src-japan-aisi   { background: #2c1840; color: #d2a8ff; }
 
 /* カテゴリ（バッジとフィルタで共通の色） */
 .cat-trend { --c: 210; }

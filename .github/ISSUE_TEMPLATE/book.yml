@@ -1,13 +1,24 @@
 name: "📖 Book"
-description: 読書メモ（タイトルは「『書籍名』 - 第X章: 章タイトル」）
+description: 読書メモ（書籍ごと・章ごとに Reading Notes へ保存）
+title: "[book] "
 labels: ["book"]
 body:
   - type: markdown
     attributes:
       value: |
-        Issue タイトルに **『書籍名』 - 第X章: 章タイトル** を入力してください（例: `『データ指向アプリケーションデザイン』 - 第5章: レプリケーション`）。
-        `書籍名 / 章タイトル` の形式も使えます。章を書かずに書籍名だけにすると「全体メモ」として保存されます。
-        同じ書籍の章は1冊にまとまり、同じ章名で再投稿すると内容が更新されます。
+        「書籍名」と「章タイトル」を入力してください。同じ書籍の章は1冊にまとまり、同じ章名で再投稿すると内容が更新されます。
+        Issue タイトルは自由です（書籍名を空欄にした場合は、タイトルの `『書籍名』 - 第X章: 章タイトル` / `書籍名 / 章タイトル` から読み取ります）。
+  - type: input
+    id: book_title
+    attributes:
+      label: 書籍名
+      placeholder: データ指向アプリケーションデザイン
+  - type: input
+    id: chapter_title
+    attributes:
+      label: 章タイトル
+      description: 空欄なら「全体メモ」として保存します
+      placeholder: "第5章: レプリケーション"
   - type: textarea
     id: learnings
     attributes:

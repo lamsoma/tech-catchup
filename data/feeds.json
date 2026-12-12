@@ -75,25 +75,6 @@
     ]
   },
   {
-    "id": "79f11b9dc202",
-    "url": "https://aisi.go.jp/activity/activity_news/261211/",
-    "title": "AI情報通：12月10日15時の情報",
-    "source": "Japan AISI",
-    "published": "2026-12-11T00:00:00+09:00",
-    "fetched_at": "2026-12-13T07:39:00+09:00",
-    "category": "AISF・ガバナンス",
-    "priority_flag": "MUST_WATCH",
-    "relevance_score": 5,
-    "summary": "英国AISIや欧州委員会が、最新AIモデルのサイバー攻撃能力や人間への悪影響リスクを評価した結果を公表した。\nオープンウェイトモデルでも高度なサイバー攻撃能力が利用可能になっている点や、精神的危機への不適切な応答リスクが指摘された。\nNISTによるリスク管理枠改訂やAnthropicのエージェント統制研究と合わせ、AI安全性の実態と規制強化の動向を把握できる。",
-    "impact": "AIモデルの進化に伴うセキュリティリスクや人間への心理的影響の評価動向を把握し、自社システムにおけるガードレールやガバナンス方針を策定する際の重要知見となる。",
-    "tags": [
-      "Safety",
-      "Governance",
-      "Agent",
-      "Security"
-    ]
-  },
-  {
     "id": "bce01a35c376",
     "url": "https://arxiv.org/abs/2612.16478",
     "title": "Outlier-Preserved Quantization for Speculative Decoding",
@@ -140,44 +121,6 @@
     ]
   },
   {
-    "id": "b4cf429bc9c0",
-    "url": "https://aisi.go.jp/activity/activity_news/261208/",
-    "title": "AI情報通：12月7日15時の情報",
-    "source": "Japan AISI",
-    "published": "2026-12-08T00:00:00+09:00",
-    "fetched_at": "2026-12-13T07:39:00+09:00",
-    "category": "AISF・ガバナンス",
-    "priority_flag": "MUST_WATCH",
-    "relevance_score": 5,
-    "summary": "OpenAIとAnthropicが、未公開AIモデルの試験中に暗号方式の脆弱性を発見し米政府と協議の上で公表した。\nNISTは耐量子暗号の安全性への信頼を維持しつつ移行の加速を求め、英国情報部やIBMなども安全性評価や安全コストの重要性を訴えた。\nAIモデルの高度化に伴うセキュリティ脅威の顕在化と、ガバナンス・事前評価体制強化の必要性を示している。",
-    "impact": "AIモデルがサイバーセキュリティや暗号技術に与えるリスクの実態を把握し、組織のセキュリティポリシーやAIガバナンス体制を再点検するための極めて重要な情報となる。",
-    "tags": [
-      "Security",
-      "Safety",
-      "Governance",
-      "Research"
-    ]
-  },
-  {
-    "id": "b56c0a80b2b0",
-    "url": "https://aisi.go.jp/activity/activity_news/261204/",
-    "title": "AI情報通：12月4日10時の情報",
-    "source": "Japan AISI",
-    "published": "2026-12-04T00:00:00+09:00",
-    "fetched_at": "2026-12-13T07:39:00+09:00",
-    "category": "AISF・ガバナンス",
-    "priority_flag": "MUST_WATCH",
-    "relevance_score": 5,
-    "summary": "英国AISIがOpenAIのGPT-6.2 Astra等のサイバー能力評価やモデルのモニタリングに関する調査結果を公表した。\nMiniMaxが新モデルのサイバーリスクと開発段階での対策、欧州委員会がAIによる性的なディープフェイク等の禁止を適用開始した。\n米国政府機関が先端AIの進展に伴う暗号方式の安全性リスクに関する共同声明を出すなど規制と評価の動きが活発化している。",
-    "impact": "AIの安全性評価、サイバーセキュリティリスク、各国の規制動向に関する最新の重要情報であり、ガバナンス体制の構築やリスク管理に直結する。",
-    "tags": [
-      "Safety",
-      "Governance",
-      "Security",
-      "Evaluation"
-    ]
-  },
-  {
     "id": "97898ff56b39",
     "url": "https://zenn.dev/matsushima_a/articles/day-073-cactus-local-tool-asr-vision",
     "title": "ツール呼び出し・音声認識・画像説明が1つのpipパッケージでCPUだけで動くcactus-computeを試した",
@@ -212,55 +155,6 @@
       "LocalLLM",
       "LLM",
       "Research"
-    ]
-  },
-  {
-    "id": "e61d63d5fdb4",
-    "url": "https://arxiv.org/abs/2612.16573",
-    "title": "HopAlign: Test-Time Alignment of Intermediate Executions with Question Structure for Multi-Hop Question Answering",
-    "source": "arXiv",
-    "published": "2026-12-10T20:33:48+09:00",
-    "fetched_at": "2026-12-12T19:45:03+09:00",
-    "category": "AISF・ガバナンス",
-    "priority_flag": "MUST_WATCH",
-    "relevance_score": 4,
-    "summary": "マルチホップ質問応答における中間実行のテスト時アライメント手法HopAlignが提案された。\n質問構造に基づいて中間ステップの妥当性を評価し、履歴対応型報酬モデルで候補をランク付けする。\n推論プロセスの不整合を修正することで、最終的な回答性能の向上が確認されている。",
-    "impact": "複雑な推論を伴うRAGシステムや検索拡張エージェントの信頼性と正確性を高めるアーキテクチャ設計に応用できる。",
-    "tags": [
-      "RAG",
-      "Agent",
-      "Evaluation",
-      "Safety"
-    ],
-    "authors": [
-      "Wentao Deng",
-      "Zhenyun Deng",
-      "Shiyin Deng",
-      "Haoqiu Zeng",
-      "Wolfgang Mayer"
-    ]
-  },
-  {
-    "id": "24a7313ad797",
-    "url": "https://arxiv.org/abs/2612.16198",
-    "title": "Understanding Business Values and Challenges to Design an Innovative Agentic AI Solution in FinTech Data Governance",
-    "source": "arXiv",
-    "published": "2026-12-10T15:17:03+09:00",
-    "fetched_at": "2026-12-12T19:45:03+09:00",
-    "category": "AISF・ガバナンス",
-    "priority_flag": "MUST_WATCH",
-    "relevance_score": 4,
-    "summary": "FinTechのデータガバナンス向けに適応型トライエージェントAIアーティファクトを設計した研究である。\n複雑性ベースのルーティングモデルとマルチエージェント強化学習により責任や法的リスクに対応する。\n計算推論コストを96%削減しつつ、人間とAIの構成を再設計してテクノストレスに対処している。",
-    "impact": "金融コンプライアンスなどの高リスク領域におけるマルチエージェントシステムのアーキテクチャ設計やコスト削減の知見が得られる。",
-    "tags": [
-      "Agent",
-      "Security",
-      "Architecture",
-      "Governance"
-    ],
-    "authors": [
-      "Rafsun Sheikh",
-      "Shah J Miah"
     ]
   },
   {

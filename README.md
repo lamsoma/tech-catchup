@@ -4,7 +4,7 @@ GitHub Pages + GitHub Actions + GitHub Issues で動く、個人用の技術キ�
 
 | タブ | データ | 更新方法 |
 |---|---|---|
-| **Today's Feed** | `data/feeds.json` | 毎朝 7:00 JST に AI 関連の新着を収集し、Gemini で分類・採点・要約して 1 日 8〜9 本を掲載（AISF・ガバナンス / ローカルLLM は「重点ウォッチ」として優先） |
+| **Today's Feed** | `data/feeds.json` | 毎朝 7:00 JST に AI 関連の新着を収集し、Gemini で分類・採点・要約して 1 日 8〜9 本を掲載（AISF＝AI Software Factory・ガバナンス / ローカルLLM は「重点ウォッチ」として優先） |
 | **My Stock** | `data/stocks.json` | `stock` ラベル付き Issue に URL を書く → 本文を取得して要約・タグ付け |
 | **Reading Notes** | `data/books.json` | `book` ラベル付き Issue に学びを箇条書き → 書籍ごと・章ごとに整理して保存 |
 
@@ -104,7 +104,8 @@ javascript:location.href='https://github.com/OWNER/REPO/issues/new?template=stoc
 
 ### 読書メモを書く（Reading Notes）
 
-- **＋ Book** → タイトルに `『書籍名』 - 第X章: 章タイトル`（または `書籍名 / 章タイトル`）、「学び」に箇条書きを入力
+- **＋ Book**（📖 Book テンプレート。`book` ラベルが自動で付きます）→「書籍名」「章タイトル」「学び（箇条書き）」を入力
+- 書籍名欄を空にした場合は、Issue タイトルの `『書籍名』 - 第X章: 章タイトル`（または `書籍名 / 章タイトル`）から読み取ります
 - 同じ書籍の章は 1 冊のカードにまとまり、章番号順に並びます。章を書かずに書籍名だけにすると「全体メモ」として保存されます
 - 同じ書籍・同じ章名で別の Issue を投稿すると、その章の内容が置き換わります
 - テンプレートを使わない場合も、本文に `- ` / `* ` / `・` / `1.` の箇条書きを書いて `book` ラベルを付ければ OK
@@ -151,7 +152,7 @@ python scripts/process_issue.py --event sample_event.json --kind stock --dry-run
 
 ## 仕組みと運用メモ
 
-- **収集ソース**（`scripts/fetch_feeds.py` の `SOURCES`）: OpenAI News / Hugging Face Blog / Zenn（LLM・AI トピック）/ arXiv（`cat:cs.CL OR cat:cs.AI` の新着）に加え、取りこぼし防止用に arXiv のローカルLLM系クエリ（quantization, SLM, post-training, GRPO, distillation）と AISF・ガバナンス系クエリ（AI safety, guardrail, alignment, red teaming, governance）、日本 AISI のお知らせ（RSS が無いため一覧ページから抽出）を取得します。
+- **収集ソース**（`scripts/fetch_feeds.py` の `SOURCES`）: OpenAI News / Hugging Face Blog / Zenn（LLM・AI トピック）/ arXiv（`cat:cs.CL OR cat:cs.AI` の新着）に加え、取りこぼし防止用に arXiv のローカルLLM系クエリ（quantization, SLM, post-training, GRPO, distillation）と AISF（AI Software Factory）系クエリ（cs.SE のコーディングエージェント・コード生成・プログラム修正・テスト生成・コードレビュー等）を取得します。AISF は、AI でソフトウェア開発プロセスそのものを仕組み化・自動化する話題（仕様駆動開発、実装→検証→レビューのパイプライン、AI 生成コードの品質保証・統制など）を指します。
 - **選別**: Gemini が各記事に `category`（AI情勢・トレンド / エージェント・開発 / AISF・ガバナンス / ローカルLLM）、`priority_flag`（MUST_WATCH / NORMAL）、`relevance_score`（1〜5）、3 行要約、業務への示唆（`impact`）を付けます。スコア 4 以上のうち MUST_WATCH を最大 6 本まで優先して確保し、残り枠をそれ以外のスコア上位で埋めて 1 日最大 9 本を掲載します（一般記事が足りない日は重点ウォッチで埋めます）。MUST_WATCH は記事の主題そのものが重点領域の場合に限り、キーワードが一致するだけの記事は対象外になるよう指示しています。同じ日に再実行した場合は残り枠の分だけ追加します。
 - **持ち越し**: スコア 4 以上なのに枠に入らなかった記事は、評価結果ごと `data/backlog.json` に 3 日間残し、翌日以降の候補にします（Gemini は呼び直しません）。スコア不足の記事と持ち越し期限が切れた記事の URL は `data/seen.json` に 60 日間記録し、再評価しません。
 - **混雑時**: Gemini が混雑（5xx）を返し続けたり、モデルが提供終了（404）だったりした場合は、API のモデル一覧から Flash 系の代替モデルを選んで切り替えます。

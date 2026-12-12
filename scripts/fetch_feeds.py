@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """AI 関連の新着を収集し、Gemini で分類・採点・要約して、1日 8〜9 本を data/feeds.json に追記する。
 
-収集: OpenAI News / Hugging Face Blog / Zenn (LLM・AI トピック) / arXiv（全般＋ローカルLLM・AISF 重点クエリ）/ Japan AISI
+収集: OpenAI News / Hugging Face Blog / Zenn (LLM・AI トピック) / arXiv（全般＋ローカルLLM・AISF 重点クエリ）
+      ※ AISF = AI Software Factory（AI によるソフトウェア開発プロセスの仕組み化）
 選別: relevance_score >= MIN_SCORE の記事のうち、MUST_WATCH（AISF・ガバナンス / ローカルLLM）を最大 MUST_WATCH_MAX 本
       優先確保し、残り枠をそれ以外のスコア上位で埋める。枠に入らなかった記事は data/backlog.json に BACKLOG_DAYS 日
       持ち越して翌日以降の候補にし、スコア不足や期限切れの記事は data/seen.json に記録して再評価しない。
@@ -32,7 +33,6 @@ import re
 from datetime import datetime, timedelta, timezone
 from itertools import zip_longest
 from typing import Literal
-from urllib.parse import urljoin
 
 import feedparser
 import requests
@@ -58,16 +58,13 @@ SEEN_RETENTION_DAYS = env_int("SEEN_RETENTION_DAYS", 60)
 CONTENT_LIMIT = 2500  # 1記事あたり LLM に渡す最大文字数
 
 ARXIV_API = "https://export.arxiv.org/api/query"
-AISI_BASE = "https://aisi.go.jp"
 
 # hint は Gemini に「どの重点クエリで拾った記事か」を伝える補助情報（分類の決め手にはしない）
 # 重点クエリを先に並べ、同じ論文が全般クエリにも出た場合は重点側として扱う
 SOURCES = [
-    {"name": "Japan AISI", "kind": "aisi", "limit": 4, "hint": "日本AISI（AIセーフティ・インスティテュート）の公式発表",
-     "urls": [f"{AISI_BASE}/activity/activity_news/", f"{AISI_BASE}/activity/activity_information/"]},
-    {"name": "arXiv", "kind": "arxiv", "hint": "AISF・ガバナンス重点クエリ",
-     "query": '(cat:cs.CL OR cat:cs.CR OR cat:cs.CY) AND (ti:"AI safety" OR ti:guardrail OR ti:alignment'
-              ' OR ti:"red teaming" OR ti:governance)'},
+    {"name": "arXiv", "kind": "arxiv", "hint": "AISF（AI Software Factory）重点クエリ",
+     "query": 'cat:cs.SE AND (ti:agent OR ti:agentic OR ti:LLM OR ti:"code generation" OR ti:"program repair"'
+              ' OR ti:"test generation" OR ti:"code review" OR ti:"software engineering" OR ti:SWE)'},
     {"name": "arXiv", "kind": "arxiv", "hint": "ローカルLLM・推論最適化・Post-training 重点クエリ",
      "query": "cat:cs.CL AND (ti:quantization OR ti:SLM OR ti:post-training OR ti:GRPO OR ti:distillation)"},
     {"name": "OpenAI", "kind": "rss", "url": "https://openai.com/news/rss.xml"},
@@ -98,19 +95,24 @@ TRIAGE_INSTRUCTION = f"""あなたは、SE・ITコンサルタント兼AIエン�
 
 category（いずれか1つ）:
 - AI情勢・トレンド: 新モデル・製品の発表、企業や業界の動向、研究トレンド、ベンチマーク
-- エージェント・開発: AIエージェント、RAG、LLMアプリ開発、開発ツール・フレームワーク、MLOps、開発手法
-- AISF・ガバナンス: AIセーフティ、アラインメント、レッドチーミング、ガードレール、安全性評価、AIセキュリティ、規制・政策・標準・ガイドライン
+- エージェント・開発: LLMアプリ・AIエージェント（業務向け）の構築、RAG、エージェントフレームワーク、MLOps
+- AISF・ガバナンス: AISF = AI Software Factory。AIでソフトウェア開発プロセスそのものを仕組み化・自動化する話題。
+  コーディングエージェントによる実装、仕様駆動開発、AIによる実装→テスト→レビュー→デプロイのパイプライン、
+  検証ハーネス・品質保証、AI生成コードのレビュー・セキュリティ・統制（ガバナンス）、開発組織・チームへのAI導入と生産性評価
 - ローカルLLM: 小型・オープンウェイトモデル、量子化、蒸留、推論最適化、Post-training（SFT / RLHF / DPO / GRPO 等）、オンデバイス実行
+※「エージェント・開発」は AI を組み込んだアプリやエージェントを作る話、「AISF・ガバナンス」は AI を使ってソフトウェアを作る
+  プロセス・体制の話として区別すること。
 
 priority_flag:
 - MUST_WATCH: 記事の「主題そのもの」が次のどちらかで、かつ relevance_score が 4 以上の重要トピックの場合のみ
-  - AIの安全性・アラインメント（AIを人間の意図や価値に沿わせること）・レッドチーミング・ガードレール・安全性評価・AIセキュリティ・AIの規制/政策/標準/ガイドライン
+  - AI Software Factory: AIによる開発プロセスの自動化・仕組み化、コーディングエージェントの実務運用・評価、
+    AI駆動開発の品質保証・検証・レビュー・ガバナンス、開発組織へのAI導入の知見
   - LLMのローカル/オンデバイス実行、量子化、小型言語モデル(SLM)、推論の高速化・省メモリ化、LLMの Post-training 手法（SFT / RLHF / DPO / GRPO 等）、LLMの蒸留手法
 - NORMAL: それ以外（AI全般のトレンドなど）
 - キーワードが一致するだけの記事は MUST_WATCH にしないこと。例:
-  - 「alignment」が系列・表現・中間出力の対応付けなど、安全性と無関係な意味で使われている論文
-  - 蒸留や量子化を手段として使っているだけで、主題は別の応用（ランキング、画像、ビジネス等）である研究
-  - 「governance」がデータ管理や組織運営の意味で、AIの規制・安全性と関係しない記事
+  - コーディング支援ツールの単なる新機能紹介や使い方の紹介（開発プロセスや品質への示唆が無いもの）
+  - 蒸留や量子化を手段として使っているだけで、主題は別の応用（ランキング、画像、音声、ビジネス等）である研究
+  - 「governance」がAIの安全性・規制や組織一般の運営を指し、ソフトウェア開発と関係しない記事
 
 relevance_score（1〜5 の整数。実務家にとっての読む価値）:
 - 5: 業界の前提が変わる発表・研究、実務に直結する重要情報
@@ -122,7 +124,7 @@ relevance_score（1〜5 の整数。実務家にとっての読む価値）:
 summary: ちょうど3行。何の話か／要点・新規性／結果や使いどころ、の順を目安に。誇張や推測はしない。
 impact: SE・コンサル業務またはAIエンジニアの開発業務にとって「何が変わるか・どう使えるか」を1〜2文で具体的に。
 tags: 次の候補から優先して1〜4個選ぶ（適切なものが無い場合のみ短い英単語で新設可）:
-  {", ".join(PREFERRED_TAGS + ["Safety", "Governance", "LocalLLM", "Quantization", "PostTraining"])}
+  {", ".join(PREFERRED_TAGS + ["AISF", "CodingAgent", "Testing", "CodeReview", "LocalLLM", "Quantization", "PostTraining"])}
 collected_by は記事を拾った経路の参考情報です。分類やスコアは記事の中身で判断してください。
 """
 
@@ -212,51 +214,9 @@ def fetch_feed(src: dict, limit: int) -> list[dict]:
     return items
 
 
-AISI_ITEM_RE = re.compile(
-    r'<li class="page_effort-item">\s*<a href="([^"]+)">.*?page_effort-text">(.*?)</div>', re.S)
-AISI_DATE_RE = re.compile(r"(\d{4})年(\d{1,2})月(\d{1,2})日")
-
-
-def fetch_aisi(src: dict, limit: int) -> list[dict]:
-    """Japan AISI は RSS が無いため、一覧ページ（ニュース・活動報告）ごとに上位 limit 件のリンクを抽出する。
-    本文は評価対象になったものだけ fetch_aisi_body で取得する。"""
-    items = []
-    for list_url in src["urls"]:
-        page = http_get(list_url)
-        page.encoding = "utf-8"
-        for href, text in AISI_ITEM_RE.findall(page.text)[:limit]:
-            title_html, _, date_text = text.partition("<br>")
-            m = AISI_DATE_RE.search(date_text)
-            published = (datetime(int(m[1]), int(m[2]), int(m[3]), tzinfo=JST).isoformat(timespec="seconds")
-                         if m else None)
-            items.append({
-                "url": normalize_url(urljoin(AISI_BASE, href)),
-                "title": clean_text(title_html),
-                "published": published,
-                "content": "",
-            })
-    items.sort(key=lambda i: i["published"] or "", reverse=True)
-    return items
-
-
-def fetch_aisi_body(item: dict) -> None:
-    """新着として評価する AISI 記事だけ、詳細ページから本文を取得する。"""
-    try:
-        page = http_get(item["url"])
-        page.encoding = "utf-8"
-        html = page.text
-        start = html.find('<div class="page section"')
-        end = html.find('<div class="totop"', start)
-        body = html[start:end] if start >= 0 else html
-        body = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", body, flags=re.I | re.S)
-        item["content"] = clean_text(body, CONTENT_LIMIT)
-    except requests.RequestException as e:
-        log(f"  AISI 本文の取得に失敗（タイトルのみで評価）: {e}")
-
-
 def fetch_source(src: dict) -> list[dict]:
     limit = src.get("limit", PER_SOURCE_LIMIT)
-    items = fetch_aisi(src, limit) if src["kind"] == "aisi" else fetch_feed(src, limit)
+    items = fetch_feed(src, limit)
     for it in items:
         it["source"] = src["name"]
         if src.get("hint"):
@@ -372,9 +332,6 @@ def main() -> int:
     gemini = GeminiClient() if candidates else None
     for start in range(0, len(candidates), BATCH_SIZE):
         batch = candidates[start:start + BATCH_SIZE]
-        for it in batch:
-            if it["source"] == "Japan AISI" and not it["content"]:
-                fetch_aisi_body(it)
         log(f"評価中: {start + 1}〜{start + len(batch)} / {len(candidates)} 件 (model={gemini.model})")
         try:
             results = triage_batch(gemini, batch)
