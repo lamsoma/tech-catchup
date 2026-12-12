@@ -230,7 +230,7 @@ def interleave(lists: list[list[dict]]) -> list[dict]:
 
 
 # ---------------------------------------------------------------- selection
-def select_daily(pool: list[tuple[dict, dict]], slots: int) -> list[tuple[dict, dict]]:
+def select_daily(pool: list[tuple[dict, dict]], slots: int, must_today: int = 0) -> list[tuple[dict, dict]]:
     """MUST_WATCH を最大 MUST_WATCH_MAX 本まで優先確保し、残り枠を NORMAL のスコア上位で埋める。
     NORMAL が足りずに枠が余った場合は、上限を超えた MUST_WATCH で埋める。"""
     def rank(x: tuple[dict, dict]):
@@ -239,7 +239,7 @@ def select_daily(pool: list[tuple[dict, dict]], slots: int) -> list[tuple[dict, 
     eligible = [x for x in pool if x[1]["relevance_score"] >= MIN_SCORE]
     must = sorted((x for x in eligible if x[1]["priority_flag"] == "MUST_WATCH"), key=rank, reverse=True)
     normal = sorted((x for x in eligible if x[1]["priority_flag"] != "MUST_WATCH"), key=rank, reverse=True)
-    must_slots = min(slots, MUST_WATCH_MAX)
+    must_slots = max(0, min(slots, MUST_WATCH_MAX - must_today))  # 同日に掲載済みの重点ウォッチも上限に数える
     picked = must[:must_slots]
     picked += normal[:slots - len(picked)]
     picked += must[must_slots:][:slots - len(picked)]
@@ -286,7 +286,9 @@ def main() -> int:
             | {b["item"]["url"] for b in backlog_all})
 
     today = datetime.now(JST).date().isoformat()
-    picked_today = sum(1 for f in feeds if (f.get("fetched_at") or "").startswith(today) and f.get("category"))
+    todays = [f for f in feeds if (f.get("fetched_at") or "").startswith(today) and f.get("category")]
+    picked_today = len(todays)
+    must_today = sum(1 for f in todays if f.get("priority_flag") == "MUST_WATCH")
     slots = DAILY_MAX - picked_today
 
     per_source: list[list[dict]] = []
@@ -350,7 +352,7 @@ def main() -> int:
     fetched_at = now_iso()
     evaluated_at = {b["item"]["url"]: b["evaluated_at"] for b in backlog}
     pool = [(b["item"], b["triage"]) for b in backlog] + evaluated
-    picked = select_daily(pool, slots)
+    picked = select_daily(pool, slots, must_today)
     picked_urls = {item["url"] for item, _ in picked}
     added = [build_entry(item, triage, fetched_at) for item, triage in picked]
 
