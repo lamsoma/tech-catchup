@@ -1,5 +1,20 @@
 [
   {
+    "id": "664a3ae6c190",
+    "url": "https://zenn.dev/port_inc/articles/8dd023387b5d0a",
+    "title": "社内で毎週30分のAIキャッチアップ会を16回やって、やめた話",
+    "source": "Zenn",
+    "published": "2026-12-11T15:09:51+09:00",
+    "fetched_at": "2026-12-12T10:51:51+09:00",
+    "summary": "社内で開発部向けに毎週30分間のAI最新情報キャッチアップ会を16回にわたり開催した実体験の記録である。\nVS CodeやGitHub Copilotなどの高速なアップデート情報を中心に、幅広いトピックを共有する場として機能させた。\n一連の試みの成果と、最終的に開催を終了するに至った理由や背景について振り返っている。",
+    "relevance": "社内でのAI技術のキャッチアップ体制や勉強会の運営方法に関心があるエンジニアにとって、実際の取り組み事例として参考になります。",
+    "tags": [
+      "Productivity",
+      "Tool",
+      "Career"
+    ]
+  },
+  {
     "id": "068a877b72d5",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/",
     "title": "OpenAI GPT-6.3 Astra is generally available on Amazon Bedrock",
