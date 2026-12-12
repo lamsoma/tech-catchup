@@ -151,6 +151,12 @@ class GeminiClient:
         # 無料枠の RPM 制限対策: リクエスト間の最小間隔（秒）
         self.min_interval = float(os.environ.get("GEMINI_MIN_INTERVAL") or 8)
         self.max_retries = env_int("GEMINI_MAX_RETRIES", 4)
+        # 混雑（5xx）がこの回数続いたら代替モデルに切り替える
+        self.overload_retries = env_int("GEMINI_OVERLOAD_RETRIES", 2)
+        # 代替モデル: カンマ区切りで明示指定。未指定なら API のモデル一覧から Flash 系を自動選択
+        self._fallbacks: list[str] | None = [
+            m.strip() for m in (os.environ.get("GEMINI_FALLBACK_MODELS") or "").split(",") if m.strip()] or None
+        self._tried: set[str] = set()
         self._last_call = 0.0
 
     def _throttle(self) -> None:
@@ -159,8 +165,43 @@ class GeminiClient:
             time.sleep(wait)
         self._last_call = time.monotonic()
 
+    def _next_fallback(self) -> str | None:
+        """未使用の代替モデルを1つ返す（モデル一覧の取得は初回のみ）。"""
+        if self._fallbacks is None:
+            self._fallbacks = []
+            try:
+                names = []
+                for m in self.client.models.list():
+                    name = (m.name or "").removeprefix("models/")
+                    actions = getattr(m, "supported_actions", None) or []
+                    if re.fullmatch(r"gemini-\d+(?:\.\d+)?-flash(?:-lite)?", name) and (
+                            not actions or "generateContent" in actions):
+                        names.append(name)
+
+                def version(n: str) -> tuple:
+                    v = re.match(r"gemini-(\d+)(?:\.(\d+))?", n)
+                    return (int(v[1]), int(v[2] or 0), "lite" not in n)  # 新しい順・同版なら非 lite 優先
+                self._fallbacks = sorted(set(names), key=version, reverse=True)[:4]
+            except Exception as e:
+                log(f"  モデル一覧を取得できませんでした: {e}")
+        while self._fallbacks:
+            name = self._fallbacks.pop(0)
+            if name not in self._tried:
+                return name
+        return None
+
+    def _switch_model(self, reason: str) -> bool:
+        self._tried.add(self.model)
+        nxt = self._next_fallback()
+        if not nxt:
+            return False
+        log(f"  {reason}: 以降は {nxt} で再試行します（{self.model} → {nxt}）")
+        self.model = nxt
+        return True
+
     def generate(self, prompt: str, schema: Any, system_instruction: str = SYSTEM_INSTRUCTION) -> Any:
-        """構造化出力（JSON）で生成。schema は pydantic モデルまたは list[モデル]。"""
+        """構造化出力（JSON）で生成。schema は pydantic モデルまたは list[モデル]。
+        混雑（5xx）が続く場合や、モデルが提供終了（404）の場合は代替モデルに切り替える（その回の実行中は維持）。"""
         from google.genai import errors, types
 
         config = types.GenerateContentConfig(
@@ -171,7 +212,9 @@ class GeminiClient:
         )
         adapter = TypeAdapter(schema)
         last_error: Exception | None = None
-        for attempt in range(1, self.max_retries + 1):
+        attempt = overloaded = 0
+        while attempt < self.max_retries:
+            attempt += 1
             self._throttle()
             try:
                 resp = self.client.models.generate_content(model=self.model, contents=prompt, config=config)
@@ -183,6 +226,15 @@ class GeminiClient:
                 code = getattr(e, "code", None)
                 if code == 429 and "PerDay" in str(e):
                     raise RateLimitError(f"Gemini の日次クォータを超過しました: {e}") from e
+                if code == 404 and self._switch_model(f"{self.model} は利用できません (404)"):
+                    attempt -= 1  # モデル切り替えは試行回数に数えない
+                    continue
+                if code in (500, 502, 503, 504):
+                    overloaded += 1
+                    if overloaded >= self.overload_retries and self._switch_model(f"{self.model} が混雑 ({code})"):
+                        overloaded = 0
+                        attempt -= 1
+                        continue
                 if code in (429, 500, 502, 503, 504) and attempt < self.max_retries:
                     wait = min(90, 15 * attempt)
                     log(f"  Gemini API {code}: {wait}s 待って再試行 ({attempt}/{self.max_retries})")

@@ -36,6 +36,8 @@ jobs:
           MAX_NEW_ITEMS: ${{ vars.MAX_NEW_ITEMS }}
           DAILY_MAX: ${{ vars.DAILY_MAX }}
           MIN_SCORE: ${{ vars.MIN_SCORE }}
+          MUST_WATCH_MAX: ${{ vars.MUST_WATCH_MAX }}
+          GEMINI_FALLBACK_MODELS: ${{ vars.GEMINI_FALLBACK_MODELS }}
         run: python scripts/fetch_feeds.py
 
       - name: Commit & push

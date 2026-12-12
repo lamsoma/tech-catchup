@@ -2,8 +2,9 @@
 """AI 関連の新着を収集し、Gemini で分類・採点・要約して、1日 8〜9 本を data/feeds.json に追記する。
 
 収集: OpenAI News / Hugging Face Blog / Zenn (LLM・AI トピック) / arXiv（全般＋ローカルLLM・AISF 重点クエリ）/ Japan AISI
-選別: relevance_score >= MIN_SCORE の記事のうち、MUST_WATCH（AISF・ガバナンス / ローカルLLM）を優先確保し、
-      残り枠をそれ以外のスコア上位で埋める。選外になった記事は data/seen.json に記録し、再評価しない。
+選別: relevance_score >= MIN_SCORE の記事のうち、MUST_WATCH（AISF・ガバナンス / ローカルLLM）を最大 MUST_WATCH_MAX 本
+      優先確保し、残り枠をそれ以外のスコア上位で埋める。枠に入らなかった記事は data/backlog.json に BACKLOG_DAYS 日
+      持ち越して翌日以降の候補にし、スコア不足や期限切れの記事は data/seen.json に記録して再評価しない。
 
 使い方:
     python scripts/fetch_feeds.py            # 取得 → 選別・要約 → 保存
@@ -17,6 +18,9 @@
     BATCH_SIZE          1リクエストでまとめて評価する件数（既定 10）
     DAILY_MAX           1日に掲載する最大件数（既定 9。同日に再実行した場合は残り枠のみ）
     MIN_SCORE           掲載対象とする relevance_score の下限（既定 4）
+    MUST_WATCH_MAX      1日に優先確保する重点ウォッチの上限（既定 6。一般記事が足りない日はこれを超えて埋める）
+    BACKLOG_DAYS        枠外の評価済み記事を持ち越す日数（既定 3）
+    GEMINI_FALLBACK_MODELS  混雑・提供終了時の代替モデル（カンマ区切り。未指定ならモデル一覧から Flash 系を自動選択）
     MAX_FEED_ITEMS      feeds.json に保持する最大件数（既定 1000）
     SEEN_RETENTION_DAYS 選外記事の URL を seen.json に保持する日数（既定 60）
 """
@@ -41,11 +45,14 @@ from common import (
 
 FEEDS_FILE = "feeds.json"
 SEEN_FILE = "seen.json"
+BACKLOG_FILE = "backlog.json"
 PER_SOURCE_LIMIT = env_int("PER_SOURCE_LIMIT", 10)
 MAX_NEW_ITEMS = env_int("MAX_NEW_ITEMS", 80)
 BATCH_SIZE = env_int("BATCH_SIZE", 10)
 DAILY_MAX = env_int("DAILY_MAX", 9)
 MIN_SCORE = env_int("MIN_SCORE", 4)
+MUST_WATCH_MAX = env_int("MUST_WATCH_MAX", 6)
+BACKLOG_DAYS = env_int("BACKLOG_DAYS", 3)
 MAX_FEED_ITEMS = env_int("MAX_FEED_ITEMS", 1000)
 SEEN_RETENTION_DAYS = env_int("SEEN_RETENTION_DAYS", 60)
 CONTENT_LIMIT = 2500  # 1記事あたり LLM に渡す最大文字数
@@ -71,6 +78,7 @@ SOURCES = [
 ]
 
 CATEGORIES = ("AI情勢・トレンド", "エージェント・開発", "AISF・ガバナンス", "ローカルLLM")
+FOCUS_CATEGORIES = ("AISF・ガバナンス", "ローカルLLM")
 
 
 # ---------------------------------------------------------------- Gemini schema
@@ -95,8 +103,14 @@ category（いずれか1つ）:
 - ローカルLLM: 小型・オープンウェイトモデル、量子化、蒸留、推論最適化、Post-training（SFT / RLHF / DPO / GRPO 等）、オンデバイス実行
 
 priority_flag:
-- MUST_WATCH: AISF・ガバナンス、またはローカルLLM・推論最適化・Post-training に関する重要トピック
+- MUST_WATCH: 記事の「主題そのもの」が次のどちらかで、かつ relevance_score が 4 以上の重要トピックの場合のみ
+  - AIの安全性・アラインメント（AIを人間の意図や価値に沿わせること）・レッドチーミング・ガードレール・安全性評価・AIセキュリティ・AIの規制/政策/標準/ガイドライン
+  - LLMのローカル/オンデバイス実行、量子化、小型言語モデル(SLM)、推論の高速化・省メモリ化、LLMの Post-training 手法（SFT / RLHF / DPO / GRPO 等）、LLMの蒸留手法
 - NORMAL: それ以外（AI全般のトレンドなど）
+- キーワードが一致するだけの記事は MUST_WATCH にしないこと。例:
+  - 「alignment」が系列・表現・中間出力の対応付けなど、安全性と無関係な意味で使われている論文
+  - 蒸留や量子化を手段として使っているだけで、主題は別の応用（ランキング、画像、ビジネス等）である研究
+  - 「governance」がデータ管理や組織運営の意味で、AIの規制・安全性と関係しない記事
 
 relevance_score（1〜5 の整数。実務家にとっての読む価値）:
 - 5: 業界の前提が変わる発表・研究、実務に直結する重要情報
@@ -135,9 +149,12 @@ def normalize_triage(t: FeedTriage) -> dict:
         tag = tag.strip().lstrip("#").strip()
         if tag and tag.lower() not in {x.lower() for x in tags}:
             tags.append(tag)
+    category = t.category if t.category in CATEGORIES else "AI情勢・トレンド"
+    # 重点ウォッチは重点2カテゴリに限る（カテゴリと矛盾するフラグは NORMAL に倒す）
+    must = t.priority_flag == "MUST_WATCH" and category in FOCUS_CATEGORIES
     return {
-        "category": t.category if t.category in CATEGORIES else "AI情勢・トレンド",
-        "priority_flag": "MUST_WATCH" if t.priority_flag == "MUST_WATCH" else "NORMAL",
+        "category": category,
+        "priority_flag": "MUST_WATCH" if must else "NORMAL",
         "relevance_score": max(1, min(5, int(t.relevance_score))),
         "summary": "\n".join(lines[:3]),
         "impact": t.impact.strip(),
@@ -253,16 +270,19 @@ def interleave(lists: list[list[dict]]) -> list[dict]:
 
 
 # ---------------------------------------------------------------- selection
-def select_daily(evaluated: list[tuple[dict, dict]], slots: int) -> list[tuple[dict, dict]]:
-    """MUST_WATCH を優先確保し、残り枠をスコア上位で埋める。"""
+def select_daily(pool: list[tuple[dict, dict]], slots: int) -> list[tuple[dict, dict]]:
+    """MUST_WATCH を最大 MUST_WATCH_MAX 本まで優先確保し、残り枠を NORMAL のスコア上位で埋める。
+    NORMAL が足りずに枠が余った場合は、上限を超えた MUST_WATCH で埋める。"""
     def rank(x: tuple[dict, dict]):
         return (x[1]["relevance_score"], x[0].get("published") or "")
 
-    eligible = [x for x in evaluated if x[1]["relevance_score"] >= MIN_SCORE]
+    eligible = [x for x in pool if x[1]["relevance_score"] >= MIN_SCORE]
     must = sorted((x for x in eligible if x[1]["priority_flag"] == "MUST_WATCH"), key=rank, reverse=True)
     normal = sorted((x for x in eligible if x[1]["priority_flag"] != "MUST_WATCH"), key=rank, reverse=True)
-    picked = must[:slots]
+    must_slots = min(slots, MUST_WATCH_MAX)
+    picked = must[:must_slots]
     picked += normal[:slots - len(picked)]
+    picked += must[must_slots:][:slots - len(picked)]
     return picked
 
 
@@ -294,9 +314,16 @@ def main() -> int:
     args = parser.parse_args()
 
     feeds = load_json(FEEDS_FILE)
-    cutoff = (datetime.now(JST) - timedelta(days=SEEN_RETENTION_DAYS)).isoformat(timespec="seconds")
+    now = datetime.now(JST)
+    cutoff = (now - timedelta(days=SEEN_RETENTION_DAYS)).isoformat(timespec="seconds")
     seen_log = [s for s in load_json(SEEN_FILE) if (s.get("seen_at") or "") >= cutoff]
-    seen = {normalize_url(f.get("url", "")) for f in feeds} | {s["url"] for s in seen_log}
+    # backlog: スコアは足りたが枠に入らなかった評価済み記事。BACKLOG_DAYS 日まで翌日以降の候補に残す
+    backlog_cutoff = (now - timedelta(days=BACKLOG_DAYS)).isoformat(timespec="seconds")
+    backlog_all = load_json(BACKLOG_FILE)
+    backlog = [b for b in backlog_all if (b.get("evaluated_at") or "") >= backlog_cutoff]
+    expired = [b for b in backlog_all if b not in backlog]
+    seen = ({normalize_url(f.get("url", "")) for f in feeds} | {s.get("url") for s in seen_log}
+            | {b["item"]["url"] for b in backlog_all})
 
     today = datetime.now(JST).date().isoformat()
     picked_today = sum(1 for f in feeds if (f.get("fetched_at") or "").startswith(today) and f.get("category"))
@@ -326,9 +353,13 @@ def main() -> int:
     if args.dry_run:
         for c in candidates:
             print(f"- [{c['source']}] {c['title']}\n  {c['url']}")
-        log(f"評価対象 {len(candidates)} 件 / 本日の残り枠 {max(slots, 0)} 件")
+        log(f"評価対象 {len(candidates)} 件 / 持ち越し {len(backlog)} 件 / 本日の残り枠 {max(slots, 0)} 件")
         return 0
-    if not candidates:
+    if expired:  # 持ち越し期限切れの記事は再評価しないよう seen に移す
+        seen_log += [{"url": b["item"]["url"], "seen_at": now_iso()} for b in expired]
+        save_json(SEEN_FILE, seen_log)
+        save_json(BACKLOG_FILE, backlog)
+    if not candidates and not backlog:
         log("新着なし")
         write_step_summary(report + ["", "新着なし"])
         return 0
@@ -337,8 +368,8 @@ def main() -> int:
         write_step_summary(report + ["", "本日分は掲載済み"])
         return 0
 
-    gemini = GeminiClient()
     evaluated: list[tuple[dict, dict]] = []
+    gemini = GeminiClient() if candidates else None
     for start in range(0, len(candidates), BATCH_SIZE):
         batch = candidates[start:start + BATCH_SIZE]
         for it in batch:
@@ -360,13 +391,24 @@ def main() -> int:
                 log(f"  評価が返らなかったためスキップ（次回再試行）: {item['title']}")
 
     fetched_at = now_iso()
-    picked = select_daily(evaluated, slots)
+    evaluated_at = {b["item"]["url"]: b["evaluated_at"] for b in backlog}
+    pool = [(b["item"], b["triage"]) for b in backlog] + evaluated
+    picked = select_daily(pool, slots)
     picked_urls = {item["url"] for item, _ in picked}
     added = [build_entry(item, triage, fetched_at) for item, triage in picked]
 
-    # 選外の記事は再評価しないよう記録（評価に失敗したものは記録せず次回再試行）
-    seen_log += [{"url": item["url"], "seen_at": fetched_at} for item, _ in evaluated if item["url"] not in picked_urls]
+    # スコアが足りたのに枠に入らなかった記事は backlog に残し、翌日以降の候補にする（Gemini は呼び直さない）
+    new_backlog = [
+        {"item": {k: v for k, v in item.items() if k not in ("content", "hint")},
+         "triage": triage, "evaluated_at": evaluated_at.get(item["url"], fetched_at)}
+        for item, triage in pool
+        if item["url"] not in picked_urls and triage["relevance_score"] >= MIN_SCORE
+    ]
+    # スコア不足の記事は再評価しないよう記録（評価失敗分は記録せず次回再試行）
+    seen_log += [{"url": item["url"], "seen_at": fetched_at}
+                 for item, triage in evaluated if triage["relevance_score"] < MIN_SCORE]
     save_json(SEEN_FILE, seen_log)
+    save_json(BACKLOG_FILE, new_backlog)
 
     if added:
         feeds = added + feeds
@@ -375,14 +417,13 @@ def main() -> int:
 
     n_must = sum(1 for e in added if e["priority_flag"] == "MUST_WATCH")
     n_eligible = sum(1 for _, t in evaluated if t["relevance_score"] >= MIN_SCORE)
-    log(f"{len(evaluated)} 件を評価 → スコア{MIN_SCORE}以上 {n_eligible} 件 → "
-        f"{len(added)} 件を掲載（重点ウォッチ {n_must} 件）")
+    summary_line = (f"新規 {len(evaluated)} / {len(candidates)} 件を評価 → スコア{MIN_SCORE}以上 {n_eligible} 件"
+                    f"（＋持ち越し {len(backlog)} 件）→ {len(added)} 件を掲載（重点ウォッチ {n_must} 件）"
+                    f" / 次回へ持ち越し {len(new_backlog)} 件")
+    log(summary_line)
     picks = [f"- {'🔴 ' if e['priority_flag'] == 'MUST_WATCH' else ''}[{e['category']}] "
              f"★{e['relevance_score']} [{e['title']}]({e['url']})" for e in added]
-    write_step_summary(report + [
-        "", f"**評価 {len(evaluated)} 件 → スコア{MIN_SCORE}以上 {n_eligible} 件 → 掲載 {len(added)} 件"
-            f"（重点ウォッチ {n_must} 件）**", "", *picks,
-    ])
+    write_step_summary(report + ["", f"**{summary_line}**", "", *picks])
     return 0
 
 
