@@ -1,5 +1,81 @@
 [
   {
+    "id": "371685fc9429",
+    "url": "https://arxiv.org/abs/2612.17282",
+    "title": "How AI Agents Refactor, and How We Perceive It",
+    "source": "arXiv",
+    "published": "2026-12-11T03:45:53+09:00",
+    "fetched_at": "2026-12-13T07:45:30+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "AIコーディングエージェントがソフトウェアのリファクタリング作業にどのように適用されているかを調査している。\n人間の開発者とOpenAI CodexやCursorなどの5つのAIエージェントによる11,345件のPRを分析している。\nドキュメント、意図、操作、レビュー負担の観点からリファクタリングの実践と影響を明らかにしている。",
+    "impact": "AIコーディングエージェントを活用したリファクタリング作業の傾向やレビューへの負荷を把握でき、開発組織へのAI導入やプロセス設計に役立つ。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Productivity",
+      "CodeReview"
+    ],
+    "authors": [
+      "Eman Abdullah AlOmar",
+      "Vaansh Virral Sanghrajka",
+      "Xing Qian",
+      "Anthony Peruma",
+      "Mohamed Wiem Mkaouer"
+    ]
+  },
+  {
+    "id": "72df0ebce340",
+    "url": "https://arxiv.org/abs/2612.17228",
+    "title": "AgentOpt v0.2 Technical Report: Cost-Efficient Multi-Objective Client-Side Optimization for LLM Agent Systems",
+    "source": "arXiv",
+    "published": "2026-12-11T03:12:47+09:00",
+    "fetched_at": "2026-12-13T07:45:30+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "LLMエージェントシステム向けにコスト効率の良いマルチ目的なクライアント側最適化を行うフレームワークAgentOpt v0.2の技術レポートである。\nタスク品質とデプロイコストのトレードオフを評価するため、CC-Gittinsアルゴリズムを用いたパレート最適の推奨機能を追加している。\n複数ベンチマークでの評価により、少ない評価コストで高精度に最適なモデル割り当てを探索できることを示している。",
+    "impact": "複数のLLMを組み合わせるワークフローにおいて、品質とコストのバランスを最適化する構成管理の自動化手法として実務に直結する。",
+    "tags": [
+      "AISF",
+      "LLM",
+      "Agent",
+      "Architecture"
+    ],
+    "authors": [
+      "Yueli He",
+      "Haotai Weng",
+      "Aavyan Kapoor",
+      "Eugene Wu",
+      "Nairen Cao"
+    ]
+  },
+  {
+    "id": "cf4b5543d5dc",
+    "url": "https://arxiv.org/abs/2612.17115",
+    "title": "Does One Question Suffice? Single-Turn Clarification for Underspecified Code Generation",
+    "source": "arXiv",
+    "published": "2026-12-11T02:06:38+09:00",
+    "fetched_at": "2026-12-13T07:45:30+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "コード生成時の曖昧な指示を解消するため、単一ターンの質問やリードバック機能を持つシステムを評価した。\n関数シグネチャがある場合に修正指示とリードバックを組み合わせることで、既存手法より高いタスク成功率を達成した。\n曖昧な要件を含むバリデーションタスクで有効性を示し、ICSEのチャレンジで上位の成績を収めた。",
+    "impact": "AIによるコード生成や要件定義の自動化において、曖昧さを自律的に解消するプロセスの重要性と具体的な手法を示す。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Evaluation",
+      "Research"
+    ],
+    "authors": [
+      "Md Zahidul Haque",
+      "Saima Afrin",
+      "Antonio Mastropaolo"
+    ]
+  },
+  {
     "id": "65ec6555f396",
     "url": "https://zenn.dev/s_orita/articles/08e7ef4bbbf8d1",
     "title": "AIに任せる範囲を広げるために、検証のハーネスを組んだ",

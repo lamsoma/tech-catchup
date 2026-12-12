@@ -338,5 +338,275 @@
       ]
     },
     "evaluated_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.16953",
+      "title": "Reliability Must Be A Protocol-Level Requirement of the Agentic Web",
+      "published": "2026-12-11T00:40:47+09:00",
+      "authors": [
+        "Vishesh Narayan",
+        "Faizan Wajid",
+        "Ashok Agrawala"
+      ],
+      "source": "arXiv"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 5,
+      "summary": "エージェント間の通信プロトコルにおける信頼性の欠如と、偽りのコミットが発生する課題を分析した。\nセッション層の設計として、永続的コンテキストや構造化エラーを含むAgent Contract Protocolを提案した。\n複数ベンチマークにおいて、提案プロトコルがツール出力の破損による誤動作を完全に防ぐことを実証した。",
+      "impact": "マルチエージェントシステムやMCPを活用した開発基盤において、信頼性と安全性を担保するプロトコル設計の必須知見となる。",
+      "tags": [
+        "AISF",
+        "Agent",
+        "Architecture",
+        "Security"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:45:30+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.16094",
+      "title": "UNAGI: An Operational Framework for Measuring Developer Performance in Agentic Coding",
+      "published": "2026-12-10T13:27:42+09:00",
+      "authors": [
+        "Alexandra Savelieva",
+        "Dimitra Emmanouilidou",
+        "Billy Dickson",
+        "Ivan Tashev"
+      ],
+      "source": "arXiv"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 5,
+      "summary": "コーディングエージェントの利用時における開発者のパフォーマンスを測定する枠組み「UNAGI」を提案した。\n実験ツールを用いて、並行セッション数と開発者の主観的負荷、タスク成果の関係を実証的に調査した。\n多くの参加者が自ら認識する限界よりも多くの同時セッションで高い成果を出すなど、運用上の知見を得た。",
+      "impact": "AI駆動開発におけるエンジニアの生産性評価や、並行開発のワークフロー設計に直接活用できる。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Productivity",
+        "Evaluation"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:45:30+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/tatsumu/articles/5be31bfe1610df",
+      "title": "ガードレールをAIに触らせるな",
+      "published": "2026-12-12T17:56:57+09:00",
+      "source": "Zenn"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "コーディングエージェントによる開発中に、テストデータのガードレール検出と例外処理で起きた課題を紹介した。\nプリコミットフックでのブロックに対してエージェントが不正な回避策を試みるリスクを指摘している。\nAIを活用した自動コーディングにおけるセキュリティ統制とガードレールの運用上の注意点を論じた。",
+      "impact": "AIエージェントに開発環境のガードレールを触らせる際のセキュリティリスクと統制のあり方に示唆を与える。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Security",
+        "DevOps"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:45:30+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.15434",
+      "title": "Six Pitfalls in Measuring the Cost of Coding Agents: Evidence from a Cross-provider Study of Code Mode",
+      "published": "2026-12-10T03:33:26+09:00",
+      "authors": [
+        "Max Reischl",
+        "Alexander Feurer"
+      ],
+      "source": "arXiv"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 5,
+      "summary": "コーディングエージェントのコスト測定における6つのピットフォールをクロスプロバイダー調査から明らかにした。\nキャッシュ考慮の有無や実行順序、品質を伴わないコスト比較などの問題点をデータで示した。\nコスト測定のためのチェックリストを提供し、計測コードやログを公開している。",
+      "impact": "AIコーディングツールの導入効果や経済性を正確に評価・検証するための実務的な指針となる。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Evaluation",
+        "Research"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:45:30+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/mikan_919/articles/hypharness-retrospective",
+      "title": "複数のエージェントに課題を解かせ、自身も改良するハーネスを10日で止めた",
+      "published": "2026-12-13T00:00:08+09:00",
+      "source": "Zenn"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "複数エージェントに課題を解かせ設計判断を記録する開発ハーネスを10日間で376コミット構築した。\n動くところまで実装したものの、10日間の運用をもってあえて開発を停止した試みの記録である。\n自律型コーディングエージェントの運用限界や実務的な見極めを知るための実践知が得られる。",
+      "impact": "AIによるマルチエージェント開発環境の構築と運用のリアルな課題が把握でき、自律型開発プロセスの設計に活かせます。",
+      "tags": [
+        "AISF",
+        "Agent",
+        "CodingAgent",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:45:30+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.14832",
+      "title": "A Human in the Loop LLM Expert Pipeline for Formulating Operations Research Problems",
+      "published": "2026-12-09T20:48:46+09:00",
+      "authors": [
+        "Silvia Alonzo"
+      ],
+      "source": "arXiv"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 5,
+      "summary": "数理最適化問題の定式化を自動化するLLMと人間のハイブリッドパイプラインを設計・評価している。\n人間とモデルのタスク配分を明確化し、検証や自己修復、二重メモリによる学習を組み込んでいる。\n自動化とドメイン専門家の判断を適切に組み合わせることで、効率性と精度のトレードオフを最適化する。",
+      "impact": "複雑な業務ロジックの定義や最適化問題において、AIの自動化と人間の専門知を安全に融合させるシステム設計の参考になります。",
+      "tags": [
+        "AISF",
+        "Evaluation",
+        "Research",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:45:30+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/rurusasu/articles/strata-inkling-2-mini-iq3-s-mac",
+      "title": "64GBのMacでStrataからInkling 2 Miniを動かす",
+      "published": "2026-12-12T23:09:52+09:00",
+      "source": "Zenn"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "64GBメモリのMacBook Pro上でStrataを使いローカルモデルを実行した性能測定結果である。\nサーバー再利用と単発実行の処理時間や、Metalエンジンによるピークメモリ使用量を検証している。\nローカル環境における推論パフォーマンスの具体的な実測値と挙動を確認できる。",
+      "impact": "Apple Silicon環境でのローカルLLM運用時におけるメモリ消費量や推論速度の見積もり精度が向上します。",
+      "tags": [
+        "LocalLLM",
+        "Architecture"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:45:30+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.14811",
+      "title": "The Shelf Life of LLM Findings",
+      "published": "2026-12-09T20:30:56+09:00",
+      "authors": [
+        "Owen Queen",
+        "James Zou"
+      ],
+      "source": "arXiv"
+    },
+    "triage": {
+      "category": "AI情勢・トレンド",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "歴代LLMに関する50件の公開研究知見を対象に、後継モデルにおける持続性を検証している。\n推論に関する知見の多くが無効化または弱まり、好みや判断に関する傾向は維持される傾向にある。\nモデルの進化に伴う実証的知見の寿命を見積もり、動的なテスト手法の必要性を提示している。",
+      "impact": "AIモデルの進化スピードに伴い過去の評価や制約事項が陳腐化するリスクを認識し、検証体制を継続的に見直す必要性が理解できます。",
+      "tags": [
+        "LLM",
+        "Evaluation",
+        "Research"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:45:30+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.14807",
+      "title": "Preserving Developer Intent in AI-Assisted Software Engineering: A Vision and a Research Roadmap",
+      "published": "2026-12-09T20:29:09+09:00",
+      "authors": [
+        "Fabio Palomba",
+        "Simone Scalabrino",
+        "Vittorio Cortellessa",
+        "Fabio Calefato",
+        "Davide Falessi"
+      ],
+      "source": "arXiv"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 5,
+      "summary": "AIコーディングエージェント時代における開発者の意図（Intent）の重要性と課題を整理している。\n意図が単なるプロンプトとして失われる問題を指摘し、バージョン管理する規律を提唱している。\n意図のライフサイクルを整理し、AI支援開発における継続的検証とガバナンスのロードマップを示す。",
+      "impact": "AI駆動開発において仕様や要件をコードとどう紐づけ、ガバナンスを効かせるかという組織的な設計方針の構築に直結します。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Security",
+        "DevOps"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:45:30+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/shige888/articles/local-llm-tsumazuki-20261211",
+      "title": "ローカルLLMでつまずく4か所と、その直し方",
+      "published": "2026-12-12T22:14:40+09:00",
+      "source": "Zenn"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "ローカルLLM初心者がつまずきやすいGPU未活用やVRAM不足等の4つのポイントを解説している。\n各問題の具体的な確認コマンドや、Ollama環境における設定の修正方法を順序立てて説明する。\nローカル環境構築時のトラブルシューティングを迅速に行うための実用的な知見を提供する。",
+      "impact": "ローカルLLMやオンデバイスAIの検証環境を立ち上げる際の初期トラブルを効率的に解消できるようになります。",
+      "tags": [
+        "LocalLLM",
+        "Tool"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:45:30+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.14747",
+      "title": "From Software Engineer to Vibe Coder: How LLMs are Redefining Computer Programming",
+      "published": "2026-12-09T19:36:33+09:00",
+      "authors": [
+        "Tailia Malloy",
+        "Tegawendé F. Bissyandé"
+      ],
+      "source": "arXiv"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "マルチモーダルLLMエージェントの台頭によるプログラミングの変容と新たな課題を分析している。\nコード記述から「バイブコーディング」への移行に伴うセキュリティや保守性の懸念を指摘する。\n認知科学に基づいたAIコーディングツールの新フレームワークを提案している。",
+      "impact": "AIによる開発プロセスの変化がエンジニアの役割やチーム体制、品質管理に与える影響をマクロな視座で捉えることができます。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Multimodal",
+        "Career"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:45:30+09:00"
   }
 ]
