@@ -1,6 +1,239 @@
 [
   {
     "item": {
+      "url": "https://arxiv.org/abs/2612.17282",
+      "title": "How AI Agents Refactor, and How We Perceive It",
+      "source": "arXiv",
+      "published": "2026-12-11T03:45:53+09:00",
+      "authors": [
+        "Eman Abdullah AlOmar",
+        "Vaansh Virral Sanghrajka",
+        "Xing Qian",
+        "Anthony Peruma",
+        "Mohamed Wiem Mkaouer"
+      ],
+      "source_type": "paper"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 5,
+      "summary": "AIコーディングエージェントがソフトウェアのリファクタリング作業にどのように適用されているかを調査している。\n人間の開発者とOpenAI CodexやCursorなどの5つのAIエージェントによる11,345件のPRを分析している。\nドキュメント、意図、操作、レビュー負担の観点からリファクタリングの実践と影響を明らかにしている。",
+      "impact": "AIコーディングエージェントを活用したリファクタリング作業の傾向やレビューへの負荷を把握でき、開発組織へのAI導入やプロセス設計に役立つ。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Productivity",
+        "CodeReview"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:45:30+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.17228",
+      "title": "AgentOpt v0.2 Technical Report: Cost-Efficient Multi-Objective Client-Side Optimization for LLM Agent Systems",
+      "source": "arXiv",
+      "published": "2026-12-11T03:12:47+09:00",
+      "authors": [
+        "Yueli He",
+        "Haotai Weng",
+        "Aavyan Kapoor",
+        "Eugene Wu",
+        "Nairen Cao"
+      ],
+      "source_type": "paper"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 5,
+      "summary": "LLMエージェントシステム向けにコスト効率の良いマルチ目的なクライアント側最適化を行うフレームワークAgentOpt v0.2の技術レポートである。\nタスク品質とデプロイコストのトレードオフを評価するため、CC-Gittinsアルゴリズムを用いたパレート最適の推奨機能を追加している。\n複数ベンチマークでの評価により、少ない評価コストで高精度に最適なモデル割り当てを探索できることを示している。",
+      "impact": "複数のLLMを組み合わせるワークフローにおいて、品質とコストのバランスを最適化する構成管理の自動化手法として実務に直結する。",
+      "tags": [
+        "AISF",
+        "LLM",
+        "Agent",
+        "Architecture"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:45:30+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.17115",
+      "title": "Does One Question Suffice? Single-Turn Clarification for Underspecified Code Generation",
+      "source": "arXiv",
+      "published": "2026-12-11T02:06:38+09:00",
+      "authors": [
+        "Md Zahidul Haque",
+        "Saima Afrin",
+        "Antonio Mastropaolo"
+      ],
+      "source_type": "paper"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 5,
+      "summary": "コード生成時の曖昧な指示を解消するため、単一ターンの質問やリードバック機能を持つシステムを評価した。\n関数シグネチャがある場合に修正指示とリードバックを組み合わせることで、既存手法より高いタスク成功率を達成した。\n曖昧な要件を含むバリデーションタスクで有効性を示し、ICSEのチャレンジで上位の成績を収めた。",
+      "impact": "AIによるコード生成や要件定義の自動化において、曖昧さを自律的に解消するプロセスの重要性と具体的な手法を示す。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Evaluation",
+        "Research"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:45:30+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/s_orita/articles/08e7ef4bbbf8d1",
+      "title": "AIに任せる範囲を広げるために、検証のハーネスを組んだ",
+      "source": "Zenn",
+      "published": "2026-12-12T21:39:19+09:00",
+      "source_type": "article"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "AIによるコード生成の高速化に伴い、検証プロセスの自動化と人間によるボトルネック解消が課題となる。\nAI自身に出力を検証させ、別セッションでレビューさせる「ハーネス」を構築して信頼性を担保する。\nAIに任せる範囲を安全に広げ、並列で開発を進めるための実践的な運用アプローチを提示している。",
+      "impact": "AIエージェントを活用した開発において、品質担保とレビューの効率化を両立させるための具体的なプロセス設計の参考になる。",
+      "tags": [
+        "Agent",
+        "Productivity",
+        "Python",
+        "Tool"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/ait/articles/claude-hook-audit-oss",
+      "title": "Claude Codeが重いとき、どのフックが待たせているかを既にあるログから調べる",
+      "source": "Zenn",
+      "published": "2026-12-12T21:23:49+09:00",
+      "source_type": "article"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "Claude Codeのフック機能におけるセッション全体の待ち時間を計測・可視化するツールを作成した解説記事。\n個々のフック処理は短くても頻繁に実行されることで累積的なボトルネックになる問題点を指摘している。\nセッションログからフックごとの遅延を特定し、開発ワークフローのパフォーマンス低下を防ぐ手法を提示している。",
+      "impact": "AIコーディングエージェントを日常の開発フローに組み込む際、隠れた非効率を排除して開発体験やスループットを維持するための実践的なノウハウが得られます。",
+      "tags": [
+        "Agent",
+        "Tool",
+        "Productivity",
+        "Backend"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/mochiai/articles/ai-verification-design",
+      "title": "AIが実装し、人間が検証する。その「検証」をどう設計するか",
+      "source": "Zenn",
+      "published": "2026-12-12T21:17:18+09:00",
+      "source_type": "article"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "AIによるコード生成が主流になる中で、人間の検証作業をどのように設計・自動化すべきかを論じた実践的な記事。\nClaude Codeの開発チームやChatworkのiOSチームの事例を基に、検証プロセス全体の再設計の必要性を説いている。\nAIにコード作成から動作確認やUI検証のプレビューまで一貫して行わせる新しい開発ワークフローのあり方を示している。",
+      "impact": "AIエージェントによる開発支援を導入する際、ボトルネックとなる「人間の検証作業」を自動化し、品質を担保するための開発プロセス改善に直結します。",
+      "tags": [
+        "Agent",
+        "Productivity",
+        "DevOps",
+        "Tool"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/mamezou/articles/mac-studio-llm-server",
+      "title": "94万円のMac Studio M5 MaxでローカルLLMサーバーを立てて、OllamaとStrataの併用に落ち着いた話",
+      "source": "Zenn",
+      "published": "2026-12-12T18:12:16+09:00",
+      "source_type": "article"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Mac Studioを活用してローカルLLMサーバーを構築し、複数の推論エンジンを検証した。\n普段使い用のOllamaと大型モデル用のStrataを併用する構成に落ち着いた経緯を解説している。\n128GB環境においてQwenシリーズ等のモデル運用に関する具体的な実測知見を提供している。",
+      "impact": "オンデバイスでの大規模言語モデル運用や、ハードウェア選定および推論エンジンの組み合わせ設計に直結する。",
+      "tags": [
+        "LocalLLM",
+        "Tool",
+        "Python"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.16478",
+      "title": "Outlier-Preserved Quantization for Speculative Decoding",
+      "source": "arXiv",
+      "published": "2026-12-10T19:08:13+09:00",
+      "authors": [
+        "Ziyang Ma",
+        "Zihong Zhang",
+        "Zuchao Li",
+        "Baoyuan Qi"
+      ],
+      "source_type": "paper"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 5,
+      "summary": "推測デコーディング向けに受容性を重視した量子化フレームワークであるOPQSpecを提案している。\n活性値に基づく再構築やコサイン類似度を用いて混合精度候補をスコアリングし感度の高いウェイトサブレイヤーを保護する。\nLlama-2やCodeLlamaなどで最大6.06倍のエンドツーエンドの高速化と平均受容トークンの増加を実現した。",
+      "impact": "ローカルLLMの推論高速化において推測デコーディングの効率を最大限高めるための具体的な量子化手法として開発業務に直結する。",
+      "tags": [
+        "LocalLLM",
+        "Quantization",
+        "Research"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.14970",
+      "title": "Mid-Layer Speech Alignment: From 2.4-Second Closed-Form Ridge to Local Full-Duplex Tool-Using Voice Agents",
+      "source": "arXiv",
+      "published": "2026-12-09T22:30:21+09:00",
+      "authors": [
+        "Aswin Chandrasekaran"
+      ],
+      "source_type": "paper"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 5,
+      "summary": "凍結されたLLMの中間層への音声特徴量注入により、低コストかつ高精度な音声対話エージェントを実現した。\n閉形式リッジ回帰とわずかな蒸留により、Whisperデコーダなしで高速なローカル動作を可能にしている。\nmacOSカーネルの音声処理と組み合わせて、低メモリかつリアルタイムなツール利用音声エージェントを構築した。",
+      "impact": "オンデバイスでの音声LLM実装や推論最適化において、軽量なブリッジ構築と高速化の新しいアプローチを提供する。",
+      "tags": [
+        "LocalLLM",
+        "PostTraining",
+        "Agent",
+        "Multimodal"
+      ]
+    },
+    "evaluated_at": "2026-12-13T07:39:00+09:00"
+  },
+  {
+    "item": {
       "url": "https://arxiv.org/abs/2612.17319",
       "title": "On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models",
       "published": "2026-12-11T03:57:36+09:00",
