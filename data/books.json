@@ -1,1 +1,19 @@
-[]
+[
+  {
+    "id": "fdf855cef055",
+    "book_title": "部下としてのAISF",
+    "tags": [],
+    "updated_at": "2026-12-13",
+    "chapters": [
+      {
+        "id": "e994b6add2fb",
+        "chapter_title": "6章　ポストAI時代の思考法",
+        "content": "- AIにはできる限り多くの情報を参照できるようにしておく\n- 楽観ロックで開発を捉えることでスピーディに行う",
+        "tags": [],
+        "created_at": "2026-12-13",
+        "issue_number": 1,
+        "issue_url": "https://github.com/lamsoma/tech-catchup/issues/1"
+      }
+    ]
+  }
+]
