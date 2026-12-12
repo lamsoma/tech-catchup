@@ -406,7 +406,7 @@ def main() -> int:
 
     # スコアが足りたのに枠に入らなかった記事は backlog に残し、翌日以降の候補にする（Gemini は呼び直さない）
     new_backlog = [
-        {"item": {k: v for k, v in item.items() if k not in ("content", "hint")},
+        {"item": {k: v for k, v in item.items() if k not in ("content", "hint")} | {"id": make_id(item["url"])},
          "triage": triage, "evaluated_at": evaluated_at.get(item["url"], fetched_at)}
         for item, triage in pool
         if item["url"] not in picked_urls and triage["relevance_score"] >= MIN_SCORE

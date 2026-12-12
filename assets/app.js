@@ -13,6 +13,7 @@
     'ローカルLLM': 'cat-local',
   };
   const isMust = (i) => i.priority_flag === 'MUST_WATCH';
+  const isPaper = (i) => i.source_type === 'paper' || i.source === 'arXiv';
   const READ_KEY = 'tcd.read.v1';
   const PREF_KEY = 'tcd.prefs.v1';
   const MAX_TAG_CHIPS = 30;
@@ -27,6 +28,11 @@
   const read = loadLS(READ_KEY, {});
   const savePrefs = () => localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
   const saveRead = () => localStorage.setItem(READ_KEY, JSON.stringify(read));
+  // 「もっと読む」で表示に加えた持ち越し記事の id（追加順）
+  const EXTRA_KEY = 'tcd.extra.v1';
+  const MORE_STEP = 5;
+  let revealed = loadLS(EXTRA_KEY, []);
+  const saveRevealed = () => localStorage.setItem(EXTRA_KEY, JSON.stringify(revealed));
 
   const state = {
     tab: tabFromHash() || 'feed',
@@ -36,6 +42,8 @@
     category: 'all',
     data: { feed: [], stock: [], books: [] },
     errors: {},
+    feedBase: [],  // feeds.json（その日の掲載分）
+    backlog: [],   // backlog.json（評価済みで枠に入らなかった候補）
   };
 
   // ------------------------------------------------------------ helpers
@@ -128,7 +136,7 @@
       if (prefs.readFilter === 'read' && !isRead(it.id)) return false;
       if (tab === 'feed' && state.source !== 'all' && it.source !== state.source) return false;
       if (tab === 'feed' && state.category !== 'all' && it.category !== state.category) return false;
-      if (since && !(Date.parse(TABS[tab].dateKey(it)) >= since)) return false;
+      if (since && !it.extra && !(Date.parse(TABS[tab].dateKey(it)) >= since)) return false;
       if (terms.length) {
         const s = searchText(it);
         if (!terms.every((t) => s.includes(t))) return false;
@@ -140,9 +148,10 @@
       return true;
     });
     const key = TABS[tab].dateKey;
-    // 新しい取得日順 → 同じ回の中では重点ウォッチ → スコア → 公開日
+    // 「もっと読む」で追加した記事は末尾に追加順 → 通常分は新しい取得日順 → 重点ウォッチ → スコア → 公開日
     return items.sort((a, b) =>
-      (key(b) || '').localeCompare(key(a) || '')
+      (!!a.extra - !!b.extra) || (a.extraOrder ?? 0) - (b.extraOrder ?? 0)
+      || (key(b) || '').localeCompare(key(a) || '')
       || (isMust(b) - isMust(a))
       || ((b.relevance_score || 0) - (a.relevance_score || 0))
       || (b.published || '').localeCompare(a.published || ''));
@@ -235,11 +244,51 @@
       container.replaceChildren(emptyState('データを読み込めませんでした', state.errors[state.tab]));
       return;
     }
+    const more = state.tab === 'feed' ? moreButton() : null;
     if (!items.length) {
-      container.replaceChildren(emptyState(...emptyMessage(total)));
+      container.replaceChildren(emptyState(...emptyMessage(total)), more);
       return;
     }
-    container.replaceChildren(...items.map((it) => renderCard(state.tab, it)));
+    container.replaceChildren(...items.map((it) => renderCard(state.tab, it)), more);
+  }
+
+  // ------------------------------------------------------------ もっと読む（持ち越し候補の追加表示）
+  function rebuildFeed() {
+    const byId = new Map(state.backlog.map((b) => [b.id, b]));
+    const extras = revealed.map((id, i) => byId.get(id) && { ...byId.get(id), extraOrder: i }).filter(Boolean);
+    state.data.feed = [...state.feedBase, ...extras];
+  }
+
+  /** まだ表示していない未読の候補（現在のカテゴリ・ソースの絞り込みに合うもの）を優先度順に */
+  function moreCandidates() {
+    const shown = new Set(revealed);
+    return state.backlog
+      .filter((b) => !shown.has(b.id) && !isRead(b.id))
+      .filter((b) => state.category === 'all' || b.category === state.category)
+      .filter((b) => state.source === 'all' || b.source === state.source)
+      .sort((a, b) => (isPaper(a) - isPaper(b))  // 論文は後回し（ニュース・技術記事を優先）
+        || (isMust(b) - isMust(a))
+        || ((b.relevance_score || 0) - (a.relevance_score || 0))
+        || (b.published || '').localeCompare(a.published || ''));
+  }
+
+  function moreButton() {
+    const n = moreCandidates().length;
+    if (!n) {
+      return state.backlog.length ? h('p', { class: 'more-info' }, '追加できる候補はありません（毎朝の取得で補充されます）') : null;
+    }
+    return h('div', { class: 'more' },
+      h('button', { class: 'btn more-btn', type: 'button', onclick: revealMore },
+        `＋ もっと読む（${Math.min(MORE_STEP, n)} 件追加）`),
+      h('span', { class: 'more-info' }, `評価済みの候補があと ${n} 件あります`));
+  }
+
+  function revealMore() {
+    const next = moreCandidates().slice(0, MORE_STEP).map((b) => b.id);
+    revealed = [...revealed, ...next];
+    saveRevealed();
+    rebuildFeed();
+    render();
   }
 
   function emptyMessage(total) {
@@ -266,7 +315,11 @@
     // meta
     let meta;
     if (tab === 'feed') {
-      if (isMust(it)) card.append(h('div', { class: 'must-badge' }, '🔴 重点ウォッチ'));
+      if (isMust(it) || it.extra) {
+        card.append(h('div', { class: 'card-flags' },
+          isMust(it) ? h('span', { class: 'must-badge' }, '🔴 重点ウォッチ') : null,
+          it.extra ? h('span', { class: 'extra-badge', title: '「もっと読む」で追加した候補' }, '＋ 追加分') : null));
+      }
       meta = [
         h('span', { class: `badge src-${slug(it.source)}` }, it.source),
         it.category ? h('span', { class: `badge cat ${CATEGORY_CLASS[it.category] || ''}` }, it.category) : null,
@@ -410,7 +463,7 @@
 
   // ------------------------------------------------------------ init
   async function loadData() {
-    await Promise.all(Object.entries(TABS).map(async ([tab, cfg]) => {
+    await Promise.all([...Object.entries(TABS).map(async ([tab, cfg]) => {
       try {
         const res = await fetch(`${cfg.file}?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error(`${cfg.file}: HTTP ${res.status}`);
@@ -424,7 +477,26 @@
       } catch (err) {
         state.errors[tab] = String(err.message || err);
       }
-    }));
+    }), loadBacklog()]);
+    state.feedBase = state.data.feed;
+    const feedUrls = new Set(state.feedBase.map((i) => i.url));
+    state.backlog = state.backlog.filter((b) => !feedUrls.has(b.url));  // 翌日以降に掲載された分は除く
+    // 候補から消えた（掲載済み・期限切れ）記事は追加済みリストからも外す
+    const ids = new Set(state.backlog.map((b) => b.id));
+    revealed = revealed.filter((id) => ids.has(id));
+    saveRevealed();
+    rebuildFeed();
+  }
+
+  async function loadBacklog() {
+    try {
+      const res = await fetch(`data/backlog.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return;
+      const json = await res.json();
+      state.backlog = (Array.isArray(json) ? json : [])
+        .filter((b) => b && b.item && b.item.url && b.triage)
+        .map((b) => ({ ...b.item, ...b.triage, id: b.item.id || `b:${b.item.url}`, fetched_at: b.evaluated_at, extra: true }));
+    } catch { /* 候補が無くても本体の表示には影響させない */ }
   }
 
   function renderHeader() {

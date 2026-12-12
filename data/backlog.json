@@ -12,7 +12,8 @@
         "Eugene Wu",
         "Nairen Cao"
       ],
-      "source_type": "paper"
+      "source_type": "paper",
+      "id": "72df0ebce340"
     },
     "triage": {
       "category": "AISF・ガバナンス",
@@ -40,7 +41,8 @@
         "Saima Afrin",
         "Antonio Mastropaolo"
       ],
-      "source_type": "paper"
+      "source_type": "paper",
+      "id": "cf4b5543d5dc"
     },
     "triage": {
       "category": "AISF・ガバナンス",
@@ -63,7 +65,8 @@
       "title": "Claude Codeが重いとき、どのフックが待たせているかを既にあるログから調べる",
       "source": "Zenn",
       "published": "2026-12-12T21:23:49+09:00",
-      "source_type": "article"
+      "source_type": "article",
+      "id": "71b6bda6ad1a"
     },
     "triage": {
       "category": "エージェント・開発",
@@ -86,7 +89,8 @@
       "title": "AIが実装し、人間が検証する。その「検証」をどう設計するか",
       "source": "Zenn",
       "published": "2026-12-12T21:17:18+09:00",
-      "source_type": "article"
+      "source_type": "article",
+      "id": "7c0d52a63fdb"
     },
     "triage": {
       "category": "エージェント・開発",
@@ -109,7 +113,8 @@
       "title": "94万円のMac Studio M5 MaxでローカルLLMサーバーを立てて、OllamaとStrataの併用に落ち着いた話",
       "source": "Zenn",
       "published": "2026-12-12T18:12:16+09:00",
-      "source_type": "article"
+      "source_type": "article",
+      "id": "ee76d018fb30"
     },
     "triage": {
       "category": "ローカルLLM",
@@ -137,7 +142,8 @@
         "Zuchao Li",
         "Baoyuan Qi"
       ],
-      "source_type": "paper"
+      "source_type": "paper",
+      "id": "bce01a35c376"
     },
     "triage": {
       "category": "ローカルLLM",
@@ -162,7 +168,8 @@
       "authors": [
         "Aswin Chandrasekaran"
       ],
-      "source_type": "paper"
+      "source_type": "paper",
+      "id": "9da44e8b26bc"
     },
     "triage": {
       "category": "ローカルLLM",
@@ -190,7 +197,8 @@
         "Henry Conklin",
         "Seraphina Goldfarb-Tarrant"
       ],
-      "source": "arXiv"
+      "source": "arXiv",
+      "id": "a468c6b6c888"
     },
     "triage": {
       "category": "ローカルLLM",
@@ -212,7 +220,8 @@
       "url": "https://zenn.dev/yx/articles/f02c70dce0112f",
       "title": "AI駆動開発の成否を分けるのは、レビューの丁寧さではなく「出口の設計」だ",
       "published": "2026-12-12T21:14:32+09:00",
-      "source": "Zenn"
+      "source": "Zenn",
+      "id": "5f4b33858498"
     },
     "triage": {
       "category": "エージェント・開発",
@@ -241,7 +250,8 @@
         "Peng Zhou",
         "Vishal M. Patel"
       ],
-      "source": "arXiv"
+      "source": "arXiv",
+      "id": "e55fd325b35a"
     },
     "triage": {
       "category": "AI情勢・トレンド",
@@ -270,7 +280,8 @@
         "Dong Shin",
         "Kangwook Lee"
       ],
-      "source": "arXiv"
+      "source": "arXiv",
+      "id": "4029edcaf1e3"
     },
     "triage": {
       "category": "ローカルLLM",
@@ -296,7 +307,8 @@
         "Jiawei Xin",
         "Minjie Chen"
       ],
-      "source": "arXiv"
+      "source": "arXiv",
+      "id": "2babd4d0ddf9"
     },
     "triage": {
       "category": "エージェント・開発",
@@ -325,7 +337,8 @@
         "Kun-Ru Wu",
         "Yu-Chee Tseng"
       ],
-      "source": "arXiv"
+      "source": "arXiv",
+      "id": "2b7ed072fd5b"
     },
     "triage": {
       "category": "エージェント・開発",
@@ -353,7 +366,8 @@
         "Kilian Lieret",
         "John Yang"
       ],
-      "source": "arXiv"
+      "source": "arXiv",
+      "id": "d6231f7d662b"
     },
     "triage": {
       "category": "AI情勢・トレンド",
@@ -381,7 +395,8 @@
         "Evans Han",
         "Haowen Zhou"
       ],
-      "source": "arXiv"
+      "source": "arXiv",
+      "id": "a1189d143a5d"
     },
     "triage": {
       "category": "エージェント・開発",
@@ -402,7 +417,8 @@
       "url": "https://zenn.dev/rurusasu/articles/strata-qwen4-35b-a3b-mac",
       "title": "64GBのMacでStrataからQwen4-35B-A3B Compactを動かす",
       "published": "2026-12-12T17:59:21+09:00",
-      "source": "Zenn"
+      "source": "Zenn",
+      "id": "0b9f4ce579db"
     },
     "triage": {
       "category": "ローカルLLM",
@@ -431,7 +447,8 @@
         "Lay-Ki Soon",
         "Arghya Pal"
       ],
-      "source": "arXiv"
+      "source": "arXiv",
+      "id": "e4acf8d7bf16"
     },
     "triage": {
       "category": "ローカルLLM",
@@ -453,7 +470,8 @@
       "url": "https://zenn.dev/sosakubito/articles/af3c3cf07e0e7f",
       "title": "スマホ用ローカルLLM 26モデルに2026年東大理三を解かせて検証しました",
       "published": "2026-12-12T17:01:58+09:00",
-      "source": "Zenn"
+      "source": "Zenn",
+      "id": "ece5838d50c6"
     },
     "triage": {
       "category": "ローカルLLM",
@@ -481,7 +499,8 @@
         "Kuang-Da Wang",
         "Shinji Watanabe"
       ],
-      "source": "arXiv"
+      "source": "arXiv",
+      "id": "8e0326d3c623"
     },
     "triage": {
       "category": "エージェント・開発",
@@ -503,7 +522,8 @@
       "url": "https://zenn.dev/qbu/articles/dual-socket-memory-bandwidth",
       "title": "2ソケット機のメモリ帯域が偏る原因と確認手順｜numactlとdmidecodeで調べる",
       "published": "2026-12-12T15:56:34+09:00",
-      "source": "Zenn"
+      "source": "Zenn",
+      "id": "ca3dd4333f86"
     },
     "triage": {
       "category": "ローカルLLM",
@@ -529,7 +549,8 @@
         "Faizan Wajid",
         "Ashok Agrawala"
       ],
-      "source": "arXiv"
+      "source": "arXiv",
+      "id": "e0d365ab0737"
     },
     "triage": {
       "category": "AISF・ガバナンス",
@@ -557,7 +578,8 @@
         "Billy Dickson",
         "Ivan Tashev"
       ],
-      "source": "arXiv"
+      "source": "arXiv",
+      "id": "3ee9a1531af4"
     },
     "triage": {
       "category": "AISF・ガバナンス",
@@ -579,7 +601,8 @@
       "url": "https://zenn.dev/tatsumu/articles/5be31bfe1610df",
       "title": "ガードレールをAIに触らせるな",
       "published": "2026-12-12T17:56:57+09:00",
-      "source": "Zenn"
+      "source": "Zenn",
+      "id": "25fdd7ae958c"
     },
     "triage": {
       "category": "AISF・ガバナンス",
@@ -605,7 +628,8 @@
         "Max Reischl",
         "Alexander Feurer"
       ],
-      "source": "arXiv"
+      "source": "arXiv",
+      "id": "e326e88ef6b1"
     },
     "triage": {
       "category": "AISF・ガバナンス",
@@ -627,7 +651,8 @@
       "url": "https://zenn.dev/mikan_919/articles/hypharness-retrospective",
       "title": "複数のエージェントに課題を解かせ、自身も改良するハーネスを10日で止めた",
       "published": "2026-12-13T00:00:08+09:00",
-      "source": "Zenn"
+      "source": "Zenn",
+      "id": "cf3117b84ee6"
     },
     "triage": {
       "category": "AISF・ガバナンス",
@@ -652,7 +677,8 @@
       "authors": [
         "Silvia Alonzo"
       ],
-      "source": "arXiv"
+      "source": "arXiv",
+      "id": "2ab2891f0c89"
     },
     "triage": {
       "category": "AISF・ガバナンス",
@@ -674,7 +700,8 @@
       "url": "https://zenn.dev/rurusasu/articles/strata-inkling-2-mini-iq3-s-mac",
       "title": "64GBのMacでStrataからInkling 2 Miniを動かす",
       "published": "2026-12-12T23:09:52+09:00",
-      "source": "Zenn"
+      "source": "Zenn",
+      "id": "825ce76d0546"
     },
     "triage": {
       "category": "ローカルLLM",
@@ -698,7 +725,8 @@
         "Owen Queen",
         "James Zou"
       ],
-      "source": "arXiv"
+      "source": "arXiv",
+      "id": "13103e60b2b6"
     },
     "triage": {
       "category": "AI情勢・トレンド",
@@ -726,7 +754,8 @@
         "Fabio Calefato",
         "Davide Falessi"
       ],
-      "source": "arXiv"
+      "source": "arXiv",
+      "id": "32aabd84478c"
     },
     "triage": {
       "category": "AISF・ガバナンス",
@@ -748,7 +777,8 @@
       "url": "https://zenn.dev/shige888/articles/local-llm-tsumazuki-20261211",
       "title": "ローカルLLMでつまずく4か所と、その直し方",
       "published": "2026-12-12T22:14:40+09:00",
-      "source": "Zenn"
+      "source": "Zenn",
+      "id": "686fb2c99059"
     },
     "triage": {
       "category": "ローカルLLM",
@@ -772,7 +802,8 @@
         "Tailia Malloy",
         "Tegawendé F. Bissyandé"
       ],
-      "source": "arXiv"
+      "source": "arXiv",
+      "id": "3702f1b2016a"
     },
     "triage": {
       "category": "AISF・ガバナンス",
@@ -795,7 +826,8 @@
       "title": "Introducing Claude Managed Agents for Amazon Bedrock (preview)",
       "published": "2026-12-12T01:12:47+09:00",
       "source": "AWS",
-      "source_type": "news"
+      "source_type": "news",
+      "id": "3a577c7284ec"
     },
     "triage": {
       "category": "エージェント・開発",
@@ -818,7 +850,8 @@
       "title": "OpenAI、「GPT-6.3 Astra」リリース 動画・音声を直接理解、同料金で6.2の約3倍使える",
       "published": "2026-12-12T09:26:31+09:00",
       "source": "ITmedia AI+",
-      "source_type": "news"
+      "source_type": "news",
+      "id": "0633553ae5f2"
     },
     "triage": {
       "category": "AI情勢・トレンド",
@@ -840,7 +873,8 @@
       "title": "Claude Codeの料金は月$20のProから。上限次第でMax・Ultra",
       "published": "2026-12-13T01:42:16+09:00",
       "source": "Zenn",
-      "source_type": "article"
+      "source_type": "article",
+      "id": "1dbc95b43e76"
     },
     "triage": {
       "category": "AISF・ガバナンス",
@@ -863,7 +897,8 @@
       "title": "Making open models work for long-horizon agentic workloads",
       "published": "2026-11-16T09:00:00+09:00",
       "source": "Ollama",
-      "source_type": "article"
+      "source_type": "article",
+      "id": "0accc1483e1e"
     },
     "triage": {
       "category": "エージェント・開発",
@@ -886,7 +921,8 @@
       "title": "How Jamf built an agentic AI assistant with Amazon Bedrock AgentCore",
       "published": "2026-12-11T07:29:27+09:00",
       "source": "AWS",
-      "source_type": "news"
+      "source_type": "news",
+      "id": "2153fe773f71"
     },
     "triage": {
       "category": "エージェント・開発",
@@ -909,7 +945,8 @@
       "title": "Develop NVIDIA OptiX Applications Faster with MockOptix",
       "published": "2026-12-11T02:00:00+09:00",
       "source": "NVIDIA",
-      "source_type": "news"
+      "source_type": "news",
+      "id": "83d80ef77a47"
     },
     "triage": {
       "category": "AISF・ガバナンス",
@@ -932,7 +969,8 @@
       "title": "ArchSig: AI駆動開発と形式手法",
       "published": "2026-12-13T04:30:40+09:00",
       "source": "Zenn",
-      "source_type": "article"
+      "source_type": "article",
+      "id": "9eeb1d6316cf"
     },
     "triage": {
       "category": "AISF・ガバナンス",
@@ -955,7 +993,8 @@
       "title": "Claude Code に毎回読ませる文書が16万字に育ったので、決まり・今の状態・記録に分けた",
       "published": "2026-12-13T01:30:51+09:00",
       "source": "Zenn",
-      "source_type": "article"
+      "source_type": "article",
+      "id": "211c6c035e4d"
     },
     "triage": {
       "category": "AISF・ガバナンス",
@@ -978,7 +1017,8 @@
       "title": "Speech models in Ollama",
       "published": "2026-10-24T09:00:00+09:00",
       "source": "Ollama",
-      "source_type": "article"
+      "source_type": "article",
+      "id": "799f4cfbcecf"
     },
     "triage": {
       "category": "ローカルLLM",
@@ -1000,7 +1040,8 @@
       "title": "Build conversational voice agents on WebRTC with Amazon IVS",
       "published": "2026-12-11T06:29:28+09:00",
       "source": "AWS",
-      "source_type": "news"
+      "source_type": "news",
+      "id": "77cc7d58d52d"
     },
     "triage": {
       "category": "エージェント・開発",
@@ -1023,7 +1064,8 @@
       "title": "もう「AI＝新入社員」の企業も――GeminiのAIエージェント、日本含め提供開始 仕事のやり方はどう変わる？",
       "published": "2026-12-11T18:00:00+09:00",
       "source": "ITmedia AI+",
-      "source_type": "news"
+      "source_type": "news",
+      "id": "4d3a8521b719"
     },
     "triage": {
       "category": "AI情勢・トレンド",
@@ -1045,7 +1087,8 @@
       "title": "OpenAI dotsと話すとSalesforceでの状況把握や見積もり作成など営業対応を実現、「ChatGPTforce」発表",
       "published": "2026-12-08T00:16:33+09:00",
       "source": "Publickey",
-      "source_type": "news"
+      "source_type": "news",
+      "id": "6bd755565923"
     },
     "triage": {
       "category": "AI情勢・トレンド",
@@ -1067,7 +1110,8 @@
       "title": "Orca で Claude を並べるとき、取りまとめ役に任せること・任せないこと",
       "published": "2026-12-13T01:14:51+09:00",
       "source": "Zenn",
-      "source_type": "article"
+      "source_type": "article",
+      "id": "e60b27e12ba9"
     },
     "triage": {
       "category": "AISF・ガバナンス",
@@ -1090,7 +1134,8 @@
       "title": "自宅インフラのAIセキュリティ監査に『学習』を入れる ― 誤検知を減らす評価ゲートの設計",
       "published": "2026-12-12T22:02:23+09:00",
       "source": "Zenn",
-      "source_type": "article"
+      "source_type": "article",
+      "id": "f97820b8a858"
     },
     "triage": {
       "category": "AISF・ガバナンス",
@@ -1113,7 +1158,8 @@
       "title": "AIに書かせる前に人が仕切りを作る ── Vlad Khononov さんの基調講演「AI時代における3つの境界」から",
       "published": "2026-12-13T07:11:53+09:00",
       "source": "Qiita",
-      "source_type": "article"
+      "source_type": "article",
+      "id": "0529e3ee6c1b"
     },
     "triage": {
       "category": "AISF・ガバナンス",
@@ -1136,7 +1182,8 @@
       "title": "Clef is available on Ollama's cloud",
       "published": "2026-10-19T09:00:00+09:00",
       "source": "Ollama",
-      "source_type": "article"
+      "source_type": "article",
+      "id": "76b99fafc49f"
     },
     "triage": {
       "category": "ローカルLLM",
@@ -1159,7 +1206,8 @@
       "title": "How Databox built personalization into Genie with Amazon Bedrock AgentCore Memory",
       "published": "2026-12-11T05:12:17+09:00",
       "source": "AWS",
-      "source_type": "news"
+      "source_type": "news",
+      "id": "7304657e771d"
     },
     "triage": {
       "category": "エージェント・開発",
@@ -1182,7 +1230,8 @@
       "title": "立ち絵 1 枚から動く 2D キャラへ：AI が作った部品の「おかしい所」をプログラムに見つけさせる",
       "published": "2026-12-13T03:36:46+09:00",
       "source": "Zenn",
-      "source_type": "article"
+      "source_type": "article",
+      "id": "a546dd6f1492"
     },
     "triage": {
       "category": "AISF・ガバナンス",
@@ -1205,7 +1254,8 @@
       "title": "AI はよく「無い」と言う ── Obsidian×Claude Code で早合点を止める hook",
       "published": "2026-12-13T01:14:51+09:00",
       "source": "Zenn",
-      "source_type": "article"
+      "source_type": "article",
+      "id": "a75240ed1f0e"
     },
     "triage": {
       "category": "AISF・ガバナンス",
@@ -1228,7 +1278,8 @@
       "title": "#Zennfes Autumn 2026 で登壇しました (Lean 入門 + local LLM)",
       "published": "2026-12-12T20:31:56+09:00",
       "source": "Zenn",
-      "source_type": "article"
+      "source_type": "article",
+      "id": "cd62d6233bfa"
     },
     "triage": {
       "category": "ローカルLLM",
@@ -1250,7 +1301,8 @@
       "title": "Unpatched critical vulnerabilities in orjson",
       "published": "2026-12-11T17:30:19+09:00",
       "source": "Simon Willison",
-      "source_type": "article"
+      "source_type": "article",
+      "id": "6e30fdad958f"
     },
     "triage": {
       "category": "AISF・ガバナンス",
@@ -1272,7 +1324,8 @@
       "title": "Try your Google AI Ultra plan in eligible coding agents",
       "published": "2026-12-10T07:30:00+09:00",
       "source": "Google",
-      "source_type": "news"
+      "source_type": "news",
+      "id": "ede7fc8631d5"
     },
     "triage": {
       "category": "エージェント・開発",
@@ -1295,7 +1348,8 @@
       "title": "Track agent failures with continuous insights in Amazon Bedrock AgentCore",
       "published": "2026-12-11T04:11:01+09:00",
       "source": "AWS",
-      "source_type": "news"
+      "source_type": "news",
+      "id": "4fa88c9854e9"
     },
     "triage": {
       "category": "エージェント・開発",
@@ -1318,7 +1372,8 @@
       "title": "Even G2 × ローカルAIエージェント統合！Custom Agent・ACPラッパー・Even Hub連携とTailscale境界防御",
       "published": "2026-12-13T03:18:37+09:00",
       "source": "Zenn",
-      "source_type": "article"
+      "source_type": "article",
+      "id": "50e2171f76bc"
     },
     "triage": {
       "category": "ローカルLLM",
@@ -1341,7 +1396,8 @@
       "title": "ローカルのQwen4を6つのコーディングハーネスで動かしたら、差が出たのは「出力の量」と「直し方」だった",
       "published": "2026-12-12T15:06:14+09:00",
       "source": "Zenn",
-      "source_type": "article"
+      "source_type": "article",
+      "id": "941d4fc8e3a2"
     },
     "triage": {
       "category": "ローカルLLM",
@@ -1364,7 +1420,8 @@
       "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
       "published": "2026-12-08T01:54:29+09:00",
       "source": "GitHub",
-      "source_type": "news"
+      "source_type": "news",
+      "id": "0d5f0719e6b2"
     },
     "triage": {
       "category": "エージェント・開発",
@@ -1387,7 +1444,8 @@
       "title": "Google、音声文字起こし特化の「Gemini Transcribe 1」発表 YouTubeの字幕も高精度に",
       "published": "2026-12-11T12:32:56+09:00",
       "source": "ITmedia AI+",
-      "source_type": "news"
+      "source_type": "news",
+      "id": "241e7cddfc54"
     },
     "triage": {
       "category": "AI情勢・トレンド",
@@ -1409,7 +1467,8 @@
       "title": "【Day 21】DGX Sparkで20日遊んでわかったこと。ローカルAIの向き・不向きをふりかえる",
       "published": "2026-12-12T12:01:17+09:00",
       "source": "Zenn",
-      "source_type": "article"
+      "source_type": "article",
+      "id": "9c999037debe"
     },
     "triage": {
       "category": "ローカルLLM",
@@ -1430,7 +1489,8 @@
       "title": "How do you build securely when AI is writing more of the code?",
       "published": "2026-12-03T03:30:34+09:00",
       "source": "GitHub",
-      "source_type": "news"
+      "source_type": "news",
+      "id": "ed47d5ee052b"
     },
     "triage": {
       "category": "AISF・ガバナンス",

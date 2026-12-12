@@ -158,8 +158,15 @@ h1 { margin: 0; font-size: 21px; letter-spacing: .01em; }
 /* 重点ウォッチ */
 .card.must-watch { border-color: #a3423f; box-shadow: inset 3px 0 0 #f85149; }
 .card.must-watch:hover { border-color: #f85149; }
+.card-flags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: -2px; }
+.extra-badge {
+  padding: 2px 10px; border-radius: 6px; font-size: 12px; font-weight: 700;
+  color: #c9d1d9; background: var(--surface-2); border: 1px dashed #4a5768;
+}
+.more { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 0 4px; }
+.more-btn { padding: 10px 22px; font-size: 14.5px; font-weight: 600; border-color: var(--accent); color: var(--accent); }
+.more-info { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 12.5px; text-align: center; }
 .must-badge {
-  align-self: flex-start; margin-bottom: -2px;
   padding: 2px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: .04em;
   color: #ffd8d3; background: #5c1d1b; border: 1px solid #a3423f;
 }
