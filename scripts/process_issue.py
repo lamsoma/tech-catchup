@@ -109,24 +109,48 @@ def parse_tags(text: str) -> list[str]:
     return out
 
 
+ORDERED_RE = re.compile(r"^\s*\d+[.)．]\s")
+
+
 def parse_learnings(text: str) -> list[str]:
-    bullets: list[str] = []
+    """箇条書きを、入れ子の深さを保った正規化済みの行（"  " × 深さ + "- " または "1. " + 本文）のリストにする。
+    インデント幅（2・3・4 スペースやタブ）は問わず、相対的な深さで判定する。
+    中身の無い箇条書き行は捨てる（その子は深さを保ったまま残す）。折り返し行は直前の項目に連結する。"""
+    bullets: list[list] = []  # [深さ, 番号付きか, 本文]
     plain: list[str] = []
+    indents: list[int] = []
     for line in (text or "").splitlines():
+        line = line.replace("\t", "    ").replace("　", "  ")
         stripped = line.strip()
         if not stripped or stripped == NO_RESPONSE or stripped.startswith("#"):
+            continue
+        m = BULLET_RE.match(line)
+        if m:
+            width = len(line) - len(line.lstrip())
+            while indents and width < indents[-1]:
+                indents.pop()
+            if not indents or width > indents[-1]:
+                indents.append(width)
+            body = HASHTAG_RE.sub("", m.group(1)).strip()
+            if body:
+                bullets.append([len(indents) - 1, bool(ORDERED_RE.match(line)), body])
             continue
         stripped = HASHTAG_RE.sub("", stripped).strip()
         if not stripped or re.fullmatch(r"[-*+・•]|\d+[.)．]", stripped):  # 空の箇条書き行
             continue
-        m = BULLET_RE.match(stripped)
-        if m:
-            bullets.append(m.group(1))
-        elif bullets:
-            bullets[-1] += " " + stripped  # 折り返し行は直前の箇条書きに連結
+        if bullets:
+            bullets[-1][2] += " " + stripped  # 折り返し行は直前の箇条書きに連結
         else:
             plain.append(stripped)
-    return bullets or plain
+    if not bullets:
+        return [f"- {p}" for p in plain]
+    # 先頭が深い位置から始まる場合などに備え、深さの飛びを詰める（親より 2 段以上深くしない）
+    out, prev = [], -1
+    for depth, ordered, body in bullets:
+        depth = min(depth, prev + 1)
+        prev = depth
+        out.append("  " * depth + ("1. " if ordered else "- ") + body)
+    return out
 
 
 WHOLE_BOOK = "全体メモ"
@@ -289,10 +313,11 @@ def build_book(issue: dict) -> tuple[dict, list[str]]:
         learnings = parse_learnings(sections["学び"])
         tags = parse_tags(sections.get("タグ", "")) + [t for t in HASHTAG_RE.findall(sections["学び"])]
         memo = sections.get("メモ", "")
+        thought = sections.get("自分の考え", "")
     else:
         learnings = parse_learnings(body)
         tags = HASHTAG_RE.findall(body)
-        memo = ""
+        memo = thought = ""
     if not learnings:
         raise UserError("本文に学び（箇条書き）が見つかりませんでした。")
 
@@ -301,7 +326,7 @@ def build_book(issue: dict) -> tuple[dict, list[str]]:
         "id": make_id(f"book:{issue['number']}"),
         "book_title": book,
         "chapter_title": chapter,
-        "content": "\n".join(f"- {l}" for l in learnings),
+        "content": "\n".join(learnings),
         "tags": parse_tags("\n".join(tags)),
         "created_at": today(),
         "issue_number": issue["number"],
@@ -309,6 +334,8 @@ def build_book(issue: dict) -> tuple[dict, list[str]]:
     }
     if memo:
         entry["memo"] = memo
+    if thought:
+        entry["thought"] = thought
     return entry, []
 
 
@@ -387,7 +414,7 @@ def build_message(kind: str, entry: dict, warnings: list[str]) -> str:
         if entry["relevance"]:
             lines += [f"💡 {entry['relevance']}", ""]
     else:
-        n = len(entry["content"].splitlines())
+        n = sum(1 for l in entry["content"].splitlines() if not l.startswith(" "))
         lines += [f"✅ **Reading Notes** に保存しました: 『{entry['book_title']}』 {entry['chapter_title']}（学び {n} 件）", ""]
     if entry.get("tags"):
         lines += ["🏷️ " + " ".join(f"`{t}`" for t in entry["tags"]), ""]

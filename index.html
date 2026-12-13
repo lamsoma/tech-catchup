@@ -22,11 +22,47 @@
         <p class="sub" id="updated">読み込み中…</p>
       </div>
     </div>
-    <div class="header-actions" id="header-actions" hidden>
-      <a class="btn ghost" id="add-stock" target="_blank" rel="noopener">＋ Stock</a>
-      <a class="btn ghost" id="add-book" target="_blank" rel="noopener">＋ Book</a>
+    <div class="header-tools">
+      <button class="sync-status" id="sync-status" type="button" data-status="offline">⚙ 同期を設定</button>
+      <div class="header-actions" id="header-actions" hidden>
+        <a class="btn ghost" id="add-stock" target="_blank" rel="noopener">＋ Stock</a>
+        <a class="btn ghost" id="add-book" target="_blank" rel="noopener">＋ Book</a>
+      </div>
     </div>
   </header>
+
+  <dialog id="settings" class="dialog" aria-labelledby="settings-title">
+    <div class="dialog-body">
+      <h2 id="settings-title">同期の設定</h2>
+      <p class="dialog-reason" id="settings-reason" hidden></p>
+      <p>いいね・自分の考えは GitHub リポジトリの <code>data/user.json</code> に保存され、スマホと PC で共有されます。
+        端末ごとに一度だけ、書き込み用のトークンを登録してください。</p>
+      <ol class="steps">
+        <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub で Fine-grained token を作成</a>
+          <ul>
+            <li>Repository access: <b>Only select repositories</b> → このリポジトリだけを選択</li>
+            <li>Permissions → Repository permissions → <b>Contents: Read and write</b></li>
+          </ul>
+        </li>
+        <li>発行されたトークン（<code>github_pat_</code> で始まる文字列）を下に貼り付けて「保存して接続」</li>
+      </ol>
+      <label class="field">リポジトリ（owner/repo）
+        <input id="set-repo" class="search" type="text" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="field">トークン
+        <input id="set-token" class="search" type="password" autocomplete="off" spellcheck="false">
+      </label>
+      <p class="dialog-warn">⚠ リポジトリは公開（Public）のため、<code>user.json</code> の内容（いいね・自分の考え）は誰でも閲覧できます。
+        トークンはこの端末のブラウザにだけ保存され、リポジトリには保存されません。</p>
+      <p class="set-status" id="set-status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="set-clear" hidden>トークンを削除</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="set-cancel">閉じる</button>
+        <button type="button" class="btn primary" id="set-save">保存して接続</button>
+      </div>
+    </div>
+  </dialog>
 
   <nav class="tabs" role="tablist" aria-label="セクション">
     <button class="tab" role="tab" data-tab="feed">Today's Feed <span class="count" data-count="feed"></span></button>
@@ -49,6 +85,7 @@
       <option value="all">全期間</option>
     </select>
     <select id="source" class="select" data-only="feed" aria-label="ソース"></select>
+    <button class="btn liked-filter" id="liked-filter" type="button" data-only="feed stock" aria-pressed="false">♡ いいね</button>
     <button class="btn" id="mark-all">表示中を既読に</button>
   </section>
 

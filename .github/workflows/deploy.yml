@@ -7,6 +7,8 @@ on:
       - index.html
       - "assets/**"
       - "data/**"
+      # いいね・メモはアプリが GitHub API で直接読み書きするため、更新のたびにデプロイしない
+      - "!data/user.json"
       - .github/workflows/deploy.yml
   workflow_dispatch:
   # daily_fetch.yml / issue_trigger.yml から呼び出される

@@ -23,11 +23,16 @@ body:
     id: learnings
     attributes:
       label: 学び
-      description: 箇条書きで1行1項目。`#タグ` を書くとタグとして扱います
+      description: 箇条書きで1行1項目。インデント（スペース2〜4個）で入れ子にできます。`#タグ` を書くとタグとして扱います
       value: |
         -
     validations:
       required: true
+  - type: textarea
+    id: thought
+    attributes:
+      label: 自分の考え
+      description: 学びを受けて自分はどう考えるか・どう活かすか（任意。あとからダッシュボードでも書けます）
   - type: input
     id: tags
     attributes:

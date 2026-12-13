@@ -190,11 +190,88 @@ h1 { margin: 0; font-size: 21px; letter-spacing: .01em; }
 .label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .04em; margin-bottom: 2px; }
 
 .learnings { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
-.learnings li {
+.learnings > li {
   position: relative; padding: 6px 10px 6px 26px; border-radius: 8px;
   background: var(--surface-2); font-size: 14px;
 }
-.learnings li::before { content: "✓"; position: absolute; left: 9px; color: var(--good); font-weight: 700; }
+.learnings > li::before { content: "✓"; position: absolute; left: 9px; color: var(--good); font-weight: 700; }
+/* 入れ子の箇条書き: 深さごとに左の罫線とマーカーを変える */
+.sub-list {
+  margin: 5px 0 1px; padding: 0 0 0 1.25em;
+  border-left: 2px solid #34404f; color: #cdd6e0; font-size: 13.5px;
+}
+.sub-list > li { margin: 3px 0; padding-left: 2px; }
+ul.sub-list { list-style: disc; }
+ul.sub-list ul.sub-list { list-style: circle; border-left-color: #2c3642; }
+ul.sub-list ul.sub-list ul.sub-list { list-style: square; }
+ol.sub-list { list-style: decimal; }
+.sub-list > li::marker { color: var(--muted); }
+
+/* 自分の考え */
+.thought { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.thought-text {
+  align-self: stretch; padding: 8px 12px; border-radius: 8px; font-size: 13.5px; white-space: pre-wrap;
+  background: rgba(163, 113, 247, .09); border-left: 3px solid #a371f7;
+}
+.thought-edit {
+  background: none; border: 1px dashed #4a5768; border-radius: 6px; cursor: pointer;
+  padding: 3px 10px; color: var(--muted); font-size: 12.5px;
+}
+.thought-edit:hover { color: var(--text); border-color: #a371f7; }
+.thought.has-text .thought-edit { border-style: solid; border-color: transparent; padding: 0 2px; }
+.thought-input {
+  align-self: stretch; width: 100%; min-height: 84px; resize: vertical;
+  padding: 8px 10px; border-radius: 8px; font: inherit; font-size: 14px; color: var(--text);
+  background: var(--bg); border: 1px solid #a371f7; outline: none;
+}
+.thought-actions { align-self: stretch; display: flex; justify-content: flex-end; gap: 8px; }
+.btn.primary { background: #2f4f86; border-color: var(--accent); color: #fff; }
+.btn.primary:hover { background: #38609f; }
+
+/* いいね・おすすめ */
+.like-btn {
+  background: none; border: 1px solid var(--border); border-radius: 6px; cursor: pointer;
+  padding: 3px 10px; color: var(--muted); font-size: 12.5px;
+}
+.like-btn:hover { color: #ff7b9c; border-color: #ff7b9c; }
+.like-btn.liked { color: #ff7b9c; border-color: #8c3a50; background: rgba(255, 123, 156, .1); }
+.rec-badge {
+  padding: 2px 10px; border-radius: 6px; font-size: 12px; font-weight: 700;
+  color: #ffc2d1; background: #4a1d2c; border: 1px solid #8c3a50;
+}
+.liked-filter[aria-pressed="true"] { color: #ff7b9c; border-color: #ff7b9c; background: rgba(255, 123, 156, .1); }
+.seg.disabled { opacity: .4; pointer-events: none; }
+
+/* ヘッダーの同期状態 */
+.header-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.sync-status {
+  background: none; border: 1px solid var(--border); border-radius: 99px; cursor: pointer;
+  padding: 3px 12px; font-size: 12px; color: var(--muted); white-space: nowrap;
+}
+.sync-status[data-status="saved"] { color: var(--good); border-color: #2e5f36; }
+.sync-status[data-status="saving"], .sync-status[data-status="loading"] { color: var(--accent); }
+.sync-status[data-status="error"] { color: #ff7b72; border-color: #8c3a35; }
+.sync-status[data-status="offline"] { color: var(--accent); border-style: dashed; }
+
+/* 同期の設定ダイアログ */
+.dialog {
+  width: min(560px, calc(100vw - 24px)); padding: 0; border-radius: var(--radius);
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+}
+.dialog::backdrop { background: rgba(0, 0, 0, .6); }
+.dialog-body { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; font-size: 13.5px; }
+.dialog-body h2 { margin: 0; font-size: 17px; }
+.dialog-body p { margin: 0; }
+.dialog-reason { padding: 8px 12px; border-radius: 8px; background: var(--accent-weak); color: var(--accent); }
+.dialog-warn { color: #e3b341; font-size: 12.5px; }
+.steps { margin: 0; padding-left: 1.3em; }
+.steps ul { margin: 4px 0; padding-left: 1.2em; color: var(--muted); }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--muted); }
+.field .search { min-width: 0; flex: none; color: var(--text); }
+.set-status { min-height: 1.2em; color: var(--accent); }
+.dialog-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.dialog-actions .spacer { flex: 1; }
+code { font-family: ui-monospace, monospace; font-size: .92em; padding: 0 4px; border-radius: 4px; background: var(--surface-2); }
 
 /* 読書メモ: 章 */
 .chapters { display: grid; gap: 6px; }

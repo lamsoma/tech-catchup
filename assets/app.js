@@ -40,6 +40,7 @@
     tags: new Set(),
     source: 'all',
     category: 'all',
+    likedOnly: false,
     data: { feed: [], stock: [], books: [] },
     errors: {},
     feedBase: [],  // feeds.json（その日の掲載分）
@@ -103,10 +104,18 @@
         item.book, item.chapter, item.book_title,
         item.source, item.url, (item.tags || []).join(' '), (item.learnings || []).join(' '),
         (item.authors || []).join(' '),
-        ...(item.chapters || []).flatMap((c) => [c.chapter_title, c.content, c.memo]),
+        ...(item.chapters || []).flatMap((c) => [c.chapter_title, c.content, c.memo, c.thought]),
       ].filter(Boolean).join('\n').toLowerCase());
     }
     return textCache.get(item);
+  }
+
+  /** 検索用: その記事・本・章に書いた自分の考え */
+  function notesText(it) {
+    if (it.chapters) {
+      return [noteOf(`book:${it.baseId}`), ...it.chapters.map((c) => noteOf(`chapter:${c.id}`) || c.thought || '')].join('\n');
+    }
+    return noteOf(`item:${it.id}`);
   }
 
   function hostOf(url) {
@@ -123,22 +132,306 @@
     return `${owner}/${first || host}`;
   }
 
+  // ------------------------------------------------------------ いいね・自分の考え（GitHub の data/user.json に同期）
+  // 書き込みには、この端末で登録した GitHub の fine-grained token（このリポジトリの Contents: Read and write）を使う。
+  // トークンはこの端末の localStorage にだけ保存し、ページやリポジトリには含めない。
+  const TOKEN_KEY = 'tcd.gh.token.v1';
+  const REPO_KEY = 'tcd.gh.repo.v1';
+  const USER_CACHE_KEY = 'tcd.user.v1';
+  const DIRTY_KEY = 'tcd.user.dirty.v1';
+  const USER_PATH = 'data/user.json';
+  const normalizeUser = (d) => ({
+    likes: (d && d.likes && typeof d.likes === 'object') ? d.likes : {},
+    notes: (d && d.notes && typeof d.notes === 'object') ? d.notes : {},
+  });
+  const sync = {
+    data: normalizeUser(loadLS(USER_CACHE_KEY, {})),
+    sha: null,
+    dirty: new Map(loadLS(DIRTY_KEY, [])),  // "likes\tid" / "notes\tkey" → 変更後の値（null は削除）。保存できるまで保持
+    timer: null,
+  };
+  const token = () => localStorage.getItem(TOKEN_KEY) || '';
+  const repoName = () => localStorage.getItem(REPO_KEY) || detectRepo() || '';
+  const canSync = () => Boolean(token() && repoName());
+
+  function b64encode(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
+  const b64decode = (b64) => new TextDecoder().decode(Uint8Array.from(atob((b64 || '').replace(/\s/g, '')), (c) => c.charCodeAt(0)));
+
+  function ghContents(method, body) {
+    return fetch(`https://api.github.com/repos/${repoName()}/contents/${USER_PATH}`, {
+      method,
+      cache: 'no-store',
+      headers: {
+        Authorization: `Bearer ${token()}`,
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        ...(body ? { 'Content-Type': 'application/json' } : {}),
+      },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+  }
+
+  function apiError(res) {
+    const hint = { 401: 'トークンが無効か期限切れです', 403: 'トークンにこのリポジトリへの書き込み権限がありません', 404: 'リポジトリが見つからないか、トークンにアクセス権がありません' }[res.status];
+    return new Error(`GitHub API ${res.status}${hint ? `（${hint}）` : ''}`);
+  }
+
+  async function fetchRemoteUser() {
+    const res = await ghContents('GET');
+    if (res.status === 404) return { data: normalizeUser({}), sha: null };
+    if (!res.ok) throw apiError(res);
+    const json = await res.json();
+    return { data: normalizeUser(JSON.parse(b64decode(json.content) || '{}')), sha: json.sha };
+  }
+
+  /** 未保存の変更をリモートの内容に重ねる（他の端末の変更を消さないように） */
+  function applyDirty(base) {
+    const d = normalizeUser(JSON.parse(JSON.stringify(base)));
+    for (const [k, v] of sync.dirty) {
+      const [kind, id] = k.split('\t');
+      if (v == null) delete d[kind][id]; else d[kind][id] = v;
+    }
+    return d;
+  }
+
+  function cacheUser() {
+    localStorage.setItem(USER_CACHE_KEY, JSON.stringify(sync.data));
+    localStorage.setItem(DIRTY_KEY, JSON.stringify([...sync.dirty]));
+  }
+
+  function setSync(status, detail = '') {
+    const el = $('#sync-status');
+    if (!el) return;
+    const text = {
+      loading: '同期中…', saving: '保存中…', saved: '✓ 同期済み',
+      error: '⚠ 同期エラー', offline: '⚙ 同期を設定',
+    }[status] || '';
+    el.textContent = text;
+    el.dataset.status = status;
+    el.title = detail || (status === 'offline' ? 'いいね・自分の考えを保存するには同期の設定が必要です' : text);
+  }
+
+  async function loadUser() {
+    if (canSync()) {
+      setSync('loading');
+      try {
+        const remote = await fetchRemoteUser();
+        sync.sha = remote.sha;
+        sync.data = applyDirty(remote.data);
+        cacheUser();
+        if (sync.dirty.size) scheduleSave(0); else setSync('saved');
+      } catch (e) {
+        setSync('error', String(e.message || e));
+      }
+    } else {
+      // 未設定の端末: 公開中の user.json を読み取り専用で表示（デプロイ時点の内容）
+      try {
+        const res = await fetch(`${USER_PATH}?t=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) { sync.data = applyDirty(await res.json()); cacheUser(); }
+      } catch { /* 無くても表示は続ける */ }
+      setSync('offline');
+    }
+    profileCache = null;
+  }
+
+  function updateUser(kind, id, value) {
+    sync.dirty.set(`${kind}\t${id}`, value);
+    if (value == null) delete sync.data[kind][id]; else sync.data[kind][id] = value;
+    profileCache = null;
+    cacheUser();
+    scheduleSave();
+  }
+
+  function scheduleSave(delay = 1200) {
+    clearTimeout(sync.timer);
+    setSync('saving');
+    sync.timer = setTimeout(() => saveUser(), delay);
+  }
+
+  async function saveUser(retry = true) {
+    if (!sync.dirty.size) { setSync('saved'); return; }
+    const sent = new Map(sync.dirty);
+    try {
+      const res = await ghContents('PUT', {
+        message: 'chore(user): いいね・自分の考えを更新',
+        content: b64encode(JSON.stringify(sync.data, null, 2) + '\n'),
+        ...(sync.sha ? { sha: sync.sha } : {}),
+      });
+      if ((res.status === 409 || res.status === 422) && retry) {
+        // 他の端末が先に保存していた: 最新を取り直して未保存の変更を重ね、もう一度保存
+        const remote = await fetchRemoteUser();
+        sync.sha = remote.sha;
+        sync.data = applyDirty(remote.data);
+        cacheUser();
+        render();
+        return saveUser(false);
+      }
+      if (!res.ok) throw apiError(res);
+      sync.sha = (await res.json()).content.sha;
+      for (const [k, v] of sent) if (sync.dirty.get(k) === v) sync.dirty.delete(k);
+      cacheUser();
+      if (sync.dirty.size) scheduleSave(); else setSync('saved');
+    } catch (e) {
+      setSync('error', `${e.message || e}（未保存の変更はこの端末に残っています。次回の読み込み時に再送します）`);
+    }
+  }
+
+  // ---- いいね
+  const isLiked = (id) => Object.prototype.hasOwnProperty.call(sync.data.likes, id);
+
+  function requireSync(reason) {
+    if (canSync()) return true;
+    openSettings(reason);
+    return false;
+  }
+
+  function toggleLike(it, tab, btn) {
+    if (!requireSync('いいねを保存するには、この端末で一度だけ同期を設定してください。')) return;
+    const liked = !isLiked(it.id);
+    updateUser('likes', it.id, liked ? {
+      tab, url: it.url, title: it.title, source: it.source || hostOf(it.url), category: it.category || null,
+      tags: it.tags || [], summary: it.summary || '', impact: it.impact || it.relevance || '',
+      liked_at: new Date().toISOString(),
+    } : null);
+    syncLike(btn, it);
+  }
+
+  function syncLike(btn, it) {
+    const liked = isLiked(it.id);
+    btn.textContent = liked ? '♥ いいね' : '♡ いいね';
+    btn.setAttribute('aria-pressed', String(liked));
+    btn.classList.toggle('liked', liked);
+  }
+
+  // ---- レコメンド（いいねした記事のタグ・カテゴリ・ソースとの近さ）
+  let profileCache = null;
+  function likeProfile() {
+    if (profileCache) return profileCache;
+    const p = { n: 0, tags: new Map(), cats: new Map(), sources: new Map() };
+    const inc = (m, k) => { if (k) m.set(k, (m.get(k) || 0) + 1); };
+    for (const l of Object.values(sync.data.likes)) {
+      p.n += 1;
+      for (const t of l.tags || []) inc(p.tags, String(t).toLowerCase());
+      inc(p.cats, l.category);
+      inc(p.sources, l.source);
+    }
+    return (profileCache = p);
+  }
+
+  function affinity(it) {
+    const p = likeProfile();
+    if (!p.n) return 0;
+    const tagScore = (it.tags || []).reduce((s, t) => s + (p.tags.get(String(t).toLowerCase()) || 0), 0) / p.n;
+    return Math.min(1, tagScore) * 0.6 + ((p.cats.get(it.category) || 0) / p.n) * 0.3 + ((p.sources.get(it.source) || 0) / p.n) * 0.1;
+  }
+  const RECOMMEND_MIN = 0.45;
+  const isRecommended = (it) => likeProfile().n >= 2 && !isLiked(it.id) && affinity(it) >= RECOMMEND_MIN;
+
+  // ---- 自分の考え
+  const noteOf = (key) => (sync.data.notes[key] || {}).text || '';
+
+  /** 表示と編集を切り替えられる「自分の考え」欄。fallback は Issue から取り込んだ考え（アプリで編集すると上書き） */
+  function thoughtBlock(key, meta, { fallback = '', label = '💭 自分の考え', cta = '💭 考えを書く', placeholder = '' } = {}) {
+    const wrap = h('div', { class: 'thought' });
+    const draw = () => {
+      const text = noteOf(key) || fallback;
+      wrap.classList.toggle('has-text', Boolean(text));
+      wrap.replaceChildren(...[
+        text ? h('div', { class: 'thought-text' }, h('span', { class: 'label' }, label), text) : null,
+        h('button', { class: 'thought-edit', type: 'button', onclick: edit }, text ? '✎ 考えを編集' : cta),
+      ].filter(Boolean));  // replaceChildren は null を "null" という文字列として挿入するため除外する
+    };
+    const edit = () => {
+      if (!requireSync('自分の考えを保存するには、この端末で一度だけ同期を設定してください。')) return;
+      const ta = h('textarea', { class: 'thought-input', rows: '4', placeholder: placeholder || 'どう考えたか・どう活かすか' });
+      ta.value = noteOf(key) || fallback;
+      const save = () => {
+        const text = ta.value.trim();
+        updateUser('notes', key, text ? { text, updated_at: new Date().toISOString(), ...meta } : null);
+        draw();
+      };
+      wrap.classList.add('editing');
+      wrap.replaceChildren(h('span', { class: 'label' }, label), ta, h('div', { class: 'thought-actions' },
+        h('button', { class: 'btn', type: 'button', onclick: () => { wrap.classList.remove('editing'); draw(); } }, 'キャンセル'),
+        h('button', { class: 'btn primary', type: 'button', onclick: () => { wrap.classList.remove('editing'); save(); } }, '保存')));
+      ta.focus();
+    };
+    draw();
+    return wrap;
+  }
+
+  // ---- 同期の設定画面
+  function openSettings(reason = '') {
+    $('#settings-reason').textContent = reason;
+    $('#settings-reason').hidden = !reason;
+    $('#set-repo').value = repoName();
+    $('#set-token').value = '';
+    $('#set-token').placeholder = token() ? '登録済み（変更する場合のみ入力）' : 'github_pat_...';
+    $('#set-status').textContent = canSync() ? `接続先: ${repoName()}` : '';
+    $('#set-clear').hidden = !token();
+    $('#settings').showModal();
+  }
+
+  async function saveSettings() {
+    const repo = $('#set-repo').value.trim();
+    const tok = $('#set-token').value.trim();
+    const status = $('#set-status');
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { status.textContent = 'リポジトリは owner/repo の形式で入力してください。'; return; }
+    if (!tok && !token()) { status.textContent = 'トークンを入力してください。'; return; }
+    const prev = { tok: localStorage.getItem(TOKEN_KEY), repo: localStorage.getItem(REPO_KEY) };
+    localStorage.setItem(REPO_KEY, repo);
+    if (tok) localStorage.setItem(TOKEN_KEY, tok);
+    status.textContent = '接続を確認しています…';
+    try {
+      const remote = await fetchRemoteUser();
+      sync.sha = remote.sha;
+      sync.data = applyDirty(remote.data);
+      profileCache = null;
+      cacheUser();
+      if (sync.dirty.size) scheduleSave(0); else setSync('saved');
+      status.textContent = '接続できました。';
+      render();
+      setTimeout(() => $('#settings').close(), 700);
+    } catch (e) {
+      if (prev.tok == null) localStorage.removeItem(TOKEN_KEY); else localStorage.setItem(TOKEN_KEY, prev.tok);
+      if (prev.repo == null) localStorage.removeItem(REPO_KEY); else localStorage.setItem(REPO_KEY, prev.repo);
+      status.textContent = `接続できませんでした: ${e.message || e}`;
+    }
+  }
+
   // ------------------------------------------------------------ filtering
+  /** いいね一覧: 現在のデータにある記事はそのまま、流れて消えた記事はいいね時の内容で表示 */
+  function likedItems(tab) {
+    const pool = new Map([...state.data[tab], ...(tab === 'feed' ? state.backlog : [])].map((i) => [i.id, i]));
+    return Object.entries(sync.data.likes)
+      .filter(([, l]) => (l.tab || 'feed') === tab)
+      .map(([id, l]) => ({ ...(pool.get(id) || { ...l, id }), extra: false, liked_at: l.liked_at }));
+  }
+
   function filterItems(tab, { ignoreTags = false } = {}) {
+    const likedOnly = state.likedOnly && tab !== 'books';
     const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean);
     let since = null;
     if (tab === 'feed' && prefs.period !== 'all') {
       if (prefs.period === '1') { const d = new Date(); d.setHours(0, 0, 0, 0); since = d.getTime(); }
       else since = Date.now() - Number(prefs.period) * 864e5;
     }
-    const items = state.data[tab].filter((it) => {
-      if (prefs.readFilter === 'unread' && isRead(it.id)) return false;
-      if (prefs.readFilter === 'read' && !isRead(it.id)) return false;
+    const source = likedOnly ? likedItems(tab) : state.data[tab];
+    const items = source.filter((it) => {
+      if (!likedOnly) {  // いいね一覧では既読・期間で絞らない
+        if (prefs.readFilter === 'unread' && isRead(it.id)) return false;
+        if (prefs.readFilter === 'read' && !isRead(it.id)) return false;
+        if (since && !it.extra && !(Date.parse(TABS[tab].dateKey(it)) >= since)) return false;
+      }
       if (tab === 'feed' && state.source !== 'all' && it.source !== state.source) return false;
       if (tab === 'feed' && state.category !== 'all' && it.category !== state.category) return false;
-      if (since && !it.extra && !(Date.parse(TABS[tab].dateKey(it)) >= since)) return false;
       if (terms.length) {
-        const s = searchText(it);
+        const s = searchText(it) + '\n' + notesText(it).toLowerCase();
         if (!terms.every((t) => s.includes(t))) return false;
       }
       if (!ignoreTags && state.tags.size) {
@@ -147,6 +440,7 @@
       }
       return true;
     });
+    if (likedOnly) return items.sort((a, b) => (b.liked_at || '').localeCompare(a.liked_at || ''));
     const key = TABS[tab].dateKey;
     // 「もっと読む」で追加した記事は末尾に追加順 → 通常分は新しい取得日順 → 重点ウォッチ → スコア → 公開日
     return items.sort((a, b) =>
@@ -181,7 +475,12 @@
   }
 
   function renderToolbar() {
-    for (const el of $$('[data-only]')) el.hidden = el.dataset.only !== state.tab;
+    for (const el of $$('[data-only]')) el.hidden = !el.dataset.only.split(' ').includes(state.tab);
+    const likedBtn = $('#liked-filter');
+    const likedCount = state.tab === 'books' ? 0 : likedItems(state.tab).length;
+    likedBtn.setAttribute('aria-pressed', String(state.likedOnly));
+    likedBtn.textContent = `${state.likedOnly ? '♥' : '♡'} いいね${likedCount ? ` ${likedCount}` : ''}`;
+    $('#read-filter').classList.toggle('disabled', state.likedOnly);
     for (const b of $$('#read-filter button')) {
       b.setAttribute('aria-pressed', String(b.dataset.value === prefs.readFilter));
     }
@@ -244,12 +543,12 @@
       container.replaceChildren(emptyState('データを読み込めませんでした', state.errors[state.tab]));
       return;
     }
-    const more = state.tab === 'feed' ? moreButton() : null;
+    const more = state.tab === 'feed' && !state.likedOnly ? moreButton() : null;
     if (!items.length) {
-      container.replaceChildren(emptyState(...emptyMessage(total)), more);
+      container.replaceChildren(...[emptyState(...emptyMessage(total)), more].filter(Boolean));
       return;
     }
-    container.replaceChildren(...items.map((it) => renderCard(state.tab, it)), more);
+    container.replaceChildren(...items.map((it) => renderCard(state.tab, it)), ...(more ? [more] : []));
   }
 
   // ------------------------------------------------------------ もっと読む（持ち越し候補の追加表示）
@@ -267,10 +566,14 @@
       .filter((b) => state.category === 'all' || b.category === state.category)
       .filter((b) => state.source === 'all' || b.source === state.source)
       .sort((a, b) => (isPaper(a) - isPaper(b))  // 論文は後回し（ニュース・技術記事を優先）
+        || (likeProfile().n ? recScore(b) - recScore(a) : 0)  // いいねがあれば好みに近い順
         || (isMust(b) - isMust(a))
         || ((b.relevance_score || 0) - (a.relevance_score || 0))
         || (b.published || '').localeCompare(a.published || ''));
   }
+
+  /** おすすめ度: 評価スコア＋重点ウォッチ＋いいねした記事との近さ */
+  const recScore = (it) => (it.relevance_score || 0) + (isMust(it) ? 0.5 : 0) + 1.5 * affinity(it);
 
   function moreButton() {
     const n = moreCandidates().length;
@@ -279,7 +582,7 @@
     }
     return h('div', { class: 'more' },
       h('button', { class: 'btn more-btn', type: 'button', onclick: revealMore },
-        `＋ もっと読む（${Math.min(MORE_STEP, n)} 件追加）`),
+        `＋ もっと読む（${likeProfile().n ? 'おすすめ順に' : ''}${Math.min(MORE_STEP, n)} 件追加）`),
       h('span', { class: 'more-info' }, `評価済みの候補があと ${n} 件あります`));
   }
 
@@ -315,9 +618,11 @@
     // meta
     let meta;
     if (tab === 'feed') {
-      if (isMust(it) || it.extra) {
+      const rec = isRecommended(it);
+      if (isMust(it) || it.extra || rec) {
         card.append(h('div', { class: 'card-flags' },
           isMust(it) ? h('span', { class: 'must-badge' }, '🔴 重点ウォッチ') : null,
+          rec ? h('span', { class: 'rec-badge', title: 'いいねした記事とタグ・カテゴリが近い記事' }, '♥ 好みに近い') : null,
           it.extra ? h('span', { class: 'extra-badge', title: '「もっと読む」で追加した候補' }, '＋ 追加分') : null));
       }
       meta = [
@@ -354,6 +659,10 @@
       card.append(h('ul', { class: 'learnings' }, it.learnings.map((l) => h('li', {}, l))));
     }
     if (it.memo) card.append(h('p', { class: 'note' }, h('span', { class: 'label' }, '📝 メモ'), it.memo));
+    if (tab !== 'books') {
+      card.append(thoughtBlock(`item:${it.id}`, { tab, title: it.title, url: it.url },
+        { placeholder: 'この記事を受けて自分はどう考えるか・業務にどう活かすか' }));
+    }
 
     if (it.tags && it.tags.length) {
       card.append(h('div', { class: 'tags' }, it.tags.map((t) => tagChip(t, { active: state.tags.has(t), onclick: () => toggleTag(t) }))));
@@ -363,12 +672,50 @@
     const toggle = h('button', { class: 'read-toggle', type: 'button' });
     toggle.addEventListener('click', () => toggleRead(it, card, !isRead(it.id)));
     const issueUrl = safeUrl(it.issue_url);
+    let like = null;
+    if (tab !== 'books') {
+      like = h('button', { class: 'like-btn', type: 'button', title: 'いいね（おすすめに反映されます）' });
+      like.addEventListener('click', () => toggleLike(it, tab, like));
+      syncLike(like, it);
+    }
     card.append(h('div', { class: 'card-footer' },
+      like,
       issueUrl ? h('a', { href: issueUrl, target: '_blank', rel: 'noopener' }, `Issue #${it.issue_number}`) : null,
       h('span', { class: 'spacer' }),
       toggle));
     syncCard(card, it);
     return card;
+  }
+
+  /** 箇条書き（"  " × 深さ + "- " / "1. " + 本文）を入れ子のリストにする。count は最上位の項目数 */
+  function renderLearnings(content) {
+    const root = h('ul', { class: 'learnings' });
+    const stack = [{ depth: 0, list: root }];
+    let count = 0;
+    for (const raw of (content || '').split('\n')) {
+      if (!raw.trim()) continue;
+      const m = raw.match(/^(\s*)(?:([-*+・•])|(\d+)[.)．])\s*(.*)$/);
+      const indent = m ? m[1].replace(/\t/g, '    ').length : 0;
+      const ordered = Boolean(m && m[3]);
+      const text = (m ? m[4] : raw).trim();
+      if (!text) continue;
+      let depth = Math.floor(indent / 2);
+      // 深さが前の項目より2段以上深い場合は1段に詰める
+      depth = Math.min(depth, stack[stack.length - 1].depth + 1);
+      while (stack.length > 1 && stack[stack.length - 1].depth > depth) stack.pop();
+      let top = stack[stack.length - 1];
+      if (depth > top.depth) {
+        const parentLi = top.list.lastElementChild;
+        if (parentLi) {
+          const sub = h(ordered ? 'ol' : 'ul', { class: 'sub-list' });
+          parentLi.append(sub);
+          stack.push((top = { depth, list: sub }));
+        }
+      }
+      if (top.list === root) count += 1;
+      top.list.append(h('li', {}, text));
+    }
+    return { el: count ? root : null, count };
   }
 
   /** 読書メモ: 1冊 = 1カード、章は折りたたみで並べる */
@@ -380,16 +727,19 @@
       h('span', {}, `更新 ${fmtDate(b.updated_at)}`),
       h('span', { class: 'unread-dot', title: '未読（新しい章あり）' })));
     card.append(h('h3', {}, b.book_title));
+    card.append(thoughtBlock(`book:${b.baseId}`, { kind: 'book', title: b.book_title },
+      { label: '💭 この本について', cta: '💭 この本について考えを書く', placeholder: '本全体を通して考えたこと・どう活かすか' }));
 
     const chapters = b.chapters.map((c, idx) => {
-      const lines = (c.content || '').split('\n')
-        .map((l) => l.replace(/^\s*(?:[-*+・•]\s*|\d+[.)．]\s+)/, '').trim()).filter(Boolean);
+      const learnings = renderLearnings(c.content);
       const issueUrl = safeUrl(c.issue_url);
       return h('details', { class: 'chapter-item', open: b.chapters.length === 1 || idx === b.chapters.length - 1 },
         h('summary', {}, h('span', { class: 'chapter-title' }, c.chapter_title),
-          h('span', { class: 'chapter-meta' }, `${lines.length} 件 ・ ${fmtDate(c.created_at)}`)),
-        lines.length ? h('ul', { class: 'learnings' }, lines.map((l) => h('li', {}, l))) : null,
+          h('span', { class: 'chapter-meta' }, `${learnings.count} 件 ・ ${fmtDate(c.created_at)}`)),
+        learnings.el,
         c.memo ? h('p', { class: 'note' }, h('span', { class: 'label' }, '📝 メモ'), c.memo) : null,
+        thoughtBlock(`chapter:${c.id}`, { kind: 'chapter', title: `${b.book_title} / ${c.chapter_title}` },
+          { fallback: c.thought || '', placeholder: 'この章を受けて自分はどう考えるか・どう活かすか' }),
         issueUrl ? h('a', { class: 'chapter-issue', href: issueUrl, target: '_blank', rel: 'noopener' }, `Issue #${c.issue_number}`) : null);
     });
     card.append(h('div', { class: 'chapters' }, chapters));
@@ -444,6 +794,19 @@
     for (const b of $$('#category button')) {
       b.addEventListener('click', () => { state.category = b.dataset.value; render(); });
     }
+    $('#liked-filter').addEventListener('click', () => { state.likedOnly = !state.likedOnly; render(); });
+
+    // 同期の設定
+    $('#sync-status').addEventListener('click', () => openSettings());
+    $('#set-save').addEventListener('click', saveSettings);
+    $('#set-cancel').addEventListener('click', () => $('#settings').close());
+    $('#set-clear').addEventListener('click', () => {
+      if (!confirm('この端末からトークンを削除しますか？（GitHub 上のトークン自体は GitHub の設定画面で削除してください）')) return;
+      localStorage.removeItem(TOKEN_KEY);
+      $('#set-status').textContent = 'トークンを削除しました。';
+      $('#set-clear').hidden = true;
+      setSync('offline');
+    });
     $('#mark-all').addEventListener('click', () => {
       const targets = filterItems(state.tab).filter((i) => !isRead(i.id));
       if (!targets.length || !confirm(`表示中の ${targets.length} 件を既読にしますか？`)) return;
@@ -471,7 +834,7 @@
         let items = Array.isArray(json) ? json.filter((i) => i && i.id) : [];
         // 書籍は章が増える・更新されるたびに未読へ戻るよう、章数と更新日を既読キーに含める
         if (tab === 'books') {
-          items = items.map((b) => (b.chapters ? { ...b, id: `${b.id}@${b.chapters.length}@${b.updated_at}` } : b));
+          items = items.map((b) => (b.chapters ? { ...b, baseId: b.id, id: `${b.id}@${b.chapters.length}@${b.updated_at}` } : b));
         }
         state.data[tab] = items;
       } catch (err) {
@@ -513,7 +876,7 @@
   async function init() {
     bindEvents();
     if (!tabFromHash()) history.replaceState(null, '', '#' + state.tab);
-    await loadData();
+    await Promise.all([loadData(), loadUser()]);
     renderHeader();
     render();
   }

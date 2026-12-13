@@ -30,9 +30,11 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 from datetime import datetime, timedelta, timezone
+from collections import Counter
 from itertools import zip_longest
 from typing import Literal
 
@@ -41,13 +43,14 @@ import requests
 from pydantic import BaseModel, Field
 
 from common import (
-    HTTP_TIMEOUT, JST, PREFERRED_TAGS, USER_AGENT, GeminiClient, RateLimitError,
+    DATA_DIR, HTTP_TIMEOUT, JST, PREFERRED_TAGS, USER_AGENT, GeminiClient, RateLimitError,
     article_block, clean_text, env_int, load_json, log, make_id, normalize_url, now_iso, save_json,
 )
 
 FEEDS_FILE = "feeds.json"
 SEEN_FILE = "seen.json"
 BACKLOG_FILE = "backlog.json"
+USER_FILE = "user.json"
 PER_SOURCE_LIMIT = env_int("PER_SOURCE_LIMIT", 10)
 MAX_NEW_ITEMS = env_int("MAX_NEW_ITEMS", 80)
 BATCH_SIZE = env_int("BATCH_SIZE", 10)
@@ -253,6 +256,34 @@ def interleave(lists: list[list[dict]]) -> list[dict]:
 
 
 # ---------------------------------------------------------------- selection
+def load_like_profile() -> dict:
+    """data/user.json（ダッシュボードのいいね・メモ。アプリが GitHub API で更新する）から好みの傾向を作る。"""
+    path = DATA_DIR / USER_FILE
+    try:
+        likes = (json.loads(path.read_text(encoding="utf-8")) or {}).get("likes") or {}
+    except (OSError, ValueError, AttributeError):
+        likes = {}
+    tags, cats, sources = Counter(), Counter(), Counter()
+    for like in likes.values():
+        tags.update(t.lower() for t in like.get("tags") or [])
+        if like.get("category"):
+            cats[like["category"]] += 1
+        if like.get("source"):
+            sources[like["source"]] += 1
+    return {"n": len(likes), "tags": tags, "cats": cats, "sources": sources}
+
+
+def affinity(profile: dict, item: dict, triage: dict) -> float:
+    """いいねした記事との近さ（0〜1 程度）。タグ一致を主に、カテゴリ・ソースの一致を加味する。"""
+    n = profile["n"]
+    if not n:
+        return 0.0
+    tag_score = sum(profile["tags"][t.lower()] for t in triage.get("tags") or []) / n
+    return (min(tag_score, 1.0) * 0.6
+            + profile["cats"][triage.get("category")] / n * 0.3
+            + profile["sources"][item.get("source")] / n * 0.1)
+
+
 def is_paper(item: dict) -> bool:
     return item.get("source_type") == "paper" or item.get("source") == "arXiv"
 
@@ -262,8 +293,10 @@ def select_daily(pool: list[tuple[dict, dict]], slots: int, must_today: int = 0,
     """MUST_WATCH を最大 MUST_WATCH_MAX 本まで優先確保し、残り枠を NORMAL のスコア上位で埋める。
     NORMAL が足りずに枠が余った場合は、上限を超えた MUST_WATCH で埋める。
     論文は1日 PAPER_MAX_PER_DAY 本まで（同日に掲載済みの本数も数える）。"""
-    def rank(x: tuple[dict, dict]):
-        return (x[1]["relevance_score"], x[0].get("published") or "")
+    profile = load_like_profile()
+
+    def rank(x: tuple[dict, dict]):  # 同じスコアなら、いいねした記事に近いものを優先
+        return (x[1]["relevance_score"], round(affinity(profile, *x), 3), x[0].get("published") or "")
 
     eligible = [x for x in pool if x[1]["relevance_score"] >= MIN_SCORE]
     must = sorted((x for x in eligible if x[1]["priority_flag"] == "MUST_WATCH"), key=rank, reverse=True)
