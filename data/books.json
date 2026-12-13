@@ -48,6 +48,15 @@
         "created_at": "2026-12-13",
         "issue_number": 4,
         "issue_url": "https://github.com/lamsoma/tech-catchup/issues/4"
+      },
+      {
+        "id": "94bea69b7284",
+        "chapter_title": "第6章　論理パターンをマスターする",
+        "content": "- 並列型\n- 方法や根拠をMECEに展開する\n- 前節同様切り口には気をつける\n- 解説型\n- 事実→判断基準→判断内容で横展開する\n- 相手が「その基準でいいの？」と思いそうなら解説型、そうでなければ並列型",
+        "tags": [],
+        "created_at": "2026-12-13",
+        "issue_number": 5,
+        "issue_url": "https://github.com/lamsoma/tech-catchup/issues/5"
       }
     ]
   }
