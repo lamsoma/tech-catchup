@@ -4,7 +4,7 @@ GitHub Pages + GitHub Actions + GitHub Issues で動く、個人用の技術キ�
 
 | タブ | データ | 更新方法 |
 |---|---|---|
-| **Today's Feed** | `data/feeds.json` | 毎朝 7:00 JST に AI 関連の新着を収集し、Gemini で分類・採点・要約して 1 日 8〜9 本を掲載（AISF＝AI Software Factory・ガバナンス / ローカルLLM は「重点ウォッチ」として優先） |
+| **Today's Feed** | `data/feeds.json` | 毎朝 6:17 JST（予備 7:47）に AI 関連の新着を収集し、Gemini で分類・採点・要約して 1 日 8〜9 本を掲載（AISF＝AI Software Factory・ガバナンス / ローカルLLM は「重点ウォッチ」として優先） |
 | **My Stock** | `data/stocks.json` | `stock` ラベル付き Issue に URL を書く → 本文を取得して要約・タグ付け |
 | **Reading Notes** | `data/books.json` | `book` ラベル付き Issue に学びを箇条書き → 書籍ごと・章ごとに整理して保存 |
 
@@ -82,7 +82,7 @@ gh label create book  --color 8250df --description "読書メモ"
 
 ### 5. 初回のフィード取得
 
-**Actions → 「Daily Fetch」 → Run workflow** を実行。完了すると自動でコミット＆デプロイされ、Today's Feed に表示されます。以降は毎朝 7:00 JST に自動実行されます。
+**Actions → 「Daily Fetch」 → Run workflow** を実行。完了すると自動でコミット＆デプロイされ、Today's Feed に表示されます。以降は毎朝 6:17 JST に自動実行されます（GitHub の混雑で遅れた場合に備え、7:47 JST にも予備の実行があります。その日の枠が埋まっていれば何もしません）。
 
 > Actions が `permission denied` で push に失敗する場合は **Settings → Actions → General → Workflow permissions** を「Read and write permissions」にしてください。
 

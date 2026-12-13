@@ -2,7 +2,9 @@ name: Daily Fetch
 
 on:
   schedule:
-    - cron: "0 22 * * *" # 毎日 07:00 JST（= 22:00 UTC）。混雑時は数十分遅れることがあります
+    # GitHub の定時実行は毎時ちょうどが混み、数時間遅れることもあるため半端な時刻にする
+    - cron: "17 21 * * *" # 毎日 06:17 JST（= 21:17 UTC）
+    - cron: "47 22 * * *" # 予備: 07:47 JST。その日の枠が埋まっていれば何もせず終了
   workflow_dispatch:
 
 permissions:

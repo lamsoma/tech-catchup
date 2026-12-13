@@ -597,7 +597,7 @@
   function emptyMessage(total) {
     if (total) return ['該当するアイテムがありません', 'フィルタ（未読/期間/タグ/検索）を変更してみてください。'];
     return {
-      feed: ['まだフィードがありません', 'Actions の「Daily Fetch」を手動実行するか、毎朝 7:00 JST の自動実行を待ってください。'],
+      feed: ['まだフィードがありません', 'Actions の「Daily Fetch」を手動実行するか、毎朝 6:17 JST の自動実行を待ってください。'],
       stock: ['ストックはまだありません', 'Issue に URL を書いて stock ラベルを付けると、要約付きでここに追加されます。'],
       books: ['読書メモはまだありません', 'Issue タイトルに「『書籍名』 - 第X章: 章タイトル」、本文に箇条書きの学びを書き、book ラベルを付けてください。'],
     }[state.tab];
