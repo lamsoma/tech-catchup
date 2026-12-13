@@ -39,6 +39,15 @@
         "created_at": "2026-12-13",
         "issue_number": 3,
         "issue_url": "https://github.com/lamsoma/tech-catchup/issues/3"
+      },
+      {
+        "id": "2aace552e8a5",
+        "chapter_title": "第4章　話の飛びをなくす",
+        "content": "- so what?/why so?で論理を紡ぐ\n- so whatでは課題の確認から始める\n- 観察のso what?: 情報をまとめただけ\n- 洞察のso what?: そこからさらに意味合いを引き出す\n- whv soで双方向から成り立っているか確認する",
+        "tags": [],
+        "created_at": "2026-12-13",
+        "issue_number": 4,
+        "issue_url": "https://github.com/lamsoma/tech-catchup/issues/4"
       }
     ]
   }
