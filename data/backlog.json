@@ -1,37 +1,6 @@
 [
   {
     "item": {
-      "url": "https://arxiv.org/abs/2612.17228",
-      "title": "AgentOpt v0.2 Technical Report: Cost-Efficient Multi-Objective Client-Side Optimization for LLM Agent Systems",
-      "source": "arXiv",
-      "published": "2026-12-11T03:12:47+09:00",
-      "authors": [
-        "Yueli He",
-        "Haotai Weng",
-        "Aavyan Kapoor",
-        "Eugene Wu",
-        "Nairen Cao"
-      ],
-      "source_type": "paper",
-      "id": "72df0ebce340"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 5,
-      "summary": "LLMエージェントシステム向けにコスト効率の良いマルチ目的なクライアント側最適化を行うフレームワークAgentOpt v0.2の技術レポートである。\nタスク品質とデプロイコストのトレードオフを評価するため、CC-Gittinsアルゴリズムを用いたパレート最適の推奨機能を追加している。\n複数ベンチマークでの評価により、少ない評価コストで高精度に最適なモデル割り当てを探索できることを示している。",
-      "impact": "複数のLLMを組み合わせるワークフローにおいて、品質とコストのバランスを最適化する構成管理の自動化手法として実務に直結する。",
-      "tags": [
-        "AISF",
-        "LLM",
-        "Agent",
-        "Architecture"
-      ]
-    },
-    "evaluated_at": "2026-12-13T07:45:30+09:00"
-  },
-  {
-    "item": {
       "url": "https://arxiv.org/abs/2612.17115",
       "title": "Does One Question Suffice? Single-Turn Clarification for Underspecified Code Generation",
       "source": "arXiv",
@@ -1506,5 +1475,384 @@
       ]
     },
     "evaluated_at": "2026-12-13T07:57:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+      "title": "Finding faster quantum algorithms with agents and formal verification",
+      "published": "2026-11-24T01:59:40+09:00",
+      "source": "Google DeepMind",
+      "source_type": "news",
+      "id": "9dddeb89e408"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "Google DeepMindが、エージェントチームと形式検証を組み合わせて量子アルゴリズムを改善する手法を発表した。\n融合研究や化学分野に向けた量子アルゴリズムの探索において、エージェントによる自動化と形式検証による正確性担保を行っている。\n高度な科学計算や最適化問題の領域における、AIエージェントの高度な応用事例として活用できる。",
+      "impact": "高度な科学・化学計算領域におけるAIエージェントの応用可能性を示すものであり、専門性の高いドメインでのエージェント活用設計の参考になる。",
+      "tags": [
+        "Agent",
+        "Research",
+        "AI",
+        "Tool"
+      ]
+    },
+    "evaluated_at": "2026-12-14T07:51:20+09:00"
+  },
+  {
+    "item": {
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+      "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+      "published": "2026-12-01T02:30:00+09:00",
+      "source": "GitHub",
+      "source_type": "news",
+      "id": "626298eceea6"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "GitHub Copilotのコードレビュー機能における、複数エージェントを組み合わせた仕組みが解説されている。\n独立した複数のAIレビュアーを組み合わせることで、ノイズを抑えつつより多くのバグを発見できるアプローチをとっている。\nAI生成コードの品質向上やレビュープロセスの自動化・高度化の実装知見として参考になる。",
+      "impact": "開発現場におけるAIコードレビューの精度向上や、マルチエージェントを活用した品質保証プロセスの設計に直接的な示唆を与える。",
+      "tags": [
+        "Agent",
+        "CodeReview",
+        "AISF",
+        "Testing"
+      ]
+    },
+    "evaluated_at": "2026-12-14T07:51:20+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/rhirahira/articles/kiro-ide-daily-automation",
+      "title": "Kiro IDEで日常業務をAI自動化する3つのポイント(フック・ステアリング・スペック)",
+      "published": "2026-12-13T20:33:53+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "0316e4ccc8dc"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "AWSのAI IDE「Kiro」を活用して日常業務を自動化する3つの仕組み（フック・ステアリング・スペック）が紹介されている。\n公式ドキュメントやCLIの挙動に基づき、開発プロセスの自動化や指示統制の具体的な設定手順がまとめられている。\nAI駆動開発における開発プロセスの仕組み化や生産性評価の実務的なアプローチとして活用できる。",
+      "impact": "AI IDEを活用した開発プロセスの自動化手法や、エンジニアリング組織へのAI導入時の具体的な運用ノウハウを提供する。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Productivity",
+        "Tool"
+      ]
+    },
+    "evaluated_at": "2026-12-14T07:51:20+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/colorfulwave/articles/3f43d7b748d89d",
+      "title": "サーバー代・警告ゼロでローカルAIアプリをMicrosoft Storeに公開した設計記録",
+      "published": "2026-12-13T21:34:25+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "2e039e2c8041"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "完全オフラインで動作するWindows向けAIアプリを個人開発し、Microsoft Storeで公開した設計記録である。\n音声認識、話者分離、ローカルLLM（Gemma 4）、OCR、RAGなどの多様なコンポーネントをオンデバイスで統合している。\nサーバーコストや警告をゼロに抑えたローカルAIアプリのアーキテクチャ設計や実装上の知見が共有されている。",
+      "impact": "オンデバイスでのLLMおよび関連AIモジュールの統合・実装における具体的なアーキテクチャ設計と実用化の知見が得られる。",
+      "tags": [
+        "LocalLLM",
+        "RAG",
+        "Architecture",
+        "Python"
+      ]
+    },
+    "evaluated_at": "2026-12-14T07:51:20+09:00"
+  },
+  {
+    "item": {
+      "url": "https://www.publickey1.jp/blog/26/grafana_labsaiai.html",
+      "title": "Grafana Labs、ローカルAIでインシデント調査支援など実現するオブザーバビリティに特化したオープンウェイトAIモデル公開",
+      "published": "2026-12-14T00:08:28+09:00",
+      "source": "Publickey",
+      "source_type": "news",
+      "id": "81a68e9e8b5e"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Grafana Labsがオブザーバビリティに特化したオープンウェイトAIモデルを公開した。\nローカルAIを活用してインシデント調査の支援などの高度な監視業務を実現できる。\n監視・ログ解析分野への特化型ローカルモデルの導入という新しい選択肢を提供する。",
+      "impact": "インフラ監視やオブザーバビリティ領域において、プライバシーを保護しつつローカルLLMを活用したインシデント対応の自動化を検討できる。",
+      "tags": [
+        "LocalLLM",
+        "DevOps",
+        "Database"
+      ]
+    },
+    "evaluated_at": "2026-12-14T07:51:20+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/mii_mii/articles/muse-ember-1-1-jissoku",
+      "title": "Muse Ember 1.1 実測 — 最安モデルの推論の癖と仕掛け誤り検出 10/15（厳しく読むと 6/15）【Muse交換ノート】",
+      "published": "2026-12-13T20:58:39+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "13496a715de1"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "MetaのMuseファミリーで最も安価なモデルであるEmber 1.1の実測評価が行われた。\n指定なしでは推論が上限に達して本文が空になる癖があり、reasoning.effortの調整が必要である。\n仕掛け誤りの検出精度は高く、安価な下働きとしての実用的な使いどころが示されている。",
+      "impact": "安価な小型モデルの推論挙動の癖やコストパフォーマンスを考慮したタスクアサインの設計に役立つ。",
+      "tags": [
+        "LocalLLM",
+        "LLM",
+        "Evaluation"
+      ]
+    },
+    "evaluated_at": "2026-12-14T07:51:20+09:00"
+  },
+  {
+    "item": {
+      "url": "https://www.publickey1.jp/blog/26/aws_ai_factoriesclaudeopenai_chatgpt.html",
+      "title": "「AWS AI Factories」、顧客のデータセンターでClaudeやOpenAI ChatGPTを提供へ",
+      "published": "2026-12-04T00:29:28+09:00",
+      "source": "Publickey",
+      "source_type": "news",
+      "id": "aee3dc674d39"
+    },
+    "triage": {
+      "category": "AI情勢・トレンド",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "AWSが顧客のデータセンターにAI基盤を構築する「AWS AI Factories」の新サービスを発表した。\nAnthropicやOpenAIが提供する最先端AIモデルをオンプレミス環境で利用可能にする取り組みである。\nセキュリティやデータ主権の要件を持つ企業が、セキュアな環境で主要な商用LLMを活用する選択肢を広げる。",
+      "impact": "企業のデータガバナンス要件を満たしながら商用最先端LLMを導入するアーキテクチャ設計において、有力な選択肢を提供する。",
+      "tags": [
+        "AWS",
+        "Cloud",
+        "Architecture",
+        "Security"
+      ]
+    },
+    "evaluated_at": "2026-12-14T07:51:20+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/syzygy/articles/58ecb0e42463ca",
+      "title": "16GB VRAMでQwen4-35B-A3Bを128K・190 tok/sまで最適化・LoRA強化し、HolyFox日本語ベンチで検証",
+      "published": "2026-12-13T17:26:42+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "7c574254bbbd"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "16GB VRAM環境でQwen4-35B-A3Bを128Kコンテキストのまま高速かつ自然な日本語で動作させる検証を行った。\nStrata推論エンジンでの最適化、LoRA合成、56層Loop推論の動的切替により、コード生成で180 tok/s超を達成した。\nHolyFox日本語ベンチマークを用いて品質を検証し、リソース制限下での実用的なチューニング手法を提示している。",
+      "impact": "ローカル環境における大規模モデルの高速推論と高精度な日本語処理の両立可能性を示し、オンデバイス開発の選択肢を広げる。",
+      "tags": [
+        "LocalLLM",
+        "Quantization",
+        "PostTraining",
+        "Python"
+      ]
+    },
+    "evaluated_at": "2026-12-14T07:51:20+09:00"
+  },
+  {
+    "item": {
+      "url": "https://qiita.com/nakanokensetsu/items/1e52d497e940db19014b",
+      "title": "Qwen4-35B-A3B の3値版 T-Qwen4 は12GBのGPU 1枚に載るのか、カードを読んで確かめた",
+      "published": "2026-12-14T07:15:20+09:00",
+      "source": "Qiita",
+      "source_type": "article",
+      "id": "21ccedb012f2"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Qwen4-35B-A3Bの専門家重みを3値化したGGUF版「T-Qwen4-35B-A3B」の動作検証に関する記事である。\nTernaryNetが公開した3値化モデルと専用llama.cppフォークを用いて、GPU1枚での動作を確かめている。\n大規模なオープンウェイトモデルを小規模なVRAM環境に収めるための量子化・軽量化のトレンドを示す。",
+      "impact": "ハードウェア制約の厳しいオンプレミスやエッジ環境での大規模モデル導入において、3値量子化モデルの現実的な検証データとなる。",
+      "tags": [
+        "LocalLLM",
+        "Quantization"
+      ]
+    },
+    "evaluated_at": "2026-12-14T07:51:20+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/kojiumeda/articles/local-llm-mac-tier1",
+      "title": "16GBのMacBook AirでローカルLLMを品質ゲートにかけたら、1件88秒が2秒になった",
+      "published": "2026-12-13T13:38:38+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "6b1a0fe06b13"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "16GBのMacBook AirでローカルLLMを品質ゲートとして運用し、処理時間を大幅に短縮した事例である。\n機密情報の関係でクラウドAPIを利用できない顧客要件や、短い入力文に対するオンプレミス適用の課題を検証した。\nローカルLLMへの切り替えにより、セキュリティ要件を満たしつつ応答速度やコスト面のメリットを得る手法を示している。",
+      "impact": "厳格なセキュリティ要件を持つ業務システムにおいて、オンプレミス・ローカルLLMを実用的な品質ゲートとして導入する判断材料になる。",
+      "tags": [
+        "LocalLLM",
+        "Security",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-14T07:51:20+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/dairab001/articles/sdd-harness-04-rule-not-wired",
+      "title": "AIへのルールは書けば効くのか。省くと決めたレビューが、1週間すべてのタスクで走っていた",
+      "published": "2026-12-14T00:43:25+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "5da317d89883"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "小さなタスクのレビューを省くルールを台帳に書いたにもかかわらず、全タスクでレビューが走っていた実例を紹介する。\nルールが機能しなかった原因はAIの逸脱ではなく、ルールが適用される場所や仕組みと結びついていなかったことにある。\n「ルールとそれが効く場所をセットで記述し、機械的に照合する」という運用の重要性を解説している。",
+      "impact": "開発現場におけるAI向けのガイドラインやルールが形骸化する原因を突き、自動化された検証機構と紐付ける重要性を示す実践的な知見である。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "CodeReview",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-14T07:51:20+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/kekkai3an/articles/f67cea27eb07cb",
+      "title": "なぜハイブリッドLLMは「単なる使い分け」で破綻するのか：データ境界と推論コストを固定する「三層分離プロトコル」の設計図",
+      "published": "2026-12-13T11:16:27+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "e82d5bf23d7e"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "ローカルLLMとクラウドLLMを組み合わせるハイブリッド構成は、設計が不十分だと保守性が低下し破綻しやすい。\nモデルごとのプロンプト調整に追われ、データ処理の境界線が曖昧になってクラウド一辺倒に逆戻りする現場が多い。\nデータ境界と推論コストを固定するための「三層分離プロトコル」の設計アプローチについて論じている。",
+      "impact": "機密データと高度処理を混在させるアーキテクチャ設計において、実務上の手戻りを防ぐための有用な指針となる。",
+      "tags": [
+        "LocalLLM",
+        "Architecture",
+        "Security",
+        "Cloud"
+      ]
+    },
+    "evaluated_at": "2026-12-14T07:51:20+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/michishita_tkyk/articles/c590785f71cf07",
+      "title": "個人情報を伏せてクラウドAIに送ったら、名簿と照らして当てられた ― 手元の4Bでどこまで守れるか",
+      "published": "2026-12-13T18:28:13+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "4737d448e02c"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "社内の相談メモをクラウドAIに送る際、手元で個人情報を伏せ字にしてから送信する手法の有効性を検証している。\n名前を消しても文脈から本人を特定できてしまうリスクがあり、感覚に頼らず検証を行った結果を報告する。\n手元の小型言語モデル（4Bクラス）を活用してプライバシーを守る境界線の引き方について考察している。",
+      "impact": "生成AIの業務利用におけるプライバシーリスクや、ローカルLLMを用いた匿名化・データ保護の実務的なアプローチ検討に役立つ。",
+      "tags": [
+        "LocalLLM",
+        "Security",
+        "Privacy",
+        "LLM"
+      ]
+    },
+    "evaluated_at": "2026-12-14T07:51:20+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/petittomato/articles/ai-model-cost-performance-6",
+      "title": "開発に使うAIモデルのコストと性能の最適化に挑戦（6）：Jevは何を任せられるのか",
+      "published": "2026-12-14T00:26:08+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "fb105121b5b3"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "低コストモデルを高コストモデルに近づけるための検証の一環として、判断に特化したモデル「Jev」の調査と活用検討を行った。\nJevは選んだラベルと確率を返す仕組みであり、手元のベンチマーク試験では大きな性能差は見られなかった。\nタスクに応じたモデル選択、思考プロセスの制御、完了・安全の確認、分類タスクへの応用可能性を整理している。",
+      "impact": "LLMのコスト削減と性能最適化を目指すアーキテクトやエンジニアにとって、特殊な特化型モデルの選定・評価の参考になる。",
+      "tags": [
+        "LocalLLM",
+        "LLM",
+        "Evaluation",
+        "Research"
+      ]
+    },
+    "evaluated_at": "2026-12-14T07:51:20+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/7thcode/articles/0484db93a728bb",
+      "title": "実験だったLLMルーターを、毎日使うアプリにした（4）—— 判定役は、大きさより性格で選ぶ",
+      "published": "2026-12-13T09:09:32+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "831b850a5ab3"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "LLMルーターの判定精度検証において、判定モデルの選定や渡し方が結果を大きく左右することを検証している。\n製品版で問題となった判定精度の低さは、プロンプトの物差しや量子化形式の影響が主要因であったと結論付けている。\n異なるモデル間での外し方の傾向の違いを比較し、タスクに適したモデル性格選定の重要性を示唆している。",
+      "impact": "ローカルLLMをルーターや判定役として実運用する際、モデルのサイズだけでなく特性やプロンプト・量子化形式の選定が精度に直結する具体的な知見を得られる。",
+      "tags": [
+        "LocalLLM",
+        "Quantization",
+        "LLM",
+        "Evaluation"
+      ]
+    },
+    "evaluated_at": "2026-12-14T07:51:20+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/sinonomelab202/articles/e5ec46ef1b4938",
+      "title": "上位推論LLMは不完全情報ゲームの「壁」を越えられるか ── Gemini 4 三階層（3×3）実測とコンテキスト注入の逆説",
+      "published": "2026-12-13T17:41:38+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "d57e4508a554"
+    },
+    "triage": {
+      "category": "AI情勢・トレンド",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "上位の推論モデルが不完全情報ゲームにおける複雑な制約や思考のほころびをどこまで克服できるかを麻雀の局面で検証している。\n同系統モデルの軽量版から最上位版までを実測し、推論能力の損益分岐点やコンテキスト注入の効果を分析している。\nモデルの大規模化や高度な推論機能が実際の複雑なタスク遂行に与える限界と傾向を明らかにしている。",
+      "impact": "最新の推論特化型LLMの性能限界や、複雑なマルチステップタスクにおける挙動の傾向を評価する際の参考になる。",
+      "tags": [
+        "LLM",
+        "Research",
+        "Evaluation",
+        "Multimodal"
+      ]
+    },
+    "evaluated_at": "2026-12-14T07:51:20+09:00"
   }
 ]

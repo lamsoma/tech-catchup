@@ -1,5 +1,191 @@
 [
   {
+    "id": "d3065be39e15",
+    "url": "https://kn.itmedia.co.jp/kn/article/2612/14/2000003958/",
+    "title": "【12月第2週のAIニュース】Gemini agent法人展開など実務直結のAI更新まとめ",
+    "source": "ITmedia AI+",
+    "source_type": "news",
+    "published": "2026-12-14T07:00:00+09:00",
+    "fetched_at": "2026-12-14T07:51:20+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "2026年12月第2週は複数ツールを横断するGoogle CloudのGemini agentが展開を開始した。\nチームで共同操作できるCursorのクラウドエージェントなども登場し実務向けの更新が相次いだ。\nSheets canvasの日本語対応や管理コンソールの新仕様など情シスが押さえるべき機能が含まれる。",
+    "impact": "現場でのAIエージェントやクラウド開発ツールの導入計画をアップデートするための重要情報となる。",
+    "tags": [
+      "Agent",
+      "Cloud",
+      "Productivity",
+      "Tool"
+    ]
+  },
+  {
+    "id": "ee0afb8600c3",
+    "url": "https://zenn.dev/myai/articles/local-llm-mcp-vuln-workbench",
+    "title": "RTX 4090×ローカルLLMで「実証済みPoC・修正PR・安全性証明書」まで全自動生成するMCP脆弱性診断ワークベンチを作った",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-13T20:49:54+09:00",
+    "fetched_at": "2026-12-14T07:51:20+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "LLMによる仮説生成と決定論的なオラクルによる検証を組み合わせたMCP脆弱性診断ワークベンチを構築した。\n静的解析の誤検知やLLMのハルシネーションを抑え、実証済みPoCや安全性証明書までをローカルで全自動生成する。\nAI駆動開発やエージェント利用におけるセキュリティ検証とガバナンスの自動化において実用的なアプローチを提示している。",
+    "impact": "AIエージェントやMCPサーバーを活用したシステム開発において、セキュリティ脆弱性の検証プロセスを自動化・高品質化する実践的なパターンとして導入できる。",
+    "tags": [
+      "AISF",
+      "Agent",
+      "Testing",
+      "Security"
+    ]
+  },
+  {
+    "id": "d0fcd4a6718a",
+    "url": "https://zenn.dev/syoshida07/articles/07a785c2973c40",
+    "title": "【MIT最新論文】GitHub Copilotでエンジニア採用は29％減った。でも悲観するニュースではなく、むしろ新人が大きく成長する",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-13T20:28:38+09:00",
+    "fetched_at": "2026-12-14T07:51:20+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "MITとMicrosoft Researchの最新論文でGitHub Copilot導入後のエンジニア採用減少が報告された。\n単なる効率検証を超えて、企業における実際の雇い方や新人の成長への影響が分析されている。\n生成AIが開発現場の労働需要やキャリア構造そのものを変革している実態が明らかにされた。",
+    "impact": "AI駆動開発の組織導入における人員計画、採用戦略、ジュニアエンジニアの育成プロセスの見直しに不可欠な知見が得られる。",
+    "tags": [
+      "AISF",
+      "Productivity",
+      "Career",
+      "CodingAgent"
+    ]
+  },
+  {
+    "id": "888baa6835da",
+    "url": "https://zenn.dev/toma_engineer4/articles/c0529230e52ed2",
+    "title": "FastAPIとOllamaで構築する「機密保護×コスト最適化」ハイブリッドLLMルーティング基盤の実践と構想",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-13T19:59:40+09:00",
+    "fetched_at": "2026-12-14T07:51:20+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "FastAPIとOllamaを組み合わせた、機密保護とコスト最適化を両立するハイブリッドLLMルーティング基盤の設計・実装構想である。\nすべてのリクエストをクラウドのフロンティアモデルに投げる設計の限界を踏まえ、機密情報や定型タスクをローカルLLMに振り分ける。\n外部APIのレートリミット対策やPIIマスキング、ログ分類などの軽量処理を効率化するアーキテクチャを提案している。",
+    "impact": "企業の生成AI利用において、セキュリティ統制とAPIコスト削減を同時に達成する実践的なハイブリッドアーキテクチャの設計指針が得られる。",
+    "tags": [
+      "LocalLLM",
+      "Security",
+      "Architecture",
+      "Backend"
+    ]
+  },
+  {
+    "id": "78a47e9cea0b",
+    "url": "https://zenn.dev/t0doroki_taka/articles/608ee4ae9e0f4d",
+    "title": "説明責任は非機能要求である ― AI時代に増える「説明する仕事」の設計論",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-13T19:42:02+09:00",
+    "fetched_at": "2026-12-14T07:51:20+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "AI活用の進展に伴い重要となる説明責任を、都度のコストではなくアーキテクチャで制御すべき非機能要求として定義している。\n問い合わせごとの処理ではなく、組織として承認した判断を再利用可能な単位として流通させる設計論を提案している。\n開発や調査の高速化に伴って顕在化するリスクに対し、組織的なガバナンスとシステムの仕組みをどう構築するかを論じている。",
+    "impact": "AI導入が進む開発組織において、AIの判断に対する説明責任やガバナンスを非機能要求としてシステム設計に落とし込むアプローチを学べる。",
+    "tags": [
+      "Architecture",
+      "Security",
+      "Productivity",
+      "AISF"
+    ]
+  },
+  {
+    "id": "66e1e1cc8bc5",
+    "url": "https://zenn.dev/hirai_r/articles/0c685f120897f8",
+    "title": "社内マニュアルPDFのRAGで、ColPaliよりテキストに寄せた方が安定した話",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-13T18:03:29+09:00",
+    "fetched_at": "2026-12-14T07:51:20+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "社内マニュアルPDFを対象としたRAG構築において、図や表のデータをどのように埋め込むかを検証した。\n画像とテキストを別々に埋め込む手法と比べ、最終的に「全部テキストに寄せる」アプローチの方が安定した経緯を述べる。\n案件固有の情報を排し、図表を含むドキュメントをRAGで扱う際の実用的な手法選択に焦点を当てている。",
+    "impact": "社内文書検索システムやRAGの精度向上に悩むエンジニアにとって、前処理やデータ化の方針決定に直結する知見である。",
+    "tags": [
+      "RAG",
+      "Database",
+      "Evaluation",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "d4dfd1f6efd0",
+    "url": "https://zenn.dev/usia2525/articles/2gpu_ai_gateway_optimization",
+    "title": "VRAM 8GB GPU 2枚で14Bを回すGo製AIゲートウェイを自作：電力-41%で速度-2.5%・ML予測誤差0.94秒までの実測記録",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-13T17:31:58+09:00",
+    "fetched_at": "2026-12-14T07:51:20+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "VRAM制限のある複数GPU環境で14BクラスのローカルLLMを効率的に運用するためのGo製AIゲートウェイを自作している。\n消費電力を抑えつつ推論速度の低下を最小限に抑えるルーティングや負荷分散の実測データを詳細に記録している。\nハードウェア資源が限られた自宅ラボ環境において、実用的なパフォーマンスを発揮させるアーキテクチャを示している。",
+    "impact": "オンデバイスやリソース制限のある環境で大規模なローカルLLMをコスト効率よく運用するための、具体的なシステム設計や省電力化の知見を得られる。",
+    "tags": [
+      "LocalLLM",
+      "Quantization",
+      "Backend",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "6e5a71c7a5ea",
+    "url": "https://www.itmedia.co.jp/news/article/2612/13/2000003981/",
+    "title": "Anthropic、AI研究自動化のリスク評価を引き上げ RSIによる能力急加速の論文も公開",
+    "source": "ITmedia AI+",
+    "source_type": "news",
+    "published": "2026-12-13T07:57:07+09:00",
+    "fetched_at": "2026-12-14T07:51:20+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "AnthropicがAI研究自動化に関するリスク評価を引き上げ、次期最先端モデルの事前学習を延期した。\nAIが後継AIを作る「再帰的自己改善」（RSI）により、2028年末までにAI能力が急加速する予測が公開された。\nAIによる開発・研究プロセスの自律化がもたらすガバナンス上の重大なリスクと組織への影響を示している。",
+    "impact": "AI開発の自動化が組織や社会のガバナンスに与えるインパクトを評価し、今後のロードマップやリスク管理を見直すための極めて重要な知見となる。",
+    "tags": [
+      "AISF",
+      "Research",
+      "Security"
+    ]
+  },
+  {
+    "id": "72df0ebce340",
+    "url": "https://arxiv.org/abs/2612.17228",
+    "title": "AgentOpt v0.2 Technical Report: Cost-Efficient Multi-Objective Client-Side Optimization for LLM Agent Systems",
+    "source": "arXiv",
+    "source_type": "paper",
+    "published": "2026-12-11T03:12:47+09:00",
+    "fetched_at": "2026-12-14T07:51:20+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "LLMエージェントシステム向けにコスト効率の良いマルチ目的なクライアント側最適化を行うフレームワークAgentOpt v0.2の技術レポートである。\nタスク品質とデプロイコストのトレードオフを評価するため、CC-Gittinsアルゴリズムを用いたパレート最適の推奨機能を追加している。\n複数ベンチマークでの評価により、少ない評価コストで高精度に最適なモデル割り当てを探索できることを示している。",
+    "impact": "複数のLLMを組み合わせるワークフローにおいて、品質とコストのバランスを最適化する構成管理の自動化手法として実務に直結する。",
+    "tags": [
+      "AISF",
+      "LLM",
+      "Agent",
+      "Architecture"
+    ],
+    "authors": [
+      "Yueli He",
+      "Haotai Weng",
+      "Aavyan Kapoor",
+      "Eugene Wu",
+      "Nairen Cao"
+    ]
+  },
+  {
     "id": "8375e5681167",
     "url": "https://zenn.dev/minewo/articles/surface-ultra-hybrid-qa",
     "title": "もしSurface Laptop Ultraを手に入れたら、E2E失敗分析をローカルLLMから始めたい",
