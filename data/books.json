@@ -30,6 +30,15 @@
         "created_at": "2026-12-13",
         "issue_number": 2,
         "issue_url": "https://github.com/lamsoma/tech-catchup/issues/2"
+      },
+      {
+        "id": "32bf847323ae",
+        "chapter_title": "第3章　重複・漏れ・ずれを防ぐ",
+        "content": "- 3c/4c分析(channel,customer, company, competitors)\n- 4p(product, price, place, promotion)\n- 流れ、ステップ\n- 効率・効果、質・量\n- 事実・判断\n- どのような切り口にしても目的に沿ったものになっているか明快かを意識する",
+        "tags": [],
+        "created_at": "2026-12-13",
+        "issue_number": 3,
+        "issue_url": "https://github.com/lamsoma/tech-catchup/issues/3"
       }
     ]
   }
