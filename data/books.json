@@ -66,6 +66,15 @@
         "created_at": "2026-12-14",
         "issue_number": 6,
         "issue_url": "https://github.com/lamsoma/tech-catchup/issues/6"
+      },
+      {
+        "id": "a5fd504c20f7",
+        "chapter_title": "第99章: skills(自分→相手)",
+        "content": "- ---\n- name: report-message-check\n- description: 自分が書いた報告・メール・資料に、課題・答え・相手に期待する反応が盛り込まれ、論理がつながっているかをチェックし、修正案を出す。送信前の報告の見直しを頼まれたときに使う。\n- ---\n- ユーザーが送ろうとしている報告・メール・Slack投稿・資料を、受け手の立場で読み、「課題」「答え」「相手に期待する反応」が伝わるかをチェックして、具体的な修正案を返す。",
+        "tags": [],
+        "created_at": "2026-12-14",
+        "issue_number": 7,
+        "issue_url": "https://github.com/lamsoma/tech-catchup/issues/7"
       }
     ]
   }
