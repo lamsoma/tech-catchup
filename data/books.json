@@ -1,5 +1,40 @@
 [
   {
+    "id": "e0e4b8297f65",
+    "book_title": "ロジカル・ライティング",
+    "tags": [],
+    "updated_at": "2026-12-15",
+    "chapters": [
+      {
+        "id": "da22ab7acdf3",
+        "chapter_title": "第1章　組み立ての準備",
+        "content": "- 読み手からテーマを考える\n  - 隠れた読み手も重要\n- 課題や相手に求めるアクションを包含すべきなのは変わらず\n- 組み立ての大原則\n  - 導入部:端的に前提を伝える\n  - 本論: 結論と根拠を論理的にわかりやすく構成",
+        "tags": [],
+        "created_at": "2026-12-14",
+        "issue_number": 8,
+        "issue_url": "https://github.com/lamsoma/tech-catchup/issues/8"
+      },
+      {
+        "id": "17f46927c9a2",
+        "chapter_title": "第4章: 導入分の組み立て",
+        "content": "- コミュニケーションの設定の共有\n  - テーマが何であるか\n  - 期待する反応\n  - 読み手はどういった人を想定しているか\n  - 書き手の紹介\n- 読み手の視点に立ったコミュニケーションの棚卸し\n  - なぜこのテーマを設けたのか\n  - なぜこの反応をとらなければならないのか\n  - なぜ、この書き手なのか\n  - なぜ、この読み手なのか\n  - 答え(本論)についてあらかじめ把握しておくべきことはないか",
+        "tags": [],
+        "created_at": "2026-12-14",
+        "issue_number": 9,
+        "issue_url": "https://github.com/lamsoma/tech-catchup/issues/9"
+      },
+      {
+        "id": "5ba343be162e",
+        "chapter_title": "第5章: 組み立ての視覚化",
+        "content": "- 表題・見出しを明記する\n  - 表題でテーマと期待する反応を示唆\n  - 見出しの階層で論理の組み立てを明示\n  - 見出しは項目型とso what?を使い分ける\n- 記号・スペースを活用する\n  - 同じ構造には同じ記号を使う\n- 文頭で説明の切り口を明示する\n- プレゼンテーション資料での視覚化\n  - 導入部を入れること\n  - 目次を入れること\n  - 要旨を入れること",
+        "tags": [],
+        "created_at": "2026-12-15",
+        "issue_number": 10,
+        "issue_url": "https://github.com/lamsoma/tech-catchup/issues/10"
+      }
+    ]
+  },
+  {
     "id": "fe3367ccf4a8",
     "book_title": "部下としてのAI",
     "tags": [],
@@ -77,32 +112,6 @@
         "issue_number": 6,
         "issue_url": "https://github.com/lamsoma/tech-catchup/issues/6",
         "format": "markdown"
-      }
-    ]
-  },
-  {
-    "id": "e0e4b8297f65",
-    "book_title": "ロジカル・ライティング",
-    "tags": [],
-    "updated_at": "2026-12-14",
-    "chapters": [
-      {
-        "id": "da22ab7acdf3",
-        "chapter_title": "第1章　組み立ての準備",
-        "content": "- 読み手からテーマを考える\n  - 隠れた読み手も重要\n- 課題や相手に求めるアクションを包含すべきなのは変わらず\n- 組み立ての大原則\n  - 導入部:端的に前提を伝える\n  - 本論: 結論と根拠を論理的にわかりやすく構成",
-        "tags": [],
-        "created_at": "2026-12-14",
-        "issue_number": 8,
-        "issue_url": "https://github.com/lamsoma/tech-catchup/issues/8"
-      },
-      {
-        "id": "17f46927c9a2",
-        "chapter_title": "第4章: 導入分の組み立て",
-        "content": "- コミュニケーションの設定の共有\n  - テーマが何であるか\n  - 期待する反応\n  - 読み手はどういった人を想定しているか\n  - 書き手の紹介\n- 読み手の視点に立ったコミュニケーションの棚卸し\n  - なぜこのテーマを設けたのか\n  - なぜこの反応をとらなければならないのか\n  - なぜ、この書き手なのか\n  - なぜ、この読み手なのか\n  - 答え(本論)についてあらかじめ把握しておくべきことはないか",
-        "tags": [],
-        "created_at": "2026-12-14",
-        "issue_number": 9,
-        "issue_url": "https://github.com/lamsoma/tech-catchup/issues/9"
       }
     ]
   }
