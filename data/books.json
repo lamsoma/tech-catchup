@@ -92,6 +92,15 @@
         "created_at": "2026-12-14",
         "issue_number": 8,
         "issue_url": "https://github.com/lamsoma/tech-catchup/issues/8"
+      },
+      {
+        "id": "17f46927c9a2",
+        "chapter_title": "第4章: 導入分の組み立て",
+        "content": "- コミュニケーションの設定の共有\n  - テーマが何であるか\n  - 期待する反応\n  - 読み手はどういった人を想定しているか\n  - 書き手の紹介\n- 読み手の視点に立ったコミュニケーションの棚卸し\n  - なぜこのテーマを設けたのか\n  - なぜこの反応をとらなければならないのか\n  - なぜ、この書き手なのか\n  - なぜ、この読み手なのか\n  - 答え(本論)についてあらかじめ把握しておくべきことはないか",
+        "tags": [],
+        "created_at": "2026-12-14",
+        "issue_number": 9,
+        "issue_url": "https://github.com/lamsoma/tech-catchup/issues/9"
       }
     ]
   }
