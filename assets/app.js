@@ -718,6 +718,164 @@
     return { el: count ? root : null, count };
   }
 
+  /* ---------- Markdown（SKILL.md など、箇条書き以外の学び）の表示。innerHTML は使わない ---------- */
+  const MD_LIST_RE = /^(\s*)(?:([-*+・•])|(\d+)[.)．])\s+(.*)$/;
+
+  /** インライン: `code` / **太字** / [リンク](https://…) / 素の URL */
+  function mdInline(text) {
+    const out = [];
+    const re = /`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)|(https?:\/\/[^\s<>」』）)]+)/g;
+    let last = 0;
+    let m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) out.push(text.slice(last, m.index));
+      if (m[1] != null) out.push(h('code', {}, m[1]));
+      else if (m[2] != null) out.push(h('strong', {}, m[2]));
+      else {
+        const url = safeUrl(m[4] || m[5]);
+        out.push(url ? h('a', { href: url, target: '_blank', rel: 'noopener' }, m[3] || m[5]) : m[0]);
+      }
+      last = re.lastIndex;
+    }
+    if (last < text.length) out.push(text.slice(last));
+    return out;
+  }
+
+  /** 箇条書きの行（インデント幅は相対で判定）を入れ子の ul / ol にする */
+  function mdList(lines) {
+    const items = [];
+    for (const raw of lines) {
+      const line = raw.replace(/\t/g, '    ');
+      const m = line.match(MD_LIST_RE);
+      if (m) items.push({ indent: m[1].length, ordered: Boolean(m[3]), start: m[3], text: m[4] });
+      else if (items.length) items[items.length - 1].text += ' ' + line.trim(); // 折り返し行
+    }
+    const first = items[0];
+    const root = h(first && first.ordered ? 'ol' : 'ul', { class: 'md-list', start: first && first.ordered && first.start !== '1' ? first.start : null });
+    const stack = [{ indent: first ? first.indent : 0, list: root }];
+    for (const it of items) {
+      while (stack.length > 1 && it.indent < stack[stack.length - 1].indent) stack.pop();
+      let top = stack[stack.length - 1];
+      if (it.indent > top.indent && top.list.lastElementChild) {
+        const sub = h(it.ordered ? 'ol' : 'ul', { class: 'md-list' });
+        top.list.lastElementChild.append(sub);
+        stack.push((top = { indent: it.indent, list: sub }));
+      }
+      top.list.append(h('li', {}, mdInline(it.text)));
+    }
+    return root;
+  }
+
+  function mdTable(lines) {
+    const cells = (l) => l.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+    const [head, , ...rows] = lines;
+    return h('div', { class: 'md-table-wrap' }, h('table', { class: 'md-table' },
+      h('thead', {}, h('tr', {}, cells(head).map((c) => h('th', {}, mdInline(c))))),
+      h('tbody', {}, rows.map((r) => h('tr', {}, cells(r).map((c) => h('td', {}, mdInline(c))))))));
+  }
+
+  /** Markdown を DOM にする。先頭の frontmatter（--- ～ ---）は SKILL の情報として別に返す */
+  function renderMarkdown(src) {
+    let lines = (src || '').replace(/\r\n/g, '\n').split('\n');
+    const front = {};
+    if (lines[0] && lines[0].trim() === '---') {
+      const end = lines.findIndex((l, i) => i > 0 && l.trim() === '---');
+      if (end > 0) {
+        for (const l of lines.slice(1, end)) {
+          const m = l.match(/^([\w-]+)\s*:\s*(.*)$/);
+          if (m) front[m[1]] = m[2].replace(/^["']|["']$/g, '');
+        }
+        lines = lines.slice(end + 1);
+      }
+    }
+    const root = h('div', { class: 'md' });
+    let para = [];
+    const flush = () => {
+      if (!para.length) return;
+      root.append(h('p', {}, para.flatMap((l, i) => (i ? [h('br'), ...mdInline(l)] : mdInline(l)))));
+      para = [];
+    };
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const t = line.trim();
+      let m;
+      if (!t) { flush(); continue; }
+      if ((m = t.match(/^(`{3,}|~{3,})\s*(\S*)/))) {
+        flush();
+        const fence = m[1];
+        const code = [];
+        for (i++; i < lines.length && !lines[i].trim().startsWith(fence); i++) code.push(lines[i]);
+        root.append(h('pre', { class: 'md-code' }, h('code', {}, code.join('\n'))));
+        continue;
+      }
+      if ((m = t.match(/^(#{1,6})\s+(.*?)\s*#*$/))) {
+        flush();
+        root.append(h(`h${Math.min(m[1].length + 3, 6)}`, { class: `md-h md-h${m[1].length}` }, mdInline(m[2])));
+        continue;
+      }
+      if (/^(?:-{3,}|\*{3,}|_{3,})$/.test(t)) { flush(); root.append(h('hr')); continue; }
+      if (t.startsWith('>')) {
+        flush();
+        const quote = [];
+        for (; i < lines.length && lines[i].trim().startsWith('>'); i++) quote.push(lines[i].trim().replace(/^>\s?/, ''));
+        i--;
+        root.append(h('blockquote', {}, renderMarkdown(quote.join('\n')).el));
+        continue;
+      }
+      if (t.startsWith('|') && i + 1 < lines.length && /^\s*\|?[\s:|-]+\|[\s:|-]*$/.test(lines[i + 1])) {
+        flush();
+        const rows = [];
+        for (; i < lines.length && lines[i].trim().startsWith('|'); i++) rows.push(lines[i]);
+        i--;
+        root.append(mdTable(rows));
+        continue;
+      }
+      if (MD_LIST_RE.test(line)) {
+        flush();
+        const list = [];
+        for (; i < lines.length; i++) {
+          const l = lines[i];
+          if (MD_LIST_RE.test(l) || (l.trim() && /^\s+/.test(l) && list.length)) list.push(l);
+          else if (!l.trim() && i + 1 < lines.length && MD_LIST_RE.test(lines[i + 1]) && /^\s+/.test(lines[i + 1])) continue;
+          else break;
+        }
+        i--;
+        root.append(mdList(list));
+        continue;
+      }
+      para.push(t);
+    }
+    flush();
+    return { el: root, front };
+  }
+
+  /** 章の本文。format: "markdown" は Markdown として、それ以外は従来どおり箇条書きとして表示 */
+  function renderChapterBody(c) {
+    if (c.format !== 'markdown') {
+      const l = renderLearnings(c.content);
+      return { el: l.el, label: `${l.count} 件` };
+    }
+    const { el, front } = renderMarkdown(c.content);
+    const isSkill = Boolean(front.name);
+    const copy = h('button', { class: 'md-copy', type: 'button' }, isSkill ? '📋 SKILL.md をコピー' : '📋 原文をコピー');
+    copy.addEventListener('click', async () => {
+      const label = copy.textContent;
+      try {
+        await navigator.clipboard.writeText(c.content);
+        copy.textContent = '✓ コピーしました';
+      } catch {
+        copy.textContent = 'コピーできませんでした';
+      }
+      setTimeout(() => { copy.textContent = label; }, 1800);
+    });
+    const head = isSkill
+      ? h('div', { class: 'skill-head' },
+        h('div', {}, h('span', { class: 'skill-badge' }, '🛠 SKILL'), h('code', { class: 'skill-name' }, front.name), copy),
+        front.description ? h('p', { class: 'skill-desc' }, front.description) : null)
+      : h('div', { class: 'md-tools' }, copy);
+    return { el: h('div', { class: 'md-body' }, head, el), label: isSkill ? 'SKILL' : 'Markdown' };
+  }
+
   /** 読書メモ: 1冊 = 1カード、章は折りたたみで並べる */
   function renderBookCard(b) {
     const card = h('article', { class: 'card book' + (isRead(b.id) ? ' is-read' : ''), 'data-id': b.id });
@@ -731,11 +889,11 @@
       { label: '💭 この本について', cta: '💭 この本について考えを書く', placeholder: '本全体を通して考えたこと・どう活かすか' }));
 
     const chapters = b.chapters.map((c, idx) => {
-      const learnings = renderLearnings(c.content);
+      const learnings = renderChapterBody(c);
       const issueUrl = safeUrl(c.issue_url);
       return h('details', { class: 'chapter-item', open: b.chapters.length === 1 || idx === b.chapters.length - 1 },
         h('summary', {}, h('span', { class: 'chapter-title' }, c.chapter_title),
-          h('span', { class: 'chapter-meta' }, `${learnings.count} 件 ・ ${fmtDate(c.created_at)}`)),
+          h('span', { class: 'chapter-meta' }, `${learnings.label} ・ ${fmtDate(c.created_at)}`)),
         learnings.el,
         c.memo ? h('p', { class: 'note' }, h('span', { class: 'label' }, '📝 メモ'), c.memo) : null,
         thoughtBlock(`chapter:${c.id}`, { kind: 'chapter', title: `${b.book_title} / ${c.chapter_title}` },

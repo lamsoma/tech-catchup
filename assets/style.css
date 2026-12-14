@@ -207,6 +207,47 @@ ul.sub-list ul.sub-list ul.sub-list { list-style: square; }
 ol.sub-list { list-style: decimal; }
 .sub-list > li::marker { color: var(--muted); }
 
+/* Markdown の学び（SKILL.md など） */
+.md-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.skill-head {
+  padding: 10px 12px; border-radius: 8px; background: var(--accent-weak); border-left: 3px solid var(--accent);
+}
+.skill-head > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.skill-badge { font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: .04em; }
+.skill-name { font-size: 13px; padding: 1px 6px; border-radius: 5px; background: rgba(0, 0, 0, .25); }
+.skill-desc { margin: 6px 0 0; font-size: 13.5px; color: #cdd6e0; }
+.md-tools { display: flex; justify-content: flex-end; }
+.md-copy {
+  margin-left: auto; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); font-size: 12px; cursor: pointer;
+}
+.md-copy:hover { border-color: var(--accent); }
+.md { font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
+.md > :first-child { margin-top: 0; }
+.md > :last-child { margin-bottom: 0; }
+.md p { margin: 6px 0; }
+.md-h { margin: 16px 0 6px; line-height: 1.4; }
+.md-h1 { font-size: 16px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+.md-h2 { font-size: 15px; color: var(--accent); }
+.md-h3 { font-size: 14px; }
+.md-h4, .md-h5, .md-h6 { font-size: 13.5px; color: var(--muted); }
+.md-list { margin: 4px 0; padding-left: 1.4em; }
+.md-list li { margin: 2px 0; }
+.md-list .md-list { margin: 2px 0; border-left: 2px solid #34404f; padding-left: 1.25em; color: #cdd6e0; font-size: 13.5px; }
+.md-list li::marker { color: var(--muted); }
+.md code { font-size: 12.5px; padding: 1px 5px; border-radius: 5px; background: var(--surface-2); }
+.md-code {
+  margin: 8px 0; padding: 10px 12px; border-radius: 8px; background: #0b0f14; border: 1px solid var(--border);
+  overflow-x: auto; font-size: 12.5px; line-height: 1.55;
+}
+.md-code code { padding: 0; background: none; white-space: pre; }
+.md blockquote { margin: 8px 0; padding: 4px 12px; border-left: 3px solid var(--border); color: var(--muted); }
+.md hr { border: 0; border-top: 1px solid var(--border); margin: 12px 0; }
+.md-table-wrap { overflow-x: auto; margin: 8px 0; }
+.md-table { border-collapse: collapse; font-size: 13px; }
+.md-table th, .md-table td { border: 1px solid var(--border); padding: 4px 8px; text-align: left; }
+.md-table th { background: var(--surface-2); }
+
 /* 自分の考え */
 .thought { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .thought-text {

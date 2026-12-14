@@ -80,13 +80,21 @@ def pages_url() -> str:
 
 
 # ---------------------------------------------------------------- parsing helpers
+# Issue テンプレートの欄名。本文中の「## 見出し」（SKILL.md など）を欄の区切りと誤認しないよう、
+# フォーム形式の本文ではこれらの見出しだけで分割する
+FORM_LABELS = {"書籍名", "章タイトル", "学び", "自分の考え", "タグ", "メモ", "URL"}
+
+
 def parse_sections(body: str) -> dict[str, str]:
-    """Issue Forms の本文（### 見出し + 値）を {見出し: 値} に分解。見出しが無ければ空 dict。"""
+    """Issue Forms の本文（### 見出し + 値）を {見出し: 値} に分解。見出しが無ければ空 dict。
+    フォームの欄名の見出しがあれば、それ以外の見出しは欄の中身として扱う。"""
+    lines = body.splitlines()
+    heads = [re.match(r"^#{2,4}\s+(.+?)\s*$", l) for l in lines]
+    form = any(m and m.group(1) in FORM_LABELS for m in heads)
     sections: dict[str, str] = {}
     current, buf = None, []
-    for line in body.splitlines():
-        m = re.match(r"^#{2,4}\s+(.+?)\s*$", line)
-        if m:
+    for line, m in zip(lines, heads):
+        if m and (not form or (line.startswith("### ") and m.group(1) in FORM_LABELS)):
             if current is not None:
                 sections[current] = "\n".join(buf).strip()
             current, buf = m.group(1), []
@@ -110,6 +118,23 @@ def parse_tags(text: str) -> list[str]:
 
 
 ORDERED_RE = re.compile(r"^\s*\d+[.)．]\s")
+
+
+RICH_RE = re.compile(r"^(?:#{1,6}\s|```|~~~|\|.*\|\s*$|>\s?)")
+
+
+def is_rich_markdown(text: str) -> bool:
+    """見出し・コード・表・引用・frontmatter を含む（＝箇条書きだけではない）Markdown か。"""
+    lines = [l for l in (text or "").splitlines() if l.strip()]
+    if lines and lines[0].strip() == "---" and any(l.strip() == "---" for l in lines[1:]):
+        return True  # SKILL.md などの frontmatter
+    return any(RICH_RE.match(l.lstrip()) for l in lines)
+
+
+def normalize_markdown(text: str) -> str:
+    """Markdown を原文のまま保存する（行末の空白と、3 行以上続く空行だけ整える）。"""
+    lines = [l.rstrip() for l in (text or "").replace("\r\n", "\n").split("\n")]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
 
 def parse_learnings(text: str) -> list[str]:
@@ -309,16 +334,22 @@ def build_book(issue: dict) -> tuple[dict, list[str]]:
         book, chapter = split_book_title(raw_title)
     if not book:
         raise UserError("書籍名を読み取れませんでした。「書籍名」欄に入力してください。")
+    learnings_src = sections["学び"] if "学び" in sections else body
+    rich = is_rich_markdown(learnings_src)
     if "学び" in sections:
-        learnings = parse_learnings(sections["学び"])
-        tags = parse_tags(sections.get("タグ", "")) + [t for t in HASHTAG_RE.findall(sections["学び"])]
         memo = sections.get("メモ", "")
         thought = sections.get("自分の考え", "")
+        tags = parse_tags(sections.get("タグ", ""))
     else:
-        learnings = parse_learnings(body)
-        tags = HASHTAG_RE.findall(body)
         memo = thought = ""
-    if not learnings:
+        tags = []
+    if rich:
+        # 見出しや段落を含む Markdown（SKILL.md など）は原文のまま保存し、ダッシュボードで Markdown として表示する
+        content = normalize_markdown(learnings_src)
+    else:
+        content = "\n".join(parse_learnings(learnings_src))
+        tags += HASHTAG_RE.findall(learnings_src)
+    if not content:
         raise UserError("本文に学び（箇条書き）が見つかりませんでした。")
 
     # 章1件分。books.json へは apply_book で書籍単位にマージする
@@ -326,12 +357,14 @@ def build_book(issue: dict) -> tuple[dict, list[str]]:
         "id": make_id(f"book:{issue['number']}"),
         "book_title": book,
         "chapter_title": chapter,
-        "content": "\n".join(learnings),
+        "content": content,
         "tags": parse_tags("\n".join(tags)),
         "created_at": today(),
         "issue_number": issue["number"],
         "issue_url": issue.get("html_url", ""),
     }
+    if rich:
+        entry["format"] = "markdown"
     if memo:
         entry["memo"] = memo
     if thought:
@@ -414,8 +447,11 @@ def build_message(kind: str, entry: dict, warnings: list[str]) -> str:
         if entry["relevance"]:
             lines += [f"💡 {entry['relevance']}", ""]
     else:
-        n = sum(1 for l in entry["content"].splitlines() if not l.startswith(" "))
-        lines += [f"✅ **Reading Notes** に保存しました: 『{entry['book_title']}』 {entry['chapter_title']}（学び {n} 件）", ""]
+        if entry.get("format") == "markdown":
+            what = "Markdown"
+        else:
+            what = f"学び {sum(1 for l in entry['content'].splitlines() if not l.startswith(' '))} 件"
+        lines += [f"✅ **Reading Notes** に保存しました: 『{entry['book_title']}』 {entry['chapter_title']}（{what}）", ""]
     if entry.get("tags"):
         lines += ["🏷️ " + " ".join(f"`{t}`" for t in entry["tags"]), ""]
     for w in warnings:

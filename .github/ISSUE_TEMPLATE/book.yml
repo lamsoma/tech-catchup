@@ -23,7 +23,7 @@ body:
     id: learnings
     attributes:
       label: 学び
-      description: 箇条書きで1行1項目。インデント（スペース2〜4個）で入れ子にできます。`#タグ` を書くとタグとして扱います
+      description: 箇条書きで1行1項目。インデント（スペース2〜4個）で入れ子にできます。`#タグ` を書くとタグとして扱います。見出し（##）やコードを含む Markdown（SKILL.md など）はそのまま貼れば、Markdown として表示します（この場合のタグは「タグ」欄に）
       value: |
         -
     validations:
