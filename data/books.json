@@ -31,6 +31,15 @@
         "created_at": "2026-12-15",
         "issue_number": 10,
         "issue_url": "https://github.com/lamsoma/tech-catchup/issues/10"
+      },
+      {
+        "id": "1a76073cb113",
+        "chapter_title": "第6章: メッセージの日本語表現",
+        "content": "- 重要な3つの要件\n  - 具体的に表現する\n    - 物事の中身を表す\n    - 曖昧な言葉や表記方法に注意する\n  - 論理的な関係を正しく表現する\n    - MECEな関係を現す\n    - so what?/why so?の関係を表す\n  - 簡潔に表現する\n    - 文の作りをシンプルにする\n      - 主語・述語をはっきりさせて1文を短くする\n      - れる・られるを乱用しない\n    - 無駄な表現を削る",
+        "tags": [],
+        "created_at": "2026-12-15",
+        "issue_number": 11,
+        "issue_url": "https://github.com/lamsoma/tech-catchup/issues/11"
       }
     ]
   },
