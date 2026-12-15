@@ -1,5 +1,184 @@
 [
   {
+    "id": "1f0500997857",
+    "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+    "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+    "source": "GitHub",
+    "source_type": "news",
+    "published": "2026-12-16T01:00:00+09:00",
+    "fetched_at": "2026-12-16T01:30:05+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "コーディングエージェント実行時の電力消費を大幅削減する技術の検証記事です。\nCopilot FusionがTerminal-Bench 4.1にて約41%のエネルギー削減を達成しました。\n開発エージェント運用におけるインフラコストや環境負荷の低減手法を示しています。",
+    "impact": "大規模なコーディングエージェントを自社開発プロセスに組み込む際の、推論コスト削減および実行効率化の知見として活用できます。",
+    "tags": [
+      "CodingAgent",
+      "AISF",
+      "DevOps",
+      "Evaluation"
+    ]
+  },
+  {
+    "id": "4d495a6a6702",
+    "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+    "title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
+    "source": "NVIDIA",
+    "source_type": "news",
+    "published": "2026-12-16T01:00:00+09:00",
+    "fetched_at": "2026-12-16T01:30:05+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "AIエージェントの意思決定処理を高速・確実にする決定モデルの発表です。\nツール選択やアクション実行の安全評価、検索結果の妥当性判断を最適化します。\n自律型エージェントの処理速度と判断精度の向上を実現します。",
+    "impact": "複雑なエージェントシステム構築において、ツール呼び出しや安全制御の精度・速度を高める意思決定基盤として活用できます。",
+    "tags": [
+      "Agent",
+      "LLM",
+      "Tool"
+    ]
+  },
+  {
+    "id": "ee1370d1ff4b",
+    "url": "https://www.itmedia.co.jp/aiplus/article/2612/15/2000004049/",
+    "title": "「DeepSeek-V4.1-Flash」新バージョン登場 Huawei製GPUも併用し学習、「RSI」に向けた能力も向上",
+    "source": "ITmedia AI+",
+    "source_type": "news",
+    "published": "2026-12-15T17:04:30+09:00",
+    "fetched_at": "2026-12-16T01:30:05+09:00",
+    "category": "AI情勢・トレンド",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "商用利用可能な新モデル「DeepSeek-V4.1-Flash-1214」のオープンリリースです。\nHuawei製GPUを併用して学習され、MITライセンスで重みが公開されました。\nRSI（反復的自己改善）に向けた能力が改善されています。",
+    "impact": "MITライセンスによるオープンウェイトモデルとして、自社インフラや商用サービスへの組み込みの選択肢となります。",
+    "tags": [
+      "LLM",
+      "Research"
+    ]
+  },
+  {
+    "id": "21ccedb012f2",
+    "url": "https://qiita.com/nakanokensetsu/items/1e52d497e940db19014b",
+    "title": "Qwen4-35B-A3B の3値版 T-Qwen4 は12GBのGPU 1枚に載るのか、カードを読んで確かめた",
+    "source": "Qiita",
+    "source_type": "article",
+    "published": "2026-12-14T07:15:20+09:00",
+    "fetched_at": "2026-12-16T01:30:05+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "Qwen4-35B-A3Bの専門家重みを3値化したGGUF版「T-Qwen4-35B-A3B」の動作検証に関する記事である。\nTernaryNetが公開した3値化モデルと専用llama.cppフォークを用いて、GPU1枚での動作を確かめている。\n大規模なオープンウェイトモデルを小規模なVRAM環境に収めるための量子化・軽量化のトレンドを示す。",
+    "impact": "ハードウェア制約の厳しいオンプレミスやエッジ環境での大規模モデル導入において、3値量子化モデルの現実的な検証データとなる。",
+    "tags": [
+      "LocalLLM",
+      "Quantization"
+    ]
+  },
+  {
+    "id": "5da317d89883",
+    "url": "https://zenn.dev/dairab001/articles/sdd-harness-04-rule-not-wired",
+    "title": "AIへのルールは書けば効くのか。省くと決めたレビューが、1週間すべてのタスクで走っていた",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-14T00:43:25+09:00",
+    "fetched_at": "2026-12-16T01:30:05+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "小さなタスクのレビューを省くルールを台帳に書いたにもかかわらず、全タスクでレビューが走っていた実例を紹介する。\nルールが機能しなかった原因はAIの逸脱ではなく、ルールが適用される場所や仕組みと結びついていなかったことにある。\n「ルールとそれが効く場所をセットで記述し、機械的に照合する」という運用の重要性を解説している。",
+    "impact": "開発現場におけるAI向けのガイドラインやルールが形骸化する原因を突き、自動化された検証機構と紐付ける重要性を示す実践的な知見である。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "CodeReview",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "fb105121b5b3",
+    "url": "https://zenn.dev/petittomato/articles/ai-model-cost-performance-6",
+    "title": "開発に使うAIモデルのコストと性能の最適化に挑戦（6）：Jevは何を任せられるのか",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-14T00:26:08+09:00",
+    "fetched_at": "2026-12-16T01:30:05+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "低コストモデルを高コストモデルに近づけるための検証の一環として、判断に特化したモデル「Jev」の調査と活用検討を行った。\nJevは選んだラベルと確率を返す仕組みであり、手元のベンチマーク試験では大きな性能差は見られなかった。\nタスクに応じたモデル選択、思考プロセスの制御、完了・安全の確認、分類タスクへの応用可能性を整理している。",
+    "impact": "LLMのコスト削減と性能最適化を目指すアーキテクトやエンジニアにとって、特殊な特化型モデルの選定・評価の参考になる。",
+    "tags": [
+      "LocalLLM",
+      "LLM",
+      "Evaluation",
+      "Research"
+    ]
+  },
+  {
+    "id": "81a68e9e8b5e",
+    "url": "https://www.publickey1.jp/blog/26/grafana_labsaiai.html",
+    "title": "Grafana Labs、ローカルAIでインシデント調査支援など実現するオブザーバビリティに特化したオープンウェイトAIモデル公開",
+    "source": "Publickey",
+    "source_type": "news",
+    "published": "2026-12-14T00:08:28+09:00",
+    "fetched_at": "2026-12-16T01:30:05+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "Grafana Labsがオブザーバビリティに特化したオープンウェイトAIモデルを公開した。\nローカルAIを活用してインシデント調査の支援などの高度な監視業務を実現できる。\n監視・ログ解析分野への特化型ローカルモデルの導入という新しい選択肢を提供する。",
+    "impact": "インフラ監視やオブザーバビリティ領域において、プライバシーを保護しつつローカルLLMを活用したインシデント対応の自動化を検討できる。",
+    "tags": [
+      "LocalLLM",
+      "DevOps",
+      "Database"
+    ]
+  },
+  {
+    "id": "d57e4508a554",
+    "url": "https://zenn.dev/sinonomelab202/articles/e5ec46ef1b4938",
+    "title": "上位推論LLMは不完全情報ゲームの「壁」を越えられるか ── Gemini 4 三階層（3×3）実測とコンテキスト注入の逆説",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-13T17:41:38+09:00",
+    "fetched_at": "2026-12-16T01:30:05+09:00",
+    "category": "AI情勢・トレンド",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "上位の推論モデルが不完全情報ゲームにおける複雑な制約や思考のほころびをどこまで克服できるかを麻雀の局面で検証している。\n同系統モデルの軽量版から最上位版までを実測し、推論能力の損益分岐点やコンテキスト注入の効果を分析している。\nモデルの大規模化や高度な推論機能が実際の複雑なタスク遂行に与える限界と傾向を明らかにしている。",
+    "impact": "最新の推論特化型LLMの性能限界や、複雑なマルチステップタスクにおける挙動の傾向を評価する際の参考になる。",
+    "tags": [
+      "LLM",
+      "Research",
+      "Evaluation",
+      "Multimodal"
+    ]
+  },
+  {
+    "id": "cf4b5543d5dc",
+    "url": "https://arxiv.org/abs/2612.17115",
+    "title": "Does One Question Suffice? Single-Turn Clarification for Underspecified Code Generation",
+    "source": "arXiv",
+    "source_type": "paper",
+    "published": "2026-12-11T02:06:38+09:00",
+    "fetched_at": "2026-12-16T01:30:05+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "コード生成時の曖昧な指示を解消するため、単一ターンの質問やリードバック機能を持つシステムを評価した。\n関数シグネチャがある場合に修正指示とリードバックを組み合わせることで、既存手法より高いタスク成功率を達成した。\n曖昧な要件を含むバリデーションタスクで有効性を示し、ICSEのチャレンジで上位の成績を収めた。",
+    "impact": "AIによるコード生成や要件定義の自動化において、曖昧さを自律的に解消するプロセスの重要性と具体的な手法を示す。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Evaluation",
+      "Research"
+    ],
+    "authors": [
+      "Md Zahidul Haque",
+      "Saima Afrin",
+      "Antonio Mastropaolo"
+    ]
+  },
+  {
     "id": "d3065be39e15",
     "url": "https://kn.itmedia.co.jp/kn/article/2612/14/2000003958/",
     "title": "【12月第2週のAIニュース】Gemini agent法人展開など実務直結のAI更新まとめ",

@@ -1,35 +1,6 @@
 [
   {
     "item": {
-      "url": "https://arxiv.org/abs/2612.17115",
-      "title": "Does One Question Suffice? Single-Turn Clarification for Underspecified Code Generation",
-      "source": "arXiv",
-      "published": "2026-12-11T02:06:38+09:00",
-      "authors": [
-        "Md Zahidul Haque",
-        "Saima Afrin",
-        "Antonio Mastropaolo"
-      ],
-      "source_type": "paper",
-      "id": "cf4b5543d5dc"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 5,
-      "summary": "コード生成時の曖昧な指示を解消するため、単一ターンの質問やリードバック機能を持つシステムを評価した。\n関数シグネチャがある場合に修正指示とリードバックを組み合わせることで、既存手法より高いタスク成功率を達成した。\n曖昧な要件を含むバリデーションタスクで有効性を示し、ICSEのチャレンジで上位の成績を収めた。",
-      "impact": "AIによるコード生成や要件定義の自動化において、曖昧さを自律的に解消するプロセスの重要性と具体的な手法を示す。",
-      "tags": [
-        "AISF",
-        "CodingAgent",
-        "Evaluation",
-        "Research"
-      ]
-    },
-    "evaluated_at": "2026-12-13T07:45:30+09:00"
-  },
-  {
-    "item": {
       "url": "https://zenn.dev/ait/articles/claude-hook-audit-oss",
       "title": "Claude Codeが重いとき、どのフックが待たせているかを既にあるログから調べる",
       "source": "Zenn",
@@ -1574,29 +1545,6 @@
   },
   {
     "item": {
-      "url": "https://www.publickey1.jp/blog/26/grafana_labsaiai.html",
-      "title": "Grafana Labs、ローカルAIでインシデント調査支援など実現するオブザーバビリティに特化したオープンウェイトAIモデル公開",
-      "published": "2026-12-14T00:08:28+09:00",
-      "source": "Publickey",
-      "source_type": "news",
-      "id": "81a68e9e8b5e"
-    },
-    "triage": {
-      "category": "ローカルLLM",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "Grafana Labsがオブザーバビリティに特化したオープンウェイトAIモデルを公開した。\nローカルAIを活用してインシデント調査の支援などの高度な監視業務を実現できる。\n監視・ログ解析分野への特化型ローカルモデルの導入という新しい選択肢を提供する。",
-      "impact": "インフラ監視やオブザーバビリティ領域において、プライバシーを保護しつつローカルLLMを活用したインシデント対応の自動化を検討できる。",
-      "tags": [
-        "LocalLLM",
-        "DevOps",
-        "Database"
-      ]
-    },
-    "evaluated_at": "2026-12-14T07:51:20+09:00"
-  },
-  {
-    "item": {
       "url": "https://zenn.dev/mii_mii/articles/muse-ember-1-1-jissoku",
       "title": "Muse Ember 1.1 実測 — 最安モデルの推論の癖と仕掛け誤り検出 10/15（厳しく読むと 6/15）【Muse交換ノート】",
       "published": "2026-12-13T20:58:39+09:00",
@@ -1668,28 +1616,6 @@
   },
   {
     "item": {
-      "url": "https://qiita.com/nakanokensetsu/items/1e52d497e940db19014b",
-      "title": "Qwen4-35B-A3B の3値版 T-Qwen4 は12GBのGPU 1枚に載るのか、カードを読んで確かめた",
-      "published": "2026-12-14T07:15:20+09:00",
-      "source": "Qiita",
-      "source_type": "article",
-      "id": "21ccedb012f2"
-    },
-    "triage": {
-      "category": "ローカルLLM",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "Qwen4-35B-A3Bの専門家重みを3値化したGGUF版「T-Qwen4-35B-A3B」の動作検証に関する記事である。\nTernaryNetが公開した3値化モデルと専用llama.cppフォークを用いて、GPU1枚での動作を確かめている。\n大規模なオープンウェイトモデルを小規模なVRAM環境に収めるための量子化・軽量化のトレンドを示す。",
-      "impact": "ハードウェア制約の厳しいオンプレミスやエッジ環境での大規模モデル導入において、3値量子化モデルの現実的な検証データとなる。",
-      "tags": [
-        "LocalLLM",
-        "Quantization"
-      ]
-    },
-    "evaluated_at": "2026-12-14T07:51:20+09:00"
-  },
-  {
-    "item": {
       "url": "https://zenn.dev/kojiumeda/articles/local-llm-mac-tier1",
       "title": "16GBのMacBook AirでローカルLLMを品質ゲートにかけたら、1件88秒が2秒になった",
       "published": "2026-12-13T13:38:38+09:00",
@@ -1706,30 +1632,6 @@
       "tags": [
         "LocalLLM",
         "Security",
-        "Productivity"
-      ]
-    },
-    "evaluated_at": "2026-12-14T07:51:20+09:00"
-  },
-  {
-    "item": {
-      "url": "https://zenn.dev/dairab001/articles/sdd-harness-04-rule-not-wired",
-      "title": "AIへのルールは書けば効くのか。省くと決めたレビューが、1週間すべてのタスクで走っていた",
-      "published": "2026-12-14T00:43:25+09:00",
-      "source": "Zenn",
-      "source_type": "article",
-      "id": "5da317d89883"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "小さなタスクのレビューを省くルールを台帳に書いたにもかかわらず、全タスクでレビューが走っていた実例を紹介する。\nルールが機能しなかった原因はAIの逸脱ではなく、ルールが適用される場所や仕組みと結びついていなかったことにある。\n「ルールとそれが効く場所をセットで記述し、機械的に照合する」という運用の重要性を解説している。",
-      "impact": "開発現場におけるAI向けのガイドラインやルールが形骸化する原因を突き、自動化された検証機構と紐付ける重要性を示す実践的な知見である。",
-      "tags": [
-        "AISF",
-        "CodingAgent",
-        "CodeReview",
         "Productivity"
       ]
     },
@@ -1785,30 +1687,6 @@
   },
   {
     "item": {
-      "url": "https://zenn.dev/petittomato/articles/ai-model-cost-performance-6",
-      "title": "開発に使うAIモデルのコストと性能の最適化に挑戦（6）：Jevは何を任せられるのか",
-      "published": "2026-12-14T00:26:08+09:00",
-      "source": "Zenn",
-      "source_type": "article",
-      "id": "fb105121b5b3"
-    },
-    "triage": {
-      "category": "ローカルLLM",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "低コストモデルを高コストモデルに近づけるための検証の一環として、判断に特化したモデル「Jev」の調査と活用検討を行った。\nJevは選んだラベルと確率を返す仕組みであり、手元のベンチマーク試験では大きな性能差は見られなかった。\nタスクに応じたモデル選択、思考プロセスの制御、完了・安全の確認、分類タスクへの応用可能性を整理している。",
-      "impact": "LLMのコスト削減と性能最適化を目指すアーキテクトやエンジニアにとって、特殊な特化型モデルの選定・評価の参考になる。",
-      "tags": [
-        "LocalLLM",
-        "LLM",
-        "Evaluation",
-        "Research"
-      ]
-    },
-    "evaluated_at": "2026-12-14T07:51:20+09:00"
-  },
-  {
-    "item": {
       "url": "https://zenn.dev/7thcode/articles/0484db93a728bb",
       "title": "実験だったLLMルーターを、毎日使うアプリにした（4）—— 判定役は、大きさより性格で選ぶ",
       "published": "2026-12-13T09:09:32+09:00",
@@ -1827,30 +1705,6 @@
         "Quantization",
         "LLM",
         "Evaluation"
-      ]
-    },
-    "evaluated_at": "2026-12-14T07:51:20+09:00"
-  },
-  {
-    "item": {
-      "url": "https://zenn.dev/sinonomelab202/articles/e5ec46ef1b4938",
-      "title": "上位推論LLMは不完全情報ゲームの「壁」を越えられるか ── Gemini 4 三階層（3×3）実測とコンテキスト注入の逆説",
-      "published": "2026-12-13T17:41:38+09:00",
-      "source": "Zenn",
-      "source_type": "article",
-      "id": "d57e4508a554"
-    },
-    "triage": {
-      "category": "AI情勢・トレンド",
-      "priority_flag": "NORMAL",
-      "relevance_score": 4,
-      "summary": "上位の推論モデルが不完全情報ゲームにおける複雑な制約や思考のほころびをどこまで克服できるかを麻雀の局面で検証している。\n同系統モデルの軽量版から最上位版までを実測し、推論能力の損益分岐点やコンテキスト注入の効果を分析している。\nモデルの大規模化や高度な推論機能が実際の複雑なタスク遂行に与える限界と傾向を明らかにしている。",
-      "impact": "最新の推論特化型LLMの性能限界や、複雑なマルチステップタスクにおける挙動の傾向を評価する際の参考になる。",
-      "tags": [
-        "LLM",
-        "Research",
-        "Evaluation",
-        "Multimodal"
       ]
     },
     "evaluated_at": "2026-12-14T07:51:20+09:00"
