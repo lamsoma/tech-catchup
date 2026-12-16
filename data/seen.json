@@ -534,5 +534,237 @@
   {
     "url": "https://zenn.dev/grrgp228/articles/c958745281e4da",
     "seen_at": "2026-12-16T01:30:05+09:00"
+  },
+  {
+    "url": "https://zenn.dev/ait/articles/claude-hook-audit-oss",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/mochiai/articles/ai-verification-design",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/mamezou/articles/mac-studio-llm-server",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.16478",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.14970",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.17319",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/yx/articles/f02c70dce0112f",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.17347",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.16905",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.16742",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.17336",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.17333",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.17324",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/rurusasu/articles/strata-qwen4-35b-a3b-mac",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.14519",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/sosakubito/articles/af3c3cf07e0e7f",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.17287",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/qbu/articles/dual-socket-memory-bandwidth",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.16953",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.16094",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/tatsumu/articles/5be31bfe1610df",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.15434",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/mikan_919/articles/hypharness-retrospective",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.14832",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/rurusasu/articles/strata-inkling-2-mini-iq3-s-mac",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.14811",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.14807",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/shige888/articles/local-llm-tsumazuki-20261211",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.14747",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/news/article/2612/12/2000003979/",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/kakogenzai/articles/336990e9d8c031",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://ollama.com/blog/open-models-long-horizon-agents",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-jamf-built-an-agentic-ai-assistant-with-amazon-bedrock-agentcore/",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix/",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/iroha1203/articles/6e545459a4aeef",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/ebizuka/articles/6e029d0ba72bb2",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://ollama.com/blog/speech-models",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-conversational-voice-agents-on-webrtc-with-amazon-ivs/",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/11/news039.html",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://www.publickey1.jp/blog/26/openai_dotssalesforcechatgptforce.html",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/bicerin_lab/articles/orca-coordinator-and-workers",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/usia2525/articles/9c6e8b2d940593",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://qiita.com/satoshiota-schoo/items/355e10b968be44d4f0a0",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://ollama.com/blog/clef",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-databox-built-personalization-into-genie-with-amazon-bedrock-agentcore-memory/",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/zirin/articles/dcc834ab1f4657",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/bicerin_lab/articles/ai-says-not-found-hook",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/microsoft/articles/261212-lean-at-zennfess",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/chaoslabwork/articles/even-g2-antigravity-custom-agent-hub-widget",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/hama_jp/articles/6dbc3abe78d2c0",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/news/article/2612/11/2000003953/",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/saetag/articles/day21-act1-review",
+    "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
+    "seen_at": "2026-12-16T18:33:06+09:00"
   }
 ]
