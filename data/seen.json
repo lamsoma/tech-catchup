@@ -766,5 +766,265 @@
   {
     "url": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code/",
     "seen_at": "2026-12-16T18:33:06+09:00"
+  },
+  {
+    "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+    "seen_at": "2026-12-17T10:49:01+09:00"
+  },
+  {
+    "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+    "seen_at": "2026-12-17T10:49:01+09:00"
+  },
+  {
+    "url": "https://zenn.dev/rhirahira/articles/kiro-ide-daily-automation",
+    "seen_at": "2026-12-17T10:49:01+09:00"
+  },
+  {
+    "url": "https://zenn.dev/colorfulwave/articles/3f43d7b748d89d",
+    "seen_at": "2026-12-17T10:49:01+09:00"
+  },
+  {
+    "url": "https://zenn.dev/mii_mii/articles/muse-ember-1-1-jissoku",
+    "seen_at": "2026-12-17T10:49:01+09:00"
+  },
+  {
+    "url": "https://www.publickey1.jp/blog/26/aws_ai_factoriesclaudeopenai_chatgpt.html",
+    "seen_at": "2026-12-17T10:49:01+09:00"
+  },
+  {
+    "url": "https://zenn.dev/syzygy/articles/58ecb0e42463ca",
+    "seen_at": "2026-12-17T10:49:01+09:00"
+  },
+  {
+    "url": "https://zenn.dev/kojiumeda/articles/local-llm-mac-tier1",
+    "seen_at": "2026-12-17T10:49:01+09:00"
+  },
+  {
+    "url": "https://zenn.dev/kekkai3an/articles/f67cea27eb07cb",
+    "seen_at": "2026-12-17T10:49:01+09:00"
+  },
+  {
+    "url": "https://zenn.dev/michishita_tkyk/articles/c590785f71cf07",
+    "seen_at": "2026-12-17T10:49:01+09:00"
+  },
+  {
+    "url": "https://zenn.dev/7thcode/articles/0484db93a728bb",
+    "seen_at": "2026-12-17T10:49:01+09:00"
+  },
+  {
+    "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://developer.nvidia.com/blog/streaming-market-data-at-scale-with-nvidia-holoscan-finance/",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/news/article/2612/17/2000004107/",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://www.publickey1.jp/blog/26/githubpull_request_artifacts.html",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://qiita.com/hiyoko1729/items/24374deabf9a8bc88b43",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/16/datasette-enrichments/",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://huggingface.co/blog/tokenizers-v1-release",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://www.publickey1.jp/blog/26/hashicorphcp_terraform.html",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://zenn.dev/terass_dev/articles/1fb8856b700d52",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://zenn.dev/apollox_ai/articles/79968e115dff66",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://qiita.com/quotidia/items/61becf693a24312ab114",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/16/xkcd-3338-internet-friends/",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.24854",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.23878",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://openai.com/index/dynamic-weird-machine-programming",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://developer.nvidia.com/blog/build-your-next-ai-project-using-open-models-on-nvidia-jetson/",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://monoist.itmedia.co.jp/mn/articles/2612/17/news039.html",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://www.publickey1.jp/blog/26/202964000itr.html",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://zenn.dev/laiken/articles/20261217-learning-watch",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://zenn.dev/liatris/articles/20261217-routine-miss-week-count",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://zenn.dev/jiraiyablog/articles/ollama-gpu-cpu-fallback",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/16/sighting-420517649/",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://openai.com/index/the-judgement-bubble",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://developer.nvidia.com/blog/whats-new-for-game-developers-directx-shader-model-6-10-and-rtx-mega-geometry/",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://huggingface.co/blog/ibm-research/rad-tfm",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/aiplus/article/2612/17/2000003930/",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://www.publickey1.jp/blog/26/awsazuregoogle_cloudnato.html",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://zenn.dev/fuetas/articles/c9c997690f2f61",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://qiita.com/fuetas/items/f47c7507066d4d6fd813",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/16/datasette/",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://developer.nvidia.com/blog/nvidia-tensorrt-llm-delivers-fastest-mlperf-v6-1-rl-training-on-nvidia-vera-rubin/",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://huggingface.co/blog/diffusersjs",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/17/news024.html",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://www.publickey1.jp/blog/26/webweb_install_apichromeedge.html",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://zenn.dev/aniri/articles/62e9a26cfe7ee5",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://zenn.dev/imudak/articles/muse-wolf-dispatcher",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://zenn.dev/headwaters/articles/42943fd72a2fd6",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://openai.com/index/norad-tracks-santa-2026",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://huggingface.co/blog/phonon-small",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/business/articles/2612/17/news044.html",
+    "seen_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "url": "https://zenn.dev/marunage_kacho/articles/ai-trial-unicode-escape",
+    "seen_at": "2026-12-17T10:56:42+09:00"
   }
 ]

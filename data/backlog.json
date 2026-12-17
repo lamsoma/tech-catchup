@@ -1,264 +1,427 @@
 [
   {
     "item": {
-      "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
-      "title": "Finding faster quantum algorithms with agents and formal verification",
-      "published": "2026-11-24T01:59:40+09:00",
-      "source": "Google DeepMind",
+      "url": "https://arxiv.org/abs/2612.24976",
+      "title": "Beyond Stateless Composition: Disentangling Interface Compliance and Stateful Transfer in Cyclic Control Code Generation",
+      "published": "2026-12-16T02:48:49+09:00",
+      "authors": [
+        "Wei Zhang",
+        "Jian Yang",
+        "Mu Li",
+        "Yuanbo Wang",
+        "Aishan Liu"
+      ],
+      "source": "arXiv",
+      "source_type": "paper",
+      "id": "e0cf39a38325"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "プログラマブルロジックコントローラの状態制御コード生成における、インターフェース適合性と状態管理の評価を行った。\n単純なシンボル一致による評価では背後にある状態維持のバグが隠蔽されるという測定上の課題を指摘している。\n実行報酬ポリシー最適化などによるポストトレーニングの性能評価において、状態の復元タスクにおける限界を明らかにしている。",
+      "impact": "AIによるコード生成の評価手法における落とし穴と、複雑な状態管理を含むシステム開発への適用上の注意点を深く理解できる。",
+      "tags": [
+        "AISF",
+        "Evaluation",
+        "Research",
+        "CodingAgent"
+      ]
+    },
+    "evaluated_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.24159",
+      "title": "The Compression Tax: An Audit of How Post-Training Quantization Redistributes Safety and Fairness Failures in Open Language Models",
+      "published": "2026-12-15T19:16:46+09:00",
+      "authors": [
+        "Amit Sagtani",
+        "Saloni Garg"
+      ],
+      "source": "arXiv",
+      "source_type": "paper",
+      "id": "b2c56efb98cc"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "オープン言語モデルのポストトレーニング量子化が安全性や公平性の低下に与える影響についての監査結果を報告している。\n複数のオープンモデルを対象にINT8やNF4での性能変化を検証し、量子化による劣化や影響がモデルファミリーごとに異なることを示した。\nモデルカードにおいて量子化による安全性・公平性のデルタ（変化量）を開示することを提案している。",
+      "impact": "オープンウェイトモデルを量子化して実運用する際に見落とされがちな安全性・公平性のリスクを把握し、評価基準に組み込める。",
+      "tags": [
+        "LocalLLM",
+        "Quantization",
+        "Evaluation",
+        "Security"
+      ]
+    },
+    "evaluated_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "item": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/",
+      "title": "How Sevii builds autonomous cyber defense agents with Amazon Bedrock",
+      "published": "2026-12-17T04:53:32+09:00",
+      "source": "AWS",
       "source_type": "news",
-      "id": "9dddeb89e408"
+      "id": "fc0e13b53d70"
     },
     "triage": {
       "category": "エージェント・開発",
       "priority_flag": "NORMAL",
       "relevance_score": 4,
-      "summary": "Google DeepMindが、エージェントチームと形式検証を組み合わせて量子アルゴリズムを改善する手法を発表した。\n融合研究や化学分野に向けた量子アルゴリズムの探索において、エージェントによる自動化と形式検証による正確性担保を行っている。\n高度な科学計算や最適化問題の領域における、AIエージェントの高度な応用事例として活用できる。",
-      "impact": "高度な科学・化学計算領域におけるAIエージェントの応用可能性を示すものであり、専門性の高いドメインでのエージェント活用設計の参考になる。",
+      "summary": "Sevii社がAmazon Bedrockを活用し、脅威の検知と修復を自律的に行うサイバー防衛プラットフォームを構築した。\nAWS上のアーキテクチャや顧客デプロイの事例、自律型修復を評価する際のセキュリティ統制について解説している。\nセキュリティ分野における自律型AIエージェントの実務適用や、具体的なクラウドアーキテクチャの参考になる。",
+      "impact": "セキュリティ運用へのAIエージェント導入や、Bedrockを用いた実用的な自律型システムの設計手法を検討する際に役立つ。",
       "tags": [
         "Agent",
-        "Research",
-        "AI",
-        "Tool"
+        "AWS",
+        "Security",
+        "Architecture"
       ]
     },
-    "evaluated_at": "2026-12-14T07:51:20+09:00"
+    "evaluated_at": "2026-12-17T10:56:42+09:00"
   },
   {
     "item": {
-      "url": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
-      "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
-      "published": "2026-12-01T02:30:00+09:00",
-      "source": "GitHub",
+      "url": "https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/",
+      "title": "Making Agentic Artifact Distribution More Secure with Verifiable, OCI-Packaged Skills",
+      "published": "2026-12-17T02:00:00+09:00",
+      "source": "NVIDIA",
       "source_type": "news",
-      "id": "626298eceea6"
+      "id": "88c9c7adfbe4"
     },
     "triage": {
       "category": "AISF・ガバナンス",
       "priority_flag": "MUST_WATCH",
       "relevance_score": 4,
-      "summary": "GitHub Copilotのコードレビュー機能における、複数エージェントを組み合わせた仕組みが解説されている。\n独立した複数のAIレビュアーを組み合わせることで、ノイズを抑えつつより多くのバグを発見できるアプローチをとっている。\nAI生成コードの品質向上やレビュープロセスの自動化・高度化の実装知見として参考になる。",
-      "impact": "開発現場におけるAIコードレビューの精度向上や、マルチエージェントを活用した品質保証プロセスの設計に直接的な示唆を与える。",
-      "tags": [
-        "Agent",
-        "CodeReview",
-        "AISF",
-        "Testing"
-      ]
-    },
-    "evaluated_at": "2026-12-14T07:51:20+09:00"
-  },
-  {
-    "item": {
-      "url": "https://zenn.dev/rhirahira/articles/kiro-ide-daily-automation",
-      "title": "Kiro IDEで日常業務をAI自動化する3つのポイント(フック・ステアリング・スペック)",
-      "published": "2026-12-13T20:33:53+09:00",
-      "source": "Zenn",
-      "source_type": "article",
-      "id": "0316e4ccc8dc"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "AWSのAI IDE「Kiro」を活用して日常業務を自動化する3つの仕組み（フック・ステアリング・スペック）が紹介されている。\n公式ドキュメントやCLIの挙動に基づき、開発プロセスの自動化や指示統制の具体的な設定手順がまとめられている。\nAI駆動開発における開発プロセスの仕組み化や生産性評価の実務的なアプローチとして活用できる。",
-      "impact": "AI IDEを活用した開発プロセスの自動化手法や、エンジニアリング組織へのAI導入時の具体的な運用ノウハウを提供する。",
+      "summary": "コーディングエージェントに導入するスキルやプラグインの検証と安全な配布に関する課題を取り上げている。\n実行スクリプトを含むエージェント用スキルを、チームが安全に承認・管理するためのOCIパッケージ化の仕組みを解説する。\nAIコーディング支援ツールの拡張機能を実務で安全に運用するためのセキュリティガバナンス向上に寄与する。",
+      "impact": "コーディングエージェントを安全に組織導入する際、外部スキルやプラグインの検証プロセスおよび統制設計の参考になる。",
       "tags": [
         "AISF",
         "CodingAgent",
-        "Productivity",
-        "Tool"
-      ]
-    },
-    "evaluated_at": "2026-12-14T07:51:20+09:00"
-  },
-  {
-    "item": {
-      "url": "https://zenn.dev/colorfulwave/articles/3f43d7b748d89d",
-      "title": "サーバー代・警告ゼロでローカルAIアプリをMicrosoft Storeに公開した設計記録",
-      "published": "2026-12-13T21:34:25+09:00",
-      "source": "Zenn",
-      "source_type": "article",
-      "id": "2e039e2c8041"
-    },
-    "triage": {
-      "category": "ローカルLLM",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "完全オフラインで動作するWindows向けAIアプリを個人開発し、Microsoft Storeで公開した設計記録である。\n音声認識、話者分離、ローカルLLM（Gemma 4）、OCR、RAGなどの多様なコンポーネントをオンデバイスで統合している。\nサーバーコストや警告をゼロに抑えたローカルAIアプリのアーキテクチャ設計や実装上の知見が共有されている。",
-      "impact": "オンデバイスでのLLMおよび関連AIモジュールの統合・実装における具体的なアーキテクチャ設計と実用化の知見が得られる。",
-      "tags": [
-        "LocalLLM",
-        "RAG",
-        "Architecture",
-        "Python"
-      ]
-    },
-    "evaluated_at": "2026-12-14T07:51:20+09:00"
-  },
-  {
-    "item": {
-      "url": "https://zenn.dev/mii_mii/articles/muse-ember-1-1-jissoku",
-      "title": "Muse Ember 1.1 実測 — 最安モデルの推論の癖と仕掛け誤り検出 10/15（厳しく読むと 6/15）【Muse交換ノート】",
-      "published": "2026-12-13T20:58:39+09:00",
-      "source": "Zenn",
-      "source_type": "article",
-      "id": "13496a715de1"
-    },
-    "triage": {
-      "category": "ローカルLLM",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "MetaのMuseファミリーで最も安価なモデルであるEmber 1.1の実測評価が行われた。\n指定なしでは推論が上限に達して本文が空になる癖があり、reasoning.effortの調整が必要である。\n仕掛け誤りの検出精度は高く、安価な下働きとしての実用的な使いどころが示されている。",
-      "impact": "安価な小型モデルの推論挙動の癖やコストパフォーマンスを考慮したタスクアサインの設計に役立つ。",
-      "tags": [
-        "LocalLLM",
-        "LLM",
-        "Evaluation"
-      ]
-    },
-    "evaluated_at": "2026-12-14T07:51:20+09:00"
-  },
-  {
-    "item": {
-      "url": "https://www.publickey1.jp/blog/26/aws_ai_factoriesclaudeopenai_chatgpt.html",
-      "title": "「AWS AI Factories」、顧客のデータセンターでClaudeやOpenAI ChatGPTを提供へ",
-      "published": "2026-12-04T00:29:28+09:00",
-      "source": "Publickey",
-      "source_type": "news",
-      "id": "aee3dc674d39"
-    },
-    "triage": {
-      "category": "AI情勢・トレンド",
-      "priority_flag": "NORMAL",
-      "relevance_score": 4,
-      "summary": "AWSが顧客のデータセンターにAI基盤を構築する「AWS AI Factories」の新サービスを発表した。\nAnthropicやOpenAIが提供する最先端AIモデルをオンプレミス環境で利用可能にする取り組みである。\nセキュリティやデータ主権の要件を持つ企業が、セキュアな環境で主要な商用LLMを活用する選択肢を広げる。",
-      "impact": "企業のデータガバナンス要件を満たしながら商用最先端LLMを導入するアーキテクチャ設計において、有力な選択肢を提供する。",
-      "tags": [
-        "AWS",
-        "Cloud",
-        "Architecture",
-        "Security"
-      ]
-    },
-    "evaluated_at": "2026-12-14T07:51:20+09:00"
-  },
-  {
-    "item": {
-      "url": "https://zenn.dev/syzygy/articles/58ecb0e42463ca",
-      "title": "16GB VRAMでQwen4-35B-A3Bを128K・190 tok/sまで最適化・LoRA強化し、HolyFox日本語ベンチで検証",
-      "published": "2026-12-13T17:26:42+09:00",
-      "source": "Zenn",
-      "source_type": "article",
-      "id": "7c574254bbbd"
-    },
-    "triage": {
-      "category": "ローカルLLM",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "16GB VRAM環境でQwen4-35B-A3Bを128Kコンテキストのまま高速かつ自然な日本語で動作させる検証を行った。\nStrata推論エンジンでの最適化、LoRA合成、56層Loop推論の動的切替により、コード生成で180 tok/s超を達成した。\nHolyFox日本語ベンチマークを用いて品質を検証し、リソース制限下での実用的なチューニング手法を提示している。",
-      "impact": "ローカル環境における大規模モデルの高速推論と高精度な日本語処理の両立可能性を示し、オンデバイス開発の選択肢を広げる。",
-      "tags": [
-        "LocalLLM",
-        "Quantization",
-        "PostTraining",
-        "Python"
-      ]
-    },
-    "evaluated_at": "2026-12-14T07:51:20+09:00"
-  },
-  {
-    "item": {
-      "url": "https://zenn.dev/kojiumeda/articles/local-llm-mac-tier1",
-      "title": "16GBのMacBook AirでローカルLLMを品質ゲートにかけたら、1件88秒が2秒になった",
-      "published": "2026-12-13T13:38:38+09:00",
-      "source": "Zenn",
-      "source_type": "article",
-      "id": "6b1a0fe06b13"
-    },
-    "triage": {
-      "category": "ローカルLLM",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "16GBのMacBook AirでローカルLLMを品質ゲートとして運用し、処理時間を大幅に短縮した事例である。\n機密情報の関係でクラウドAPIを利用できない顧客要件や、短い入力文に対するオンプレミス適用の課題を検証した。\nローカルLLMへの切り替えにより、セキュリティ要件を満たしつつ応答速度やコスト面のメリットを得る手法を示している。",
-      "impact": "厳格なセキュリティ要件を持つ業務システムにおいて、オンプレミス・ローカルLLMを実用的な品質ゲートとして導入する判断材料になる。",
-      "tags": [
-        "LocalLLM",
         "Security",
+        "DevOps"
+      ]
+    },
+    "evaluated_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/zozotech/articles/aeb3beabcc3697",
+      "title": "ハーネスにトークンを投資する — チーム開発で考えていること",
+      "published": "2026-12-17T07:00:05+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "fbd649993aa1"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "ZOZOのバックエンドエンジニアによる、チーム開発におけるAIエージェントとハーネスへの投資についての知見。\nAIエージェントの利用効率やトークン消費を見据えつつ、開発プロセスの品質を担保する仕組みについて考察している。\n開発組織へのAI導入において、単なるツール利用を超えて検証ハーネスや自動化基盤に投資する重要性を示唆する。",
+      "impact": "チーム開発へAIエージェントを本格導入し、生産性と品質を両立させるための組織的なアプローチやハーネス設計の参考になる。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Testing",
         "Productivity"
       ]
     },
-    "evaluated_at": "2026-12-14T07:51:20+09:00"
+    "evaluated_at": "2026-12-17T10:56:42+09:00"
   },
   {
     "item": {
-      "url": "https://zenn.dev/kekkai3an/articles/f67cea27eb07cb",
-      "title": "なぜハイブリッドLLMは「単なる使い分け」で破綻するのか：データ境界と推論コストを固定する「三層分離プロトコル」の設計図",
-      "published": "2026-12-13T11:16:27+09:00",
+      "url": "https://zenn.dev/amanoese/articles/gemma4-ltx-3080ti-local",
+      "title": "RTX 3080 Ti(VRAM 12GB)でもきれいな動画は生成できる？ Gemma 4とLTX-2.5を動かしてみた",
+      "published": "2026-12-16T23:18:49+09:00",
       "source": "Zenn",
       "source_type": "article",
-      "id": "e82d5bf23d7e"
+      "id": "45e08fdbad3e"
     },
     "triage": {
       "category": "ローカルLLM",
       "priority_flag": "MUST_WATCH",
       "relevance_score": 4,
-      "summary": "ローカルLLMとクラウドLLMを組み合わせるハイブリッド構成は、設計が不十分だと保守性が低下し破綻しやすい。\nモデルごとのプロンプト調整に追われ、データ処理の境界線が曖昧になってクラウド一辺倒に逆戻りする現場が多い。\nデータ境界と推論コストを固定するための「三層分離プロトコル」の設計アプローチについて論じている。",
-      "impact": "機密データと高度処理を混在させるアーキテクチャ設計において、実務上の手戻りを防ぐための有用な指針となる。",
+      "summary": "VRAM 12GBのコンシューマー向けGPU環境で、動画生成モデルLTX-2.5とテキストエンコーダーのGemma 4を動作させた。\n写真1枚から長時間動画を生成する際の処理時間や電気代などの実測値を公開している。\nローカル環境におけるオープンウェイトモデルの組み合わせ運用や、ハードウェア要件の現実的な検証データとなる。",
+      "impact": "ローカル環境での画像・動画生成AIの動作検証や、限られたハードウェアリソースでの推論コストを見積もる際に役立つ。",
       "tags": [
         "LocalLLM",
-        "Architecture",
-        "Security",
-        "Cloud"
+        "Multimodal",
+        "Quantization",
+        "Research"
       ]
     },
-    "evaluated_at": "2026-12-14T07:51:20+09:00"
+    "evaluated_at": "2026-12-17T10:56:42+09:00"
   },
   {
     "item": {
-      "url": "https://zenn.dev/michishita_tkyk/articles/c590785f71cf07",
-      "title": "個人情報を伏せてクラウドAIに送ったら、名簿と照らして当てられた ― 手元の4Bでどこまで守れるか",
-      "published": "2026-12-13T18:28:13+09:00",
-      "source": "Zenn",
+      "url": "https://aws.amazon.com/blogs/machine-learning/trust-in-depth-at-work-let-agents-do-more-on-your-terms/",
+      "title": "Trust in Depth at work: Let agents do more, on your terms",
+      "published": "2026-12-17T01:43:51+09:00",
+      "source": "AWS",
+      "source_type": "news",
+      "id": "331406e07c9d"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "AIエージェントに企業側の代理として安全に業務を委任するためのAWSの仕組みを紹介している。\n航空会社の再予約ルールを例に、AWS GreenlightやIAM for agentsなどの活用法を解説している。\nエージェントの権限管理や取り消しが困難な業務を安全に自動化するための実践的なアプローチを示す。",
+      "impact": "業務向けAIエージェントの設計・実装において、セキュリティやアクセス制御をどのように担保するかというアーキテクチャ上の重要な指針となります。",
+      "tags": [
+        "Agent",
+        "AWS",
+        "Security",
+        "Architecture"
+      ]
+    },
+    "evaluated_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "item": {
+      "url": "https://qiita.com/yuji_hashimoto/items/4cd2b338f3edbe357108",
+      "title": "ローカルLLMのコード生成ベンチマーク結果",
+      "published": "2026-12-17T10:04:53+09:00",
+      "source": "Qiita",
       "source_type": "article",
-      "id": "4737d448e02c"
+      "id": "284ec77ed297"
     },
     "triage": {
       "category": "ローカルLLM",
       "priority_flag": "MUST_WATCH",
       "relevance_score": 4,
-      "summary": "社内の相談メモをクラウドAIに送る際、手元で個人情報を伏せ字にしてから送信する手法の有効性を検証している。\n名前を消しても文脈から本人を特定できてしまうリスクがあり、感覚に頼らず検証を行った結果を報告する。\n手元の小型言語モデル（4Bクラス）を活用してプライバシーを守る境界線の引き方について考察している。",
-      "impact": "生成AIの業務利用におけるプライバシーリスクや、ローカルLLMを用いた匿名化・データ保護の実務的なアプローチ検討に役立つ。",
+      "summary": "L40S GPU上にデプロイした各種ローカルLLMのコード生成性能を比較評価したベンチマーク結果である。\nLiveCodeBenchやLeetCode、AtCoder等の競技プログラミング問題を用いて多角的に測定した。\nオンプレミス環境における主要モデルのコード生成能力の差異を定量的に確認できる内容となっている。",
+      "impact": "オンプレミスやローカル環境で自社用コーディング支援AIモデルを選定・導入する際の性能比較データとして活用できます。",
       "tags": [
         "LocalLLM",
-        "Security",
-        "Privacy",
-        "LLM"
+        "CodingAgent",
+        "Evaluation"
       ]
     },
-    "evaluated_at": "2026-12-14T07:51:20+09:00"
+    "evaluated_at": "2026-12-17T10:56:42+09:00"
   },
   {
     "item": {
-      "url": "https://zenn.dev/7thcode/articles/0484db93a728bb",
-      "title": "実験だったLLMルーターを、毎日使うアプリにした（4）—— 判定役は、大きさより性格で選ぶ",
-      "published": "2026-12-13T09:09:32+09:00",
-      "source": "Zenn",
-      "source_type": "article",
-      "id": "831b850a5ab3"
+      "url": "https://arxiv.org/abs/2612.23791",
+      "title": "SAFER: Saturation-Aware Supervision Allocation for Feedback-Conditioned Self-Distillation",
+      "published": "2026-12-15T14:49:52+09:00",
+      "authors": [
+        "Yixin Bu",
+        "Runze Xia",
+        "Renzhi Wang",
+        "Guanyun Zou",
+        "Lin Teng"
+      ],
+      "source": "arXiv",
+      "source_type": "paper",
+      "id": "9f7ed601df61"
     },
     "triage": {
       "category": "ローカルLLM",
       "priority_flag": "MUST_WATCH",
       "relevance_score": 4,
-      "summary": "LLMルーターの判定精度検証において、判定モデルの選定や渡し方が結果を大きく左右することを検証している。\n製品版で問題となった判定精度の低さは、プロンプトの物差しや量子化形式の影響が主要因であったと結論付けている。\n異なるモデル間での外し方の傾向の違いを比較し、タスクに適したモデル性格選定の重要性を示唆している。",
-      "impact": "ローカルLLMをルーターや判定役として実運用する際、モデルのサイズだけでなく特性やプロンプト・量子化形式の選定が精度に直結する具体的な知見を得られる。",
+      "summary": "自己蒸留ポリシー最適化においてトークンレベルの指導が飽和し学習効率が低下する問題を解明した論文。\n教師の確信度とトークン支持率に基づき指導予算を動的に配分する手法SAFERを提案している。\n多様なタスクやモデル規模において既存の自己蒸留手法を超える最終精度を安定して達成した。",
+      "impact": "自社LLMの追加学習（Post-training）や蒸留パイプラインを構築する際に、学習効率と精度を向上させる新たなアルゴリズムとして適用できます。",
+      "tags": [
+        "PostTraining",
+        "LocalLLM",
+        "ML",
+        "Research"
+      ]
+    },
+    "evaluated_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "item": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-churchill-downs-prepared-paddock-pro-for-derby-scale-on-amazon-bedrock/",
+      "title": "How Churchill Downs prepared Paddock PRO for Derby scale on Amazon Bedrock",
+      "published": "2026-12-16T05:43:18+09:00",
+      "source": "AWS",
+      "source_type": "news",
+      "id": "1696c52903aa"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "Churchill DownsがAmazon Bedrock上でAIアシスタントの負荷対策を行った事例です。\nスロットリング、プロンプト、キャッシュ、ツール呼び出しを最適化しました。\nBedrock AgentCoreを用いて疑似プレイヤー等との自動評価系を構築しています。",
+      "impact": "スパイクアクセスが発生する大規模プロダクション環境でのLLMエージェント運用と評価の具体的手法として活用できます。",
+      "tags": [
+        "AWS",
+        "Agent",
+        "Evaluation",
+        "Architecture"
+      ]
+    },
+    "evaluated_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/suna/articles/9bbc6f6e901748",
+      "title": "GitHub Actionsの無料枠を半月で使い切ったので、8か月分の実行履歴を分析した",
+      "published": "2026-12-17T05:07:19+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "e0b0cb2e7675"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "AI協調開発とCodeRabbit導入によりGitHub Actionsの無料枠を使い切った事例です。\n8か月分の実行履歴を詳細に集計し、CIトリガーや頻度の課題を分析しました。\nトリガー条件や通知設定を見直し、AIレビューに伴うCIコストを最適化しています。",
+      "impact": "コーディングエージェントやAIレビューツールを導入した開発ラインにおいて、CI/CDコスト急増を防ぎパイプラインを最適化する具体的な設計指針になります。",
+      "tags": [
+        "AISF",
+        "DevOps",
+        "Testing",
+        "CodeReview"
+      ]
+    },
+    "evaluated_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/maura/articles/82db1011a1871d",
+      "title": "サブエージェント27体の調べものを検算したら、一般化はまとめの所に入っていた",
+      "published": "2026-12-17T07:00:05+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "80275d2f858d"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Claude Codeでサブエージェント27体を並列実行した調査と検算の検証記録です。\n15分超で1,000回以上のツール呼出を実行し、別のサブエージェントで出所を検証しました。\n抽出結果のうち情報の一般化や要約がどの処理段階で発生するかを評価しています。",
+      "impact": "Claude Code等のマルチエージェントを自律駆動させる際の実効性評価や、信頼性を担保するための自動検算（レビュー）パイプライン構築の参考になります。",
+      "tags": [
+        "AISF",
+        "Agent",
+        "CodingAgent",
+        "Testing"
+      ]
+    },
+    "evaluated_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/usia2525/articles/loyal_6gb_rtx2070_trial",
+      "title": "27B三値量子化モデル「Loyal 6GB」をRTX 2070（8GB）の隔離LXCで実測した話",
+      "published": "2026-12-16T22:51:45+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "ee9f65071e41"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "27Bパラメータモデルを三値量子化しVRAM 8GBのGPUで動作させた検証結果の報告です。\nQwen3.8-27Bを1.69 bpwに圧縮したLoyal 6GBをRTX 2070上のLXC環境で実測しています。\n従来16GB以上を要した大容量モデルを安価なローカル環境で常駐利用できる可能性を示しています。",
+      "impact": "VRAMが限られる環境でも20B超のモデルをローカル実行できるようになり、コストを抑えた常駐型AIエージェント構築の選択肢が広がります。",
       "tags": [
         "LocalLLM",
         "Quantization",
         "LLM",
-        "Evaluation"
+        "Testing"
       ]
     },
-    "evaluated_at": "2026-12-14T07:51:20+09:00"
+    "evaluated_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "item": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/",
+      "title": "Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring",
+      "published": "2026-12-16T04:38:01+09:00",
+      "source": "AWS",
+      "source_type": "news",
+      "id": "b475d72c4056"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "Amazon Bedrock GuardrailsがAgentCore Policyで4つの新しい制御機能をサポートしました。\n入力・出力の伏字化や特定条件での出力中断などを自然言語からポリシーへ変換し適用できます。\nエンタープライズAIエージェントの安全制御や個人情報保護のガードレール構築が容易になります。",
+      "impact": "Bedrock上でのエージェント開発において、機密情報のマスキングや不正出力の抑止ルールを素早く組み込めるようになります。",
+      "tags": [
+        "AWS",
+        "Security",
+        "Agent",
+        "Cloud"
+      ]
+    },
+    "evaluated_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/ai_secretary/articles/9a012a39429b49",
+      "title": "AI社員約200体にIDと権限を付け、緊急停止まで用意する ― 任せる前に決める管理の話",
+      "published": "2026-12-17T04:50:27+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "3f264c7ed3b3"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "NECにおける約200体のAI社員を管理・運用する統合運用の事例が紹介されている。\n全AIへのIDとアクセス権限の付与、ログ監視やAI間の一次対処、人間による緊急停止体制を構築した。\n企業内で多数のAIエージェントを安全に運用するための統制フレームワークのモデルケースとなる。",
+      "impact": "エンタープライズ領域でAIエージェントを大規模導入する際のセキュリティ、権限管理、監視・緊急停止といったガバナンス設計の具体的な指針となります。",
+      "tags": [
+        "AISF",
+        "Security",
+        "DevOps",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "item": {
+      "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+      "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
+      "published": "2026-12-16T08:54:07+09:00",
+      "source": "Simon Willison",
+      "source_type": "article",
+      "id": "003613e8777d"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "Datasette Agent向けコード実行環境としてFly Spritesを用いたサンドボックス構築の紹介。\nSQLだけでは不可能な任意データ取り込みやクレンジングを安全に自動実行可能にした。\nAIエージェントにコード生成・実行を行わせる際のお手本となるセキュアな隔離環境実装を示している。",
+      "impact": "ユーザーデータ操作やコード実行を伴うAIエージェント開発において、安全なサンドボックス実行環境を構築する具体的なパターンが得られます。",
+      "tags": [
+        "Agent",
+        "Security",
+        "Architecture",
+        "Python"
+      ]
+    },
+    "evaluated_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "item": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+      "title": "Monitor, compare, and improve models with generative AI online model monitoring in SageMaker AI optimizer",
+      "published": "2026-12-16T04:22:56+09:00",
+      "source": "AWS",
+      "source_type": "news",
+      "id": "5d87fe81885a"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "SageMaker AI optimizerを用いた本番環境LLMモデルのオンラインモニタリング機能の解説。\n正解データなしで数分ごとに回答品質をスコアリングし、検索精度の劣化検知やシャドウテストを実現した。\n低コストモデルへの切り替えやファインチューニングを通じた本番クオリティの維持に活用できる。",
+      "impact": "RAGやLLMアプリケーションの本番運用（MLOps）において、継続的な品質モニタリングとコスト最適化のパイプラインを構築する際に役立ちます。",
+      "tags": [
+        "AWS",
+        "ML",
+        "Evaluation",
+        "RAG"
+      ]
+    },
+    "evaluated_at": "2026-12-17T10:56:42+09:00"
   }
 ]

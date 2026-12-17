@@ -1,5 +1,186 @@
 [
   {
+    "id": "360f74adb404",
+    "url": "https://zenn.dev/yx/articles/2ccd79ff638acc",
+    "title": "「制限したのに」起きるAIエージェント事故に共通する盲点",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-17T10:31:58+09:00",
+    "fetched_at": "2026-12-17T10:56:42+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "AIエージェントに権限を制限したつもりが予期せぬ上位権限の取得や無限ループを引き起こす事故の構造を分析する。\n制限をかけたレイヤーと実際に事故が起きるレイヤーのズレに起因する共通の盲点を指摘している。\n複数の公開事例をもとに安全な権限管理やAI開発・運用におけるガバナンスの重要性を具体的に解説する。",
+    "impact": "AIエージェントやLLMを実業務のCIや開発プロセスに組み込む際のリスク管理、権限分離、ガバナンス設計に直結する極めて重要な知見が得られる。",
+    "tags": [
+      "Agent",
+      "Security",
+      "AISF",
+      "DevOps"
+    ]
+  },
+  {
+    "id": "838b02f0d894",
+    "url": "https://zenn.dev/ochioyoutube/articles/fb59bccff1d3c7",
+    "title": "出力トークン0・0.27秒でAIに『迷い』を語らせる。Gemini Decision 2 × Python 1パス並列判定ベンチマーク",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-17T10:18:30+09:00",
+    "fetched_at": "2026-12-17T10:56:42+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "長文生成ではなく分類や判定、安全チェック等の用途においてLLMの生成速度を改善する検証である。\nGeminiを活用し出力トークンを削減しつつ1パス並列判定を行うことで0.27秒の高速化を実現している。\n多項目のQAや投稿検閲など、大量の判定処理を低遅延かつ低コストで実装する具体的な知見を提供している。",
+    "impact": "判定・検閲系LLM処理のAPIコストとレイテンシを大幅に削減できるため、プロダクション環境の判定パイプライン設計に直接活用できます。",
+    "tags": [
+      "LLM",
+      "Python",
+      "Productivity",
+      "Agent"
+    ]
+  },
+  {
+    "id": "b44cd4d40383",
+    "url": "https://www.itmedia.co.jp/news/article/2612/17/2000004104/",
+    "title": "Google、「Gemini Live Duplex 1」発表 話しながら聞き、見て反応する全二重AIモデル",
+    "source": "ITmedia AI+",
+    "source_type": "news",
+    "published": "2026-12-17T09:05:30+09:00",
+    "fetched_at": "2026-12-17T10:56:42+09:00",
+    "category": "AI情勢・トレンド",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "Googleがリアルタイム音声・映像対話モデル「Gemini Live 1」と全二重モデル「Duplex 1」を発表した。\nDuplex 1は聞きながら話し映像にも反応可能で第三者評価1位を獲得し、APIのβ版としても公開される。\nマルチモーダルAIのリアルタイム対話性能の向上を示すもので、音声・映像を組み合わせたUX設計に影響を与える。",
+    "impact": "最新のマルチモーダル対話モデルの性能やAPI提供状況を把握し、次世代の音声・映像インターフェース活用の検討に使える。",
+    "tags": [
+      "Multimodal",
+      "LLM",
+      "Tool"
+    ]
+  },
+  {
+    "id": "a1d436aa10ff",
+    "url": "https://zenn.dev/helloworld/articles/975facd59aa968",
+    "title": "PRレビューを楽にするはずが、Issueを書いて寝たらClaude Codeがマージしてる仕組みになってた",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-17T07:00:06+09:00",
+    "fetched_at": "2026-12-17T10:56:42+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "Issue駆動でClaude Codeが自動的にコード記述やレビューを行い、テストまで通過させてマージする仕組みを構築した。\n人間がPRの到着を待つのではなく、Claudeが自らPRを作成・進行する逆転の発想による全自動パイプラインとなっている。\n完了条件の承認を除いてGitHub Actions上で自律的に動作し、開発プロセスの大幅な省力化を実現する。",
+    "impact": "コーディングエージェントを活用した自律的な開発・マージパイプラインの実装例として、開発プロセスの自動化を検討する際の参考になる。",
+    "tags": [
+      "AISF",
+      "Agent",
+      "CodingAgent",
+      "DevOps"
+    ]
+  },
+  {
+    "id": "c94f39d6d068",
+    "url": "https://zenn.dev/mii_mii/articles/planted-error-review-benchmark",
+    "title": "AIレビュアーの検出力は測れる — 仕掛け誤り15件で試した、6つのモデルの差【Muse交換ノート】",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-17T06:27:35+09:00",
+    "fetched_at": "2026-12-17T10:56:42+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "技術文書のレビューにおけるAIモデルの検出力を検証するため、15件の意図的な誤りを用いた実験を実施した。\nモデルごとの検出率は0から15件まで大きく分かれ、それぞれ異なる照合の癖や失敗の傾向を持つことが判明した。\nこの評価手法を応用することで、実務のレビュー体制におけるモデルの適切な使い分けや品質管理が可能になる。",
+    "impact": "AIレビュアーの特性を把握し、開発・ドキュメントレビューの品質保証プロセスに組み込むための実践的な検証知見が得られる。",
+    "tags": [
+      "AISF",
+      "CodeReview",
+      "Evaluation",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "4c727588d77a",
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-customer-research-workflows-with-aws-quick-and-listen-labs/",
+    "title": "Build agentic customer research workflows with AWS Quick and Listen Labs",
+    "source": "AWS",
+    "source_type": "news",
+    "published": "2026-12-17T05:36:31+09:00",
+    "fetched_at": "2026-12-17T10:56:42+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "AWS QuickとListen Labsを用いたエージェント型顧客リサーチワークフローの構築手法を解説する。\nMCPサーバーを接続して目標から調査結果までを1つの会話で実行する仕組みを紹介している。\n人間の承認ステップやインタビュー結果の要約ブリーフ作成、プロセス保存などの実用的な設計を含む。",
+    "impact": "MCPやAWSを組み合わせた業務特化型AIエージェントの具体的なワークフロー設計や自動化のアーキテクチャに応用できる。",
+    "tags": [
+      "Agent",
+      "AWS",
+      "Tool"
+    ]
+  },
+  {
+    "id": "be68d48daa86",
+    "url": "https://zenn.dev/latent_craft/articles/729dd5b85b942c",
+    "title": "RTX 4060 Ti 8GBで35B MoEを32→92.7 tok/sへ無劣化チューニングした記録と3つの失敗実験",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-16T23:38:24+09:00",
+    "fetched_at": "2026-12-17T10:56:42+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "VRAM 8GBのローカル環境において、35B MoEモデルを無劣化のまま高速化するチューニングの記録と実験結果である。\n初期状態の30 tok/s台から、最終的に90 tok/s超の高速推論と低レイテンシを達成することに成功している。\nミドルレンジのハードウェア制約下で大規模モデルを実用的な速度で動かすための具体的な低レイヤー最適化手法を示している。",
+    "impact": "限られたハードウェア資源で大規模なローカルLLMを実用的な速度で運用するための具体的な最適化ノウハウを獲得できる。",
+    "tags": [
+      "LocalLLM",
+      "Quantization",
+      "Architecture",
+      "Python"
+    ]
+  },
+  {
+    "id": "13e29314e52f",
+    "url": "https://arxiv.org/abs/2612.24511",
+    "title": "Less Is More: Modern General Agent Paradigm",
+    "source": "arXiv",
+    "source_type": "paper",
+    "published": "2026-12-15T22:59:13+09:00",
+    "fetched_at": "2026-12-17T10:56:42+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "エージェントの信頼性はモデルの強化ではなく厳格な制約メカニズムと最小限の設計にあると提案する論文。\n大規模な実運用エージェントの変更履歴を分析し最小エージェント構成と開発優先度を定義した。\n契約ガードテストや変異自己検証など信頼性の高いエージェント開発パイプラインの手法を開示している。",
+    "impact": "AIエージェント開発において過剰なモデル依存を避け、テスト・制約・堅牢なアーキテクチャを中心とした実践的な品質保証設計を導入できます。",
+    "tags": [
+      "AISF",
+      "Agent",
+      "Testing",
+      "Architecture"
+    ],
+    "authors": [
+      "Zhai Wenjia"
+    ]
+  },
+  {
+    "id": "b998739adf02",
+    "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+    "title": "How Meesho lets AI clear low-risk pull requests",
+    "source": "OpenAI",
+    "source_type": "news",
+    "published": "2026-12-15T17:00:00+09:00",
+    "fetched_at": "2026-12-17T10:56:42+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "Meesho社がGPTとCodex SDKを使いプルリクエストを自動検証するシステムを導入した事例です。\nAIが既知バグの検知とリスク判定を行い低リスクなPRを自動でパスし高リスクのみ人間が確認します。\nコードレビューの自動化とガバナンス維持を両立させた先進的なAI駆動開発の実用例です。",
+    "impact": "開発プロセスへのAIレビュー組み込みにおける具現化パターンを示しており、開発チームのコードレビュー負荷削減とCI/CD改善に直接活用できます。",
+    "tags": [
+      "AISF",
+      "CodeReview",
+      "Testing",
+      "Productivity"
+    ]
+  },
+  {
     "id": "1f0500997857",
     "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
     "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
