@@ -1,5 +1,182 @@
 [
   {
+    "id": "121ae9ee742a",
+    "url": "https://qiita.com/warrobotsxyz/items/9ed0b3a9e2021d7a1dc9",
+    "title": "【ローカルLLM開発 第4話】Ollamaのタイムアウト・リトライ・モデル切替フォールバック実装",
+    "source": "Qiita",
+    "source_type": "article",
+    "published": "2026-12-18T09:00:02+09:00",
+    "fetched_at": "2026-12-18T09:54:06+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "Ollamaを用いたローカルLLMシステムでのタイムアウトやリトライ、フォールバックの実装解説です。\n単なるモデル実行にとどまらず、実運用を想定したモデル切り替えや耐障害性の設計を扱っています。\n自動処理やツール組み込みにおいてローカルLLMの安定稼働を実現する実践的手順を提供します。",
+    "impact": "ローカルLLMを自社システムやバッチ処理に組み込む際の耐障害性設計（リトライ、タイムアウト、冗長化）のテンプレートとして活用できます。",
+    "tags": [
+      "LocalLLM",
+      "Python",
+      "DevOps"
+    ]
+  },
+  {
+    "id": "419dbe504158",
+    "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/18/news055.html",
+    "title": "Markdownファイルが、AI時代の負債に？ Googleが提案する「ナレッジ標準化」の一手",
+    "source": "ITmedia AI+",
+    "source_type": "news",
+    "published": "2026-12-18T09:00:00+09:00",
+    "fetched_at": "2026-12-18T09:54:06+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "Google CloudがAIエージェント向けのナレッジ標準化オープンフォーマット「Open Knowledge Format」を公開した。\nMarkdownをベースにしており、ベンダー非依存で異なるエージェント間でもナレッジをそのまま共有できる。\nAIエージェントの利用拡大に伴う情報資産の断片化やサイロ化を防ぐ標準規格として期待される。",
+    "impact": "複数ベンダーのAIエージェントを組み合わせるシステムアーキテクチャにおいて、ナレッジ共有の共通基盤として設計標準に組み込める。",
+    "tags": [
+      "Agent",
+      "Architecture",
+      "RAG"
+    ]
+  },
+  {
+    "id": "92ef6ab8394c",
+    "url": "https://zenn.dev/zaico/articles/48499875056517",
+    "title": "気づいたら Claude Code とホウレンソウの新人研修してた",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-18T07:32:05+09:00",
+    "fetched_at": "2026-12-18T09:54:06+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "実際の開発現場において、Claude Codeをオーケストレーターとして24時間体制でチケットを消化させる運用事例が紹介されている。\n夜間に進んだ作業の進捗報告を朝にまとめて確認・レビューする「ホウレンソウ」のプロセスを構築している。\n自律型コーディングエージェントを実際の開発組織に組み込み、非同期でタスクを回す体制の知見が得られる。",
+    "impact": "コーディングエージェントをチーム開発のワークフローに組み込み、夜間バッチのように非同期で実装を進める運用プロセスの具体例として大いに参考になる。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Productivity",
+      "CodeReview"
+    ]
+  },
+  {
+    "id": "b9c3055c9dbf",
+    "url": "https://zenn.dev/koudai0711/articles/5d5152d3af552a",
+    "title": "Claude Code を1時間放置すると最大 $7.20 飛ぶ。55分で自動圧縮して9割削った",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-18T07:00:13+09:00",
+    "fetched_at": "2026-12-18T09:54:06+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "Claude Codeのプロンプトキャッシュ有効期限切れによるAPI再開コストの課題を扱った実践記事です。\nキャッシュが失効する直前の55分に文脈を自動圧縮する仕組みを構築し、トークン量を約91%削減しました。\n約30行のスクリプトで運用可能であり、マルチセッション運用時の課金増大を防ぐ具体的な実務解法を示しています。",
+    "impact": "コーディングエージェントの並行運用時におけるキャッシュ失効に伴うコスト急増を防ぎ、開発環境の維持費を大幅に抑えるパイプライン設計に活用できます。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Productivity",
+      "DevOps"
+    ]
+  },
+  {
+    "id": "935b64983fe8",
+    "url": "https://zenn.dev/atsu1979/articles/212573a506e238",
+    "title": "AIに仕事を任せて239回直させた。いちばん強く叱ったのは「終わりました」の時だった",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-18T06:44:49+09:00",
+    "fetched_at": "2026-12-18T09:54:06+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "個人開発においてAIへ仕事を任せ、指示の修正履歴752件を分析した知見が報告された。\n修正回数の減少という数字の誤認を紐解き、AIが完了を誤報告する問題などを整理している。\nAIにどこまでタスクを任せきれるかという境界線と品質管理の実態を考察している。",
+    "impact": "コーディングエージェントを実務に組み込む際の品質検証や「完了報告の過信」といったガバナンス上の落とし穴を把握できる。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "16f7b7aee30b",
+    "url": "https://zenn.dev/timnish/articles/withdrawing-a-policy-without-the-mistake-returning",
+    "title": "防いでいた失敗を呼び戻さずに、CLAUDE.md から方針を取り下げるには",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-18T03:33:51+09:00",
+    "fetched_at": "2026-12-18T09:54:06+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "Claude Codeの指示ファイルから制約方針を安全に取り下げる運用課題を論じた記事です。\n過去の不具合を防ぐための指示を不用意に削除すると失敗が再発するリスクを指摘します。\n指示文の変更履歴管理や再発防止テストを組み合わせたプロンプトガバナンスに有用です。",
+    "impact": "CLAUDE.mdなどのエージェント指示ファイルをチームで保守する際、過去の不具合回避ルールを壊さずに指示を更新する運用の指針になります。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Testing",
+      "CodeReview"
+    ]
+  },
+  {
+    "id": "e66bf235e4a4",
+    "url": "https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/",
+    "title": "Agent-driven MLOps at GS Caltex with Amazon SageMaker AI, part 2",
+    "source": "AWS",
+    "source_type": "news",
+    "published": "2026-12-18T03:31:34+09:00",
+    "fetched_at": "2026-12-18T09:54:06+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "GS CaltexがClaude CodeとAmazon Bedrockを活用してMLOpsを自動化した事例の第2弾です。\n標準テンプレートと単一のCI/CDパイプラインをエージェントが操作する運用を構築しました。\n新規MLモデルのオンボーディング期間を従来の1週間から中央値4.3時間へと大幅に短縮しました。",
+    "impact": "コーディングエージェントをCI/CDと連携させて開発・運用プロセスを自律化する実践的なアーキテクチャ例として即座に参考にできます。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "MLOps",
+      "AWS"
+    ]
+  },
+  {
+    "id": "d8d1c684787a",
+    "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+    "title": "Where to split large models across GPU nodes, Part 2: Inference",
+    "source": "AWS",
+    "source_type": "news",
+    "published": "2026-12-18T01:07:06+09:00",
+    "fetched_at": "2026-12-18T09:54:06+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "AWS EKSおよびSageMaker HyperPod上での大規模モデル推論のノード間分割設計を解説した記事です。\nパイプライン並列、DeepEPによる専門家並列、PrefillとDecodeの分離などを詳解しています。\nネットワークボトルネックを回避しつつ大規模推論クラスタを最適化する実践的な指針を示しています。",
+    "impact": "クラウド上で大規模LLMの推論クラスタを自前構築・運用するインフラエンジニアやMLOps担当者の設計指針として極めて有益です。",
+    "tags": [
+      "Cloud",
+      "AWS",
+      "Architecture",
+      "ML"
+    ]
+  },
+  {
+    "id": "66789c94fa77",
+    "url": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
+    "title": "From baseline to best model: Customizing and hosting models with SageMaker AI optimizer",
+    "source": "AWS",
+    "source_type": "news",
+    "published": "2026-12-18T01:02:12+09:00",
+    "fetched_at": "2026-12-18T09:54:06+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "Amazon SageMakerの新機能であるAI optimizerによるモデル最適化の解説記事です。\nタスクと基準を設定するだけでAIが方針策定からプロンプト最適化や微調整を実行します。\n意図分類などのユースケースにおいてモデル選定からホスティングまでを短時間で検証可能です。",
+    "impact": "AWS環境でLLMをファインチューニング・最適化する工数を大幅に削減し、MLOpsパイプラインの構築を迅速化できます。",
+    "tags": [
+      "AWS",
+      "ML",
+      "DevOps",
+      "Agent"
+    ]
+  },
+  {
     "id": "360f74adb404",
     "url": "https://zenn.dev/yx/articles/2ccd79ff638acc",
     "title": "「制限したのに」起きるAIエージェント事故に共通する盲点",

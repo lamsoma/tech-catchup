@@ -423,5 +423,339 @@
       ]
     },
     "evaluated_at": "2026-12-17T10:56:42+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/aoken/articles/1f588daeaa0e71",
+      "title": "Addy Osmaniの「How I use Claude Code to build apps」を読む：ハーネス・ループ設計の先にあった5",
+      "published": "2026-12-18T00:00:09+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "96f4c81d2ebc"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Claude Code開発元のAddy Osmani氏によるアプリ構築手法の解説記事を分析した考察記事です。\nコーディングエージェントを動かすハーネスやループ設計の先にある、実践的な運用論を整理しています。\n開発者がClaude Codeなどの自律型コーディングツールを実業務に組み込む設計指針として有用です。",
+      "impact": "自律型コーディングエージェントのループ構造やハーネス設計を実務に取り入れ、開発パイプラインの品質と再現性を向上させる参考にできます。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Architecture"
+      ]
+    },
+    "evaluated_at": "2026-12-18T09:54:06+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.26865",
+      "title": "Trading Loops for Layers: Distilling Recurrent-Depth Transformers into Feed-Forward Students",
+      "published": "2026-12-17T01:09:05+09:00",
+      "authors": [
+        "James O' Neill",
+        "Fergal Reid"
+      ],
+      "source": "arXiv",
+      "source_type": "paper",
+      "id": "404ae3c86c5d"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "再帰的深さを持つTransformerを通常のフィードフォワード構造へ蒸留する最適化手法を提案した論文です。\nループ構造を展開してアダプタで学習させることで、モデルの推論レイテンシを効率化しています。\n小規模モデルにおいて推論時の再帰計算コストを削減しつつ高い推論精度を維持することに成功しました。",
+      "impact": "オンデバイスや省リソース環境向けに小型モデルを展開する際、推論速度と精度のトレードオフを改善する蒸留手法として活用できます。",
+      "tags": [
+        "LocalLLM",
+        "Research",
+        "ML"
+      ]
+    },
+    "evaluated_at": "2026-12-18T09:54:06+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.26924",
+      "title": "Nobody Reads the Code Anymore. Time for Software Engineering!",
+      "published": "2026-12-17T01:42:10+09:00",
+      "authors": [
+        "Giuseppe Destefanis",
+        "Daniel Graziotin"
+      ],
+      "source": "arXiv",
+      "source_type": "paper",
+      "id": "936622a6650e"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "AIがコードを書きレビューする前提において人間がコードを読む従来の開発手法の見直しを提案する論文です。\nPRのdiffを目視確認する代わりに失敗コストに応じたリスク価格付けを行い、要件的負債の管理に注力すべきと主張しています。\n仕様合意と独立したエビデンス検証を中心とする新たな開発・品質保証パイプラインの枠組みを提示しています。",
+      "impact": "コーディングエージェントが主流となる組織において、人間がコードレビューを廃止し仕様検証とガバナンスに移行するためのプロセス設計論として直結します。",
+      "tags": [
+        "AISF",
+        "CodeReview",
+        "Testing",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-18T09:54:06+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.26203",
+      "title": "Modality-Depth Routing for Visual Reasoning in VLM Post-Training",
+      "published": "2026-12-16T18:19:17+09:00",
+      "authors": [
+        "Yiming Ren",
+        "Yiran Xu",
+        "Chufan Shi",
+        "Yu Qiao",
+        "Junjie Wang"
+      ],
+      "source": "arXiv",
+      "source_type": "paper",
+      "id": "193b24af6ef6"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "VLMの事後学習において視覚推論能力を高める新手法Modality-Depth Routingを提案した論文です。\n高コストなCoTデータを使わず、MDA機構により推論と知覚の入力経路を層の深さに応じて分離・学習させます。\nわずか0.05%のパラメータ追加でQwen3-VL等の知覚性能を維持したまま推論平均スコアを+3.9向上させました。",
+      "impact": "オープンなVLMをファインチューニングする際、膨大な推論データセット作成コストをかけずに低オーバーヘッドで推論精度を高める実務的な学習アーキテクチャとして有用です。",
+      "tags": [
+        "LocalLLM",
+        "PostTraining",
+        "Multimodal",
+        "Research"
+      ]
+    },
+    "evaluated_at": "2026-12-18T09:54:06+09:00"
+  },
+  {
+    "item": {
+      "url": "https://openai.com/index/meet-skydive",
+      "title": "Meet Skydive",
+      "published": "2026-12-15T03:00:00+09:00",
+      "source": "OpenAI",
+      "source_type": "news",
+      "id": "250fe17bbcbb"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "OpenAIがChatGPTでMacの画面を認識し操作可能にする新機能Skydiveを発表した。\nユーザーはタイピングや音声による指示を通じて、作業中のChatGPTをリアルタイムに誘導できる。\nデスクトップ環境におけるOS直接操作型エージェントの商用展開が本格化する動きとして注目される。",
+      "impact": "PC上の手作業をエージェントに直接委譲する環境が整うことで、日常的な業務自動化やRPA代替の実装方針に大きな影響を与える。",
+      "tags": [
+        "Agent",
+        "Tool",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-18T09:54:06+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/imochuhai/articles/f6d8fa027ddc52",
+      "title": "小さな会社の仕事を、Claude Code でどこまで回せたか",
+      "published": "2026-12-18T02:17:04+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "ec6f2647fe26"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "中小企業の実務においてClaude Codeを活用した自動化の適用範囲と結果を検証した記録である。\nClaude CodeとCodexを組み合わせ、SNS企画から実務全般までの委譲範囲を整理している。\nAI任せで成功した部分と失敗した部分の境界を具体的な運用経験から明かしている。",
+      "impact": "少人数組織や開発現場でClaude Codeを導入し、業務プロセスの自動化を設計する際の現実的な適応範囲の評価に役立つ。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-18T09:54:06+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.26905",
+      "title": "ACES: Specializing Query Engines with AI Agents under Assumption Contracts",
+      "published": "2026-12-17T01:30:46+09:00",
+      "authors": [
+        "Chenyang Zhang",
+        "Baotong Lu",
+        "Ruize Tang",
+        "Tianzheng Wang",
+        "Chen Xu"
+      ],
+      "source": "arXiv",
+      "source_type": "paper",
+      "id": "68cbac45aa75"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "コーディングエージェントを用いて特化型クエリエンジンを自動生成するシステムACESを提案する論文です。\n前提条件を仕様契約として明示し、形式的検証と最適化を組み合わせることで誤った過剰特化を抑止します。\nTPC-Hにおいて従来手法より高い前提活用率を達成し、DuckDB比で最大23.9倍の高速化を実現しました。",
+      "impact": "仕様や前提条件を明示的契約としてエージェントに与え検証させる設計パターンは、信頼性の高いドメイン特化コード自動生成基盤の構築に応用できます。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Testing",
+        "Research"
+      ]
+    },
+    "evaluated_at": "2026-12-18T09:54:06+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.26111",
+      "title": "Direction-Stratified Distillation: Directional Supervision and Gradient Concentration in On-Policy Distillation",
+      "published": "2026-12-16T17:07:30+09:00",
+      "authors": [
+        "Jian Xiong",
+        "Jingbo Zhou",
+        "Lemao Liu",
+        "Dejing Dou",
+        "Hua Wu"
+      ],
+      "source": "arXiv",
+      "source_type": "paper",
+      "id": "d81fd352f3e9"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "オンポリシー蒸留においてトークン選択の正負バイアスを解消する手法DSDを提案した研究です。\n修正シグナルの符号ごとに独立して上位トークンを抽出することで、勾配の方向バランスを維持します。\n数学推論やコード生成ベンチマークにおいて40%のトークン保持率で全体学習を上回る精度改善を達成しました。",
+      "impact": "小型モデルのPost-training蒸留プロセスにおいて、学習コストを抑えつつ推論・コーディング精度を効率的に引き上げる実務的指針となります。",
+      "tags": [
+        "LocalLLM",
+        "PostTraining",
+        "Research"
+      ]
+    },
+    "evaluated_at": "2026-12-18T09:54:06+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/nttdata_tech/articles/4f665c7cf9aca4",
+      "title": "ローカルLLMの性能改善 ― vLLM＋LMCacheでKVキャッシュオフロードをやってみた",
+      "published": "2026-12-17T13:25:44+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "aa483e86256f"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "vLLMとLMCacheを組み合わせたKVキャッシュオフロードによる性能改善の実践検証です。\nGPUリソースに制約がある環境で、メインメモリ等を活用して推論効率を高める手法を解説しています。\n自前GPUやオンプレミス環境でローカルLLMを運用する際のスループット向上に貢献します。",
+      "impact": "オンプレミスや自社GPU環境でLLMをホスティングするエンジニアにとって、VRAM不足を緩和し同時リクエスト数を増やすための実践的な構成例となります。",
+      "tags": [
+        "LocalLLM",
+        "DevOps",
+        "Architecture"
+      ]
+    },
+    "evaluated_at": "2026-12-18T09:54:06+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/studio_jia/articles/8cb7fb7f00980f",
+      "title": "AIコーディングで本番常駐Pythonボットを運用して踏んだ2大障害（str(None)無限ループ・Watchdog誤爆）と防御設計",
+      "published": "2026-12-18T00:56:44+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "b6b84c29f8e5"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "AIコーディングで開発した本番常駐Pythonボットにおける障害事例と防御設計のポストモーテムです。\nstr(None)起因の無限ループや監視機能の誤作動など、AI生成コードの品質上の盲点を解説しています。\n型安全や状態遷移、監視設計を用いて本番運用の堅牢性を高める実装パターンを提示しています。",
+      "impact": "AIエージェントに実装させたコードを無人本番運用する際に生じやすいバグの傾向と、それらを防ぐテスト・防御的設計の具体策として直結します。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "CodeReview",
+        "Python"
+      ]
+    },
+    "evaluated_at": "2026-12-18T09:54:06+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/lacolaco/articles/stoic-angular-introduction",
+      "title": "AIに書かせるAngularのためのLintルール stoic-angular",
+      "published": "2026-12-18T00:12:00+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "538c963659b7"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "AIコーディングエージェントにAngularコードを書かせる際の実装揺らぎを抑える独自Lintルールを紹介している。\n実装の自由度をLintルールで厳密に縛り予測可能なパターンへ落とし込むことで、人間のコードレビュー負荷を軽減する。\nAI駆動開発において生成コードの品質とアーキテクチャの統一性を自動的に保つための実践的な知見となる。",
+      "impact": "AIエージェントによるコード生成を実務導入する際、Lintを用いて実装パターンを統制することでレビュー工数の劇的な削減と品質担保が可能になる。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Frontend",
+        "CodeReview"
+      ]
+    },
+    "evaluated_at": "2026-12-18T09:54:06+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/yumeno/articles/hybrid-llm-routing-rules",
+      "title": "ハイブリッドLLMは構成図じゃなく振り分けルールだ",
+      "published": "2026-12-18T00:42:45+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "d5f2d7f8a51c"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "ローカルLLMとクラウドLLMの併用において、静的な構成図ではなく動的な振り分けルールの設計が本質であると論じている。\n記憶と実行基盤を手元のローカルに配置し、不足分のみをクラウドへ繋ぐアーキテクチャと実測に基づくルール見直しを解説する。\nデータガバナンスを重視しながら性能とコストのバランスを取るハイブリッドLLM運用の設計指針として有用である。",
+      "impact": "業務システムにローカルLLMを組み込む際、プライバシー保護と推論能力を両立するタスク振り分けロジックの実践的な指針を得られる。",
+      "tags": [
+        "LocalLLM",
+        "Architecture",
+        "LLM"
+      ]
+    },
+    "evaluated_at": "2026-12-18T09:54:06+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/penguin_2026/articles/459ffd998855fa",
+      "title": "行政チャットボット検証シリーズまとめ：12本の実験で分かったこと",
+      "published": "2026-12-17T23:33:18+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "b665431b4807"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "公式ドメイン限定Web検索で行政手続きに答えるチャットボットを構築し、全12回の検証実験を行った知見をまとめている。\n出典のID方式によるURL解決や、架空制度・プロンプトインジェクション・個人情報を含む10問の固定テストによる継続評価を解説する。\nハルシネーション抑制と堅牢なセキュリティテストを両立するRAG・検索エージェントの検証ハーネス設計に直結する。",
+      "impact": "検索連動型AIエージェントの評価テストセット構築法や、モデルに出典URLを直接生成させないID方式の実装ノウハウを実務に適用できる。",
+      "tags": [
+        "Agent",
+        "Evaluation",
+        "Testing",
+        "RAG"
+      ]
+    },
+    "evaluated_at": "2026-12-18T09:54:06+09:00"
   }
 ]
