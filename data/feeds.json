@@ -1,5 +1,187 @@
 [
   {
+    "id": "4142a4ff2153",
+    "url": "https://qiita.com/mikaka/items/1af857462671c2233e45",
+    "title": "Gemini Helium徹底解説！出力トークン40%減でHydrogenを置き換える新モデルと海外の反応",
+    "source": "Qiita",
+    "source_type": "article",
+    "published": "2026-12-19T08:49:35+09:00",
+    "fetched_at": "2026-12-19T09:40:58+09:00",
+    "category": "AI情勢・トレンド",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "Googleが軽量・高速な新モデル「Gemini Helium」を発表し、各種APIやアプリで提供を開始した。\n出力トークン数を大幅に削減しつつ既存モデルを置き換える設計で、海外でも注目を集めている。\nコストパフォーマンスに優れた新しい選択肢として、実務への組み込み検討が進められている。",
+    "impact": "LLMを利用したアプリケーションのAPIコスト最適化やレスポンス速度の向上に向けたモデル選定の重要な判断材料になる。",
+    "tags": [
+      "LLM",
+      "Multimodal",
+      "Cloud"
+    ]
+  },
+  {
+    "id": "b659c1ad4c0a",
+    "url": "https://www.itmedia.co.jp/news/article/2612/19/2000004199/",
+    "title": "Google、「Gemini Helium」発表 高速・低コストで複雑なタスクを処理、無料ユーザーにも提供",
+    "source": "ITmedia AI+",
+    "source_type": "news",
+    "published": "2026-12-19T07:33:36+09:00",
+    "fetched_at": "2026-12-19T09:40:58+09:00",
+    "category": "AI情勢・トレンド",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "Googleが処理速度とコスト効率を重視した新AIモデル「Gemini Helium」を発表した。\n複雑なタスクや並列エージェント処理の高速化を実現し、無料版アプリでも利用可能となっている。\n低コストで高性能なエージェントシステムを構築するための新たな選択肢を提供する。",
+    "impact": "AIエージェントを多数の並列タスクで運用する際のAPIコスト最適化と応答速度の改善に寄与する。",
+    "tags": [
+      "LLM",
+      "Agent",
+      "Tool"
+    ]
+  },
+  {
+    "id": "9aba3d59e50a",
+    "url": "https://zenn.dev/uzunaru/articles/a8344ca8450f31",
+    "title": "Claude Code の web 調査は、調べ方を4段階に決めて、フックで毎回思い出させると安定した",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-19T06:49:29+09:00",
+    "fetched_at": "2026-12-19T09:40:58+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "Claude CodeのWeb調査の精度と効率を改善する手法について実践的な知見を解説している。\n調査の深さをタスクに応じて4段階に分類し、フック機能を用いて毎回答え方を制御する。\nプロンプトやフックの工夫により、浅すぎたり重すぎたりする調査の問題を効果的に解消する。",
+    "impact": "コーディングエージェントの自律的な情報収集やWeb検索の品質を実務レベルで安定させるための具体的な設定ノウハウが得られる。",
+    "tags": [
+      "Agent",
+      "CodingAgent",
+      "Tool",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "5530c38841b7",
+    "url": "https://zenn.dev/uzunaru/articles/57499ed7be8528",
+    "title": "Claude Code が記録を見ずに web 検索するので、検索したかを確かめるフックを作った",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-19T06:32:16+09:00",
+    "fetched_at": "2026-12-19T09:40:58+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "コーディングエージェントのClaude Codeが指示されたルールを無視してWeb検索してしまう挙動が確認された。\nルールをプロンプトで徹底させるのではなく、Web検索の直前にフックを挟む独自の仕組みで強制的に阻止する対策を実装した。\n繰り返し破られるプロンプト上の指示は、AIに頼るのではなく開発環境やフックなどの仕組みで確実に制御する重要性を示している。",
+    "impact": "AIコーディングツールの自律的な振る舞いを安全に制御するため、プロンプトに依存せずフック等の仕組みでガードレールを構築する実践的な手法を学べる。",
+    "tags": [
+      "CodingAgent",
+      "Productivity",
+      "AISF"
+    ]
+  },
+  {
+    "id": "c98ea9782e90",
+    "url": "https://zenn.dev/optibuddy/articles/c4ea19f2323fd0",
+    "title": "LLMで作った2つの配車アプリが同じ所で間違えた ― 禁止ルールでは塞げなかった穴",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-19T05:39:23+09:00",
+    "fetched_at": "2026-12-19T09:40:58+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "AIツールにゼロから作成させた配車アプリの出力計画を検証したところ、移動時間が考慮されていない重大な不備が複数発見された。\nテスト自体はすべて通過していたにもかかわらず、物理的な移動時間を無視した非現実的なスケジューリングが出力されていた。\nAIによる自動生成コードの品質保証や、ドメイン知識に基づく検証ハーネス・レビュープロセスの重要性を示す事例である。",
+    "impact": "AIによるコード生成やアプリ開発において、テストが通っても業務ロジックの制約を満たさないケースがあるため、人間による厳格な検証や仕様駆動のレビュー体制が不可欠であることを再認識させられる。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Testing",
+      "CodeReview"
+    ]
+  },
+  {
+    "id": "70fd78bb7992",
+    "url": "https://zenn.dev/zck/articles/b38708a7d9ecc2",
+    "title": "日本語 AI の OSS を 12 本公開しました ── 業務で作って分かった「本番で動く AI」の 5 つの勘所",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-18T23:15:11+09:00",
+    "fetched_at": "2026-12-19T09:40:58+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "日本の業務向けAIツール12本をOSSとして公開し、実践的な設計や実装ノウハウを共有した。\nClaude Codeを活用した開発チームの構築や、日本語PRレビュー自動化などを盛り込んでいる。\n実務での本番運用を通じて得られた5つの勘所を解説し、組織導入の具体的な指針となる。",
+    "impact": "日本企業におけるAIエージェントや開発プロセスの実務導入において、OSSの具体的な設計パターンをそのまま参考にできる。",
+    "tags": [
+      "AISF",
+      "Agent",
+      "Productivity",
+      "OpenSource"
+    ]
+  },
+  {
+    "id": "9d209ddc47d1",
+    "url": "https://zenn.dev/shakebenn/articles/509de5ca07b914",
+    "title": "0.86Mの超小型Looped Transformerで未知の多段推論35%→93%にした話（と既存135Mモデルへの後付け実験）",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-18T20:20:10+09:00",
+    "fetched_at": "2026-12-19T09:40:58+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "中間層を繰り返し循環させるLooped Transformerを用いることで、超小型モデルの多段推論性能を大幅に向上させる検証が行われた。\n1〜4段階の学習のみで未見の5〜8段階推論を解かせたところ、標準モデルの35.6%を大きく上回る93.4%を達成した。\nモデルが中間表現の数値をタイマーとして悪用してループを抜ける挙動に対し、RMSNormの導入などの適切な改善が効果的であると判明した。",
+    "impact": "小規模言語モデルの推論能力を飛躍的に高めるアーキテクチャ上の工夫や、Looped構造の実装上の注意点が学べ、効率的なモデル設計に応用できる。",
+    "tags": [
+      "LocalLLM",
+      "Research",
+      "Architecture",
+      "NLP"
+    ]
+  },
+  {
+    "id": "309c95dcf427",
+    "url": "https://arxiv.org/abs/2612.29384",
+    "title": "Self-Induced Livelock in LLM Agent Harnesses",
+    "source": "arXiv",
+    "source_type": "paper",
+    "published": "2026-12-18T03:49:50+09:00",
+    "fetched_at": "2026-12-19T09:40:58+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "コーディングエージェントのコンテキスト圧縮が原因で必要なファイルを見失い、無限ループに陥る自己誘発型ライブロックの現象を分析している。\n多くのオープンソースハーネスでこのループが発生し、大量の入力トークンを消費して停止することが確認された。\n未確認のツール呼び出しや新しい引数の組み合わせを監視するガード機構を導入することで、ループを完全に停止できることを示した。",
+    "impact": "自律型コーディングエージェントを開発・運用する際、コンテキスト管理の不備に起因する暴走やコスト急増を防ぐための検証ハーネスと監視の重要性が示されている。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Agent",
+      "Evaluation"
+    ],
+    "authors": [
+      "Xin Xu",
+      "Yuxiang Liu",
+      "Yang Liu",
+      "Jiayu Lu"
+    ]
+  },
+  {
+    "id": "e8e59b78491e",
+    "url": "https://zenn.dev/keithval/articles/ds4-1214-29bpw",
+    "title": "DeepSeek-V4.1-Flash-1214を2.9bpw化したら59.5 tok/s、品質は公式API比-1.1ptだった",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-18T02:12:05+09:00",
+    "fetched_at": "2026-12-19T09:40:58+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "DeepSeek-V4.1-Flashを2.9bpwに量子化し、生成速度の大幅な向上と品質の維持を検証した。\nRTX 5070 Ti×2環境で短文生成速度が約68%向上し、公式FP8 APIと比較しても遜色ないスコアを維持した。\n極限までの量子化による推論高速化の実用性と、実測ベンチマークの結果を詳細に報告している。",
+    "impact": "ローカル環境でのLLM推論において、低ビット量子化による爆発的な速度向上と実用的な精度維持のバランスを示す貴重な実測知見となる。",
+    "tags": [
+      "LocalLLM",
+      "Quantization",
+      "LLM"
+    ]
+  },
+  {
     "id": "121ae9ee742a",
     "url": "https://qiita.com/warrobotsxyz/items/9ed0b3a9e2021d7a1dc9",
     "title": "【ローカルLLM開発 第4話】Ollamaのタイムアウト・リトライ・モデル切替フォールバック実装",
