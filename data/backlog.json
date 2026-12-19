@@ -885,36 +885,6 @@
   },
   {
     "item": {
-      "url": "https://arxiv.org/abs/2612.29338",
-      "title": "The BESSER method: a Low-Code Workflow for Reliable Agentic Development",
-      "published": "2026-12-18T03:32:08+09:00",
-      "authors": [
-        "Iván Alfonso",
-        "Jordi Cabot",
-        "Renaud Pawlak",
-        "Armen Sulejmani"
-      ],
-      "source": "arXiv",
-      "source_type": "paper",
-      "id": "7b7c4fff32dc"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 5,
-      "summary": "ローコード基盤とコーディングエージェントを組み合わせたハイブリッド開発手法「BESSER method」を提案している。\n定型部分は決定論的なコード生成で補い、残りの要件のみをAIエージェントに委譲する仕組みを実装した。\nオープンソースプラットフォームでの検証により、変更要求への対応や高品質なコード生成の可能性を示した。",
-      "impact": "AI Software Factoryの構築において、決定論的アプローチとLLMエージェントを融合させた堅牢な開発パイプライン設計の指針となる。",
-      "tags": [
-        "AISF",
-        "Agent",
-        "CodingAgent",
-        "Research"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
       "url": "https://arxiv.org/abs/2612.28382",
       "title": "WorldSeek-Embedding-Mini: 196 MB Multimodal Embeddings via Grid-Native Distillation",
       "published": "2026-12-17T19:50:59+09:00",
@@ -1305,5 +1275,353 @@
       ]
     },
     "evaluated_at": "2026-12-19T09:40:58+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/unote/articles/orca-multi-agent-guide",
+      "title": "Claude Code・Codex・Antigravityをまとめて使える「Orca」が便利すぎる",
+      "published": "2026-12-20T00:21:54+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "00fde03432e1"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Orcaは複数のAIコーディング支援ツールを1つの画面で統合利用できる開発環境である。\nGit worktreeを活用して、複数のAIに並行して実装やレビューを分業させることが可能になる。\nWindows環境での導入手順や、複数AIによる並行開発の運用方法が紹介されている。",
+      "impact": "複数のコーディングエージェントを並行稼働させる開発プロセスの実践知が得られ、開発チームの生産性向上に直結する。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "CodeReview",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-20T08:56:04+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/bpf/articles/c226ce9dea6851",
+      "title": "RTX 3060 12GB で Sync-Strata を実測：Qwen4 が4倍速の約100トークン/秒, 125B も約40",
+      "published": "2026-12-19T22:37:16+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "101af6a158b5"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "家庭用PCのRTX 3060 12GB環境で、MoEモデルを動かすSync-Strataの実測結果を報告している。\nQwen4モデルにおいて約100トークン/秒の高速な推論速度を記録した。\n125B規模の大規模モデルも約40トークン/秒で動作させることが確認された。",
+      "impact": "ローカル環境における大規模MoEモデルの高速推論・省メモリ実行の可能性を示す具体的な検証データとなる。",
+      "tags": [
+        "LocalLLM",
+        "Quantization"
+      ]
+    },
+    "evaluated_at": "2026-12-20T08:56:04+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/localai_lab/articles/safe-gguf-chat-template-check",
+      "title": "安全なGGUFの選び方・見分け方｜偽Qwen4-35B-A3Bに学ぶチャットテンプレートの確認手順",
+      "published": "2026-12-20T01:22:34+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "f6c5195f003e"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "ローカルLLMのGGUF形式において、重み自体は安全でも悪性コードや脆弱性を誘発するリスクがあることを指摘している。\nAIエージェント経由で意図せぬ実行ファイルを動かされてしまう可能性のある事例を基に確認手順を整理している。\nモデルの公式性確認やチャットテンプレートの検証など、安全なGGUFを選別するための具体的なチェックリストを提示する。",
+      "impact": "ローカルLLMやAIエージェントを実務や開発環境に導入する際のセキュリティリスクと、具体的な安全確認手順を把握できる。",
+      "tags": [
+        "LocalLLM",
+        "Security",
+        "Agent",
+        "Quantization"
+      ]
+    },
+    "evaluated_at": "2026-12-20T08:56:04+09:00"
+  },
+  {
+    "item": {
+      "url": "https://www.itmedia.co.jp/news/article/2612/19/2000004206/",
+      "title": "OpenAI、「GPT-Live-1.2」発表 見る、聞く、話すを同時に処理 「dot」との音声通話にも採用",
+      "published": "2026-12-19T18:13:57+09:00",
+      "source": "ITmedia AI+",
+      "source_type": "news",
+      "id": "d68c82d56e0c"
+    },
+    "triage": {
+      "category": "AI情勢・トレンド",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "OpenAIは、音声処理とリアルタイム映像認識を同時に行う全二重音声AIモデル「GPT-Live-1.2」を発表した。\nChatGPTの有料プラン向けに順次提供され、モバイル端末でのカメラ映像や画面共有を通じた自然な対話が可能になる。\nAPIやCodex、関連する音声通話サービスにも順次統合され、マルチモーダルな対話体験を拡張する。",
+      "impact": "マルチモーダルAIのリアルタイム処理能力の向上により、音声や視覚情報を活用した新しいアプリケーション設計の可能性が広がる。",
+      "tags": [
+        "Multimodal",
+        "LLM"
+      ]
+    },
+    "evaluated_at": "2026-12-20T08:56:04+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/m8i_51/articles/af1c0d992be501",
+      "title": "Radeon RX 9060 XT 16GBでQwen4を動かしてみた。",
+      "published": "2026-12-19T23:47:43+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "c294a653591d"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Windows環境のRadeon GPUとMacBook Airをネットワーク経由で連携させ、ローカルLLMを動かす構成を検証している。\nAMD HIPを活用したWindows上のローカル環境に量子化モデルを配置し、別端末からリモートでアクセスして実行している。\nオープンウェイトモデルのオンデバイス実行におけるハードウェア構成やミドルウェアの具体的な組み合わせを示している。",
+      "impact": "コスト効率の高いAMD製GPUを活用したローカルLLMの推論環境構築や、マルチデバイス間の連携手法の参考になる。",
+      "tags": [
+        "LocalLLM",
+        "Quantization"
+      ]
+    },
+    "evaluated_at": "2026-12-20T08:56:04+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/matsushima_a/articles/day-080-llmfit-estimate-vs-measured",
+      "title": "llmfitの推定tok/sを実測と比べた——CPUでは実測の4分の1以下、GPUではほぼ一致",
+      "published": "2026-12-19T22:00:21+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "8c61faaf0fad"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "llmfitは、CPUや各種GPU環境を検出し量子化形式ごとのメモリと処理速度を推定するRust製ツールである。\nハードウェア環境に応じたオープンLLMの性能ランキングや稼働可否の確認に利用されている。\n実際の検証ではCPU環境で推定値と実測に乖離がある一方、GPU環境ではほぼ一致する結果が得られている。",
+      "impact": "ローカルLLMの導入時におけるハードウェア選定や量子化モデルのパフォーマンス見積もりに役立ち、検証コストの削減につながる。",
+      "tags": [
+        "LocalLLM",
+        "Quantization",
+        "Tool",
+        "Python"
+      ]
+    },
+    "evaluated_at": "2026-12-20T08:56:04+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/kauche/articles/2ac71537d8fc3f",
+      "title": "Claudeが夜なべをしてAIレビューのプロンプトを改善してくれた",
+      "published": "2026-12-20T00:00:12+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "a6c54d9a2a07"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "実務のPRレビューの大部分をAIに自動化し、人間の見逃しを防ぐためのプロンプト改善の取り組みを紹介している。\nAI承認後の人間による指摘や見逃しを減らすため、プロンプトの改修が逆に悪影響を与えていないかの検証を行っている。\n自動レビューの精度を高め、開発プロセスの品質と安全性を担保するための知見が共有されている。",
+      "impact": "AIによるコードレビューの運用において、プロンプトの継続的な改善と品質統制を実践するための具体的なヒントが得られる。",
+      "tags": [
+        "AISF",
+        "CodeReview",
+        "Testing",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-20T08:56:04+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/mtk0/articles/qwen38-vs-qwen36-27b-benchmark",
+      "title": "qwen3.8:27b（26年8月公開）とqwen3.6:27bの性能を比較してみた",
+      "published": "2026-12-19T19:57:14+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "add58e12fa0d"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "オープンウェイトモデルであるQwen3.8-27Bと前世代のqwen3.6:27Bの性能を比較検証している。\n知識の正確性や要約能力、字数制限の遵守度について具体的なテストケースで評価を行っている。\n世代交代によるモデルの得意不得意や事実性の変化について詳細な結果を示している。",
+      "impact": "中規模オープンウェイトモデルのバージョンアップ時の選定基準や、実務でのユースケースごとの性能評価の参考になる。",
+      "tags": [
+        "LocalLLM",
+        "Research",
+        "Evaluation",
+        "NLP"
+      ]
+    },
+    "evaluated_at": "2026-12-20T08:56:04+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/miyan/articles/claude-code-autocompact-400k",
+      "title": "Claude Codeのauto-compactが約400Kに：確認・判断・戻し方",
+      "published": "2026-12-19T23:57:44+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "026fc09dd1f5"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Claude Codeのauto-compact機能が仕様上の上限に達する前に作動し、長セッションの運用に影響が出ている。\nコンテキスト窓とauto-compact窓の挙動の差異や、意図しない会話の要約が発生する仕組みについて整理している。\n大容量コンテキストを前提とした長時間の開発セッション運用における注意点と対策を示している。",
+      "impact": "コーディングエージェントを用いた長時間の開発セッションや設計作業において、コンテキスト管理とコスト・記憶保持のバランスを再設計する重要性を示唆する。",
+      "tags": [
+        "CodingAgent",
+        "LLM",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-20T08:56:04+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/mtk0/articles/qwen38-27b-quantization-q4-vs-q2",
+      "title": "qwen3.8:27bの量子化サイズ差による性能差を比較してみた",
+      "published": "2026-12-19T19:57:13+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "7eb446644482"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Qwen3.8-27Bモデルの量子化サイズを標準のQ4_K_MからUD-Q2_K_XLへ下げた際の性能差を比較検証している。\nモデルサイズが約半分の10GBになる一方で、ツール呼び出しの出力は一致したものの事実誤認が増える傾向が見られた。\n軽量化によるリソース削減効果と、精度低下（ハルシネーションの増加）のトレードオフを具体的に示している。",
+      "impact": "オンデバイスや限られたGPUリソース環境で大規模なオープンウェイトモデルを運用する際、量子化レベル選定のベンチマークとして活用できる。",
+      "tags": [
+        "LocalLLM",
+        "Quantization",
+        "LLM"
+      ]
+    },
+    "evaluated_at": "2026-12-20T08:56:04+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/tomoki33/articles/skill-dev-flow-efficiency",
+      "title": "skillで開発フロー大分効率化した話",
+      "published": "2026-12-19T23:38:40+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "3b509c61c5a3"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "開発現場で発生する課題や違和感に合わせて、カスタムスキルを都度作成しチームへ展開している。\nPRテンプレートの自動生成や画面修正時のPlaywrightによる自動スクショ添付などを仕組み化している。\n開発フローの中にAIスキルを組み込むことで、コードレビューの効率化や意図しない変更の検知を実現している。",
+      "impact": "コーディングエージェントやAI支援ツールをチームの開発プロセスに定着させ、レビュー負荷の軽減と品質担保を両立させる実践的な知見を提供する。",
+      "tags": [
+        "CodingAgent",
+        "CodeReview",
+        "Testing",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-20T08:56:04+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/mtk0/articles/granite42-8b-vs-qwen35-9b-benchmark",
+      "title": "IBMのgranite4.2:8b（26年8月公開の軽量モデル）をqwen3.5:9bと比較してみた",
+      "published": "2026-12-19T19:39:59+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "d81edd3e6a27"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "IBMの軽量モデル「granite4.2:8b」と同等サイズの「qwen3.5:9b」の日本語性能を比較検証している。\nGraniteは指示追従や論理的な推論プロセスで優れる一方、要約の字数制限を超過する傾向が見られた。\nモデルごとの特性の違いを明らかにすることで、ローカル環境でのユースケースに応じたモデル選定の指針を提供している。",
+      "impact": "オンデバイスやローカル環境で利用する軽量オープンウェイトモデルを選定する際、日本語タスクにおける特性差を判断するための貴重なデータとなる。",
+      "tags": [
+        "LocalLLM",
+        "LLM",
+        "Evaluation"
+      ]
+    },
+    "evaluated_at": "2026-12-20T08:56:04+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/yuuichie/articles/93e08088bf1135",
+      "title": "ローカルLLM - 推論エンジン比較：Phollama vs Strata",
+      "published": "2026-12-19T12:44:42+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "24a8b308362b"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "単一のC++20実行ファイルで動く推論エンジンPhollama v0.10.0とStrata v0.2.34を比較した。\nApple M1 Pro環境において、外付けSSD上のQwen4-35B-A3Bを用いたコールド3ターン対話で検証を実施した。\nデコード平均速度などの実測データを交えながら、ローカルMoEや推論エンジンの性能差を報告している。",
+      "impact": "ローカルLLMやMoEモデルをハードウェア制約のある環境で実運用・比較する際の参考データとして役立つ。",
+      "tags": [
+        "LocalLLM",
+        "LLM",
+        "Tool"
+      ]
+    },
+    "evaluated_at": "2026-12-20T08:56:04+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/chooser/articles/lc-081-local-llm",
+      "title": "ローカル LLM を qwen3-coder 30B から qwen4 に替えた ── 7 月に選んだモデルを、30 件の課題で比べ直した",
+      "published": "2026-12-19T05:23:14+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "553d40db209b"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "手元の環境で作業用ローカルLLMをqwen3-coder 30Bからqwen4へ切り替えた検証結果の報告。\n30件の課題を用いたベンチマークにより、思考抑制の動作確認と合格率・速度の比較を行っている。\n新モデルへの移行判断における具体的な実務評価のプロセスが示されている。",
+      "impact": "開発現場におけるローカルLLMやプログラミング向けモデルのバージョンアップ・選定基準の参考になる。",
+      "tags": [
+        "LocalLLM",
+        "LLM",
+        "CodingAgent"
+      ]
+    },
+    "evaluated_at": "2026-12-20T08:56:04+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/yutaro1031/articles/claude-code-meta-repository",
+      "title": "複数リポジトリのチームで、Claude Code の起点を「メタリポジトリ」に一元化する",
+      "published": "2026-12-19T21:46:45+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "177afed90c1d"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "複数リポジトリを持つチーム開発において、Claude Codeの起点をメタリポジトリに一元化する手法の紹介。\nリポジトリ分散によるセッションの散在や履歴分断の課題に対する実践的なアプローチを提示している。\nAIコーディングツールをチーム全体で効率的に運用するためのワークフロー改善策となっている。",
+      "impact": "マルチリポジトリ構成の組織にAI駆動開発やコーディングエージェントを導入する際の運用統制・生産性向上に直結する。",
+      "tags": [
+        "CodingAgent",
+        "Productivity",
+        "DevOps"
+      ]
+    },
+    "evaluated_at": "2026-12-20T08:56:04+09:00"
   }
 ]

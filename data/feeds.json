@@ -1,5 +1,187 @@
 [
   {
+    "id": "a9e1d09a5077",
+    "url": "https://qiita.com/savor-speedup-dotage/items/18b8ca84689c6eb792a2",
+    "title": "Text-to-SQLエージェントの評価コストを大幅削減する「ハイブリッド評価手法」の要点と実務適用",
+    "source": "Qiita",
+    "source_type": "article",
+    "published": "2026-12-20T08:54:04+09:00",
+    "fetched_at": "2026-12-20T08:56:04+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "Text-to-SQLエージェントの評価コストを大幅に削減するハイブリッド評価手法の要点を解説している。\nセルフサービスアナリティクスやAgentic BIの普及に伴う評価の重要性が背景にある。\n実務適用を見据えた効率的な評価パイプラインの設計に資する知見を提供している。",
+    "impact": "データ分析自動化エージェントを実システムに導入する際、品質検証コストを最適化する手法として活用できる。",
+    "tags": [
+      "Agent",
+      "Evaluation",
+      "Database"
+    ]
+  },
+  {
+    "id": "a4b9296f0b9f",
+    "url": "https://qiita.com/folkbench/items/8498df05ae0a3dd08ae3",
+    "title": "TinkerBench で考える小型モデルの学習費と採算",
+    "source": "Qiita",
+    "source_type": "article",
+    "published": "2026-12-20T07:20:48+09:00",
+    "fetched_at": "2026-12-20T08:56:04+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "小型言語モデルのファインチューニングや学習にかかるコストと採算性について検証・考察している。\nモデルの規模や学習手法の選定における経済的な観点や、効率的なモデル適用のトレードオフを論じている。\n実務における小型モデルの導入・運用コストを見積もるためのインサイトを提供している。",
+    "impact": "カスタムモデルの構築やPost-trainingを検討する際の費用対効果を評価する上で重要な判断材料になる。",
+    "tags": [
+      "LocalLLM",
+      "Research",
+      "PostTraining"
+    ]
+  },
+  {
+    "id": "4c20d09f059c",
+    "url": "https://zenn.dev/chooser/articles/tess-006-product-story",
+    "title": "開発開始から72時間で新サービスのbetaをリリース — Tessvia誕生の記録",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-20T05:24:37+09:00",
+    "fetched_at": "2026-12-20T08:56:04+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "AI企業が開発開始から72時間で新サービスのベータ版をリリースした際の初期プロセスの記録である。\n人の逐次介入なしに24時間自動開発を回す仕組みを用い、仕様の一括投入から実装までを自社実践している。\n仕様駆動開発や自律型AIを用いた開発パイプラインの運用における具体的な知見や改善点を公開している。",
+    "impact": "AIによるソフトウェア開発プロセスの完全自動化（AISF）の実践知見を得ることができ、開発組織の生産性向上アプローチの参考になる。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "DevOps",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "24b1b40da222",
+    "url": "https://zenn.dev/dmorita/articles/086470d452c73e",
+    "title": "harnesstax で Claude Code と Codex のトークン費用の内訳を測った",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-20T03:48:45+09:00",
+    "fetched_at": "2026-12-20T08:56:04+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "harnesstaxツールを用いて、Claude CodeおよびCodexにおける7ヶ月分のトークン費用と内訳を計測した。\n分析の結果、費用の73%が毎回送り直している入力コンテキストに起因していることが判明した。\nコスト削減の観点から、カスタムスキルやCLAUDE.md、プロンプトの構成を見直すための具体的な数値的根拠を提供している。",
+    "impact": "コーディングエージェントの運用コストを最適化するため、コンテキスト肥大化の原因を定量的に把握し、開発環境の無駄を削る実務的なアプローチを示している。",
+    "tags": [
+      "CodingAgent",
+      "DevOps",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "fe2a12793172",
+    "url": "https://zenn.dev/mtk0/articles/qwen4-35b-vs-qwen38-flash-next-local",
+    "title": "Qwen4-35B-A3B（26年12月公開）とQwen3.8-Flash-Nextを比べてみた",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-20T01:32:07+09:00",
+    "fetched_at": "2026-12-20T08:56:04+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "Qwen4-35B-A3BとQwen3.8-Flash-Nextのベンチマークや実測性能を比較している。\n公式の比較では6勝6敗だが、実測ではQwen4のRAM使用量が約3割少なかった。\n回答の質は同等でありつつ、メモリ効率や特定の誤答回避能力に違いが見られた。",
+    "impact": "ローカルLLMや小型言語モデル選定時のメモリ効率と性能のトレードオフを評価する参考になる。",
+    "tags": [
+      "LocalLLM",
+      "Quantization",
+      "Evaluation"
+    ]
+  },
+  {
+    "id": "883cce0832b5",
+    "url": "https://zenn.dev/veryon_sakai/articles/f0ac7d454e000c",
+    "title": "Unity Editor を操作する MCP サーバー兼 CLI ツールを作った",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-20T00:00:56+09:00",
+    "fetched_at": "2026-12-20T08:56:04+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "AIエージェントがUnity Editorを直接操作できるようにするためのMCPサーバー兼CLIツール「UniCortex」を開発した。\nC#スクリプトの作成だけでなく、コンパイルエラーの確認やテスト実行、Play Modeの動作確認を自動化する。\nこれまで人間が介在していたエディタ操作とエージェント間のやり取りを無くし、開発効率の向上を図っている。",
+    "impact": "ゲーム開発領域におけるAIエージェントの適用範囲を広げ、ビルドやテスト検証の自動化パイプライン構築に有用なアプローチを示している。",
+    "tags": [
+      "Agent",
+      "Tool",
+      "Testing",
+      "DevOps"
+    ]
+  },
+  {
+    "id": "177a3d103f6e",
+    "url": "https://zenn.dev/urumo_tech/articles/c2c3100c5ae535",
+    "title": "Claude Code のガードを確実に効かせる：dbt 開発で見直した6つのポイント",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-20T00:00:10+09:00",
+    "fetched_at": "2026-12-20T08:56:04+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "データ基盤のdbtリポジトリにClaude Code用の開発ハーネスを導入した実践知見である。\nLLMの外側に置く指示、手順書、ツール、ガードの一式を整備し、品質と統制を維持している。\n導入したガードが実際に意図通りに機能しているかを検証・改善した6つのポイントを解説している。",
+    "impact": "コーディングエージェントの実務導入において、ガードレールや開発ハーネスを設計・運用する際の直接的な指針となる。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Testing",
+      "Security"
+    ]
+  },
+  {
+    "id": "042a5c0bb42c",
+    "url": "https://zenn.dev/yuji_sakurai/articles/02d19020c88fab",
+    "title": "Knowledge Catalog を試してみました:載せ方2つと、エンリッチメント",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-19T21:33:13+09:00",
+    "fetched_at": "2026-12-20T08:56:04+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "Google CloudのKnowledge Catalogを用い、社内知識をAIエージェントが参照できるようにする検証を行っている。\nリポジトリを正本として人が文書を載せる方法と、AIが資料を読んで文書を提案するエンリッチメントの2つを試している。\n社内知識の蓄積とAIからの参照性を高めるための具体的な構成と運用方法を紹介している。",
+    "impact": "社内RAGやAIエージェント向けのナレッジ基盤を構築する際のアーキテクチャ選定に役立つ。",
+    "tags": [
+      "RAG",
+      "Cloud",
+      "AWS",
+      "Data"
+    ]
+  },
+  {
+    "id": "7b7c4fff32dc",
+    "url": "https://arxiv.org/abs/2612.29338",
+    "title": "The BESSER method: a Low-Code Workflow for Reliable Agentic Development",
+    "source": "arXiv",
+    "source_type": "paper",
+    "published": "2026-12-18T03:32:08+09:00",
+    "fetched_at": "2026-12-20T08:56:04+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "ローコード基盤とコーディングエージェントを組み合わせたハイブリッド開発手法「BESSER method」を提案している。\n定型部分は決定論的なコード生成で補い、残りの要件のみをAIエージェントに委譲する仕組みを実装した。\nオープンソースプラットフォームでの検証により、変更要求への対応や高品質なコード生成の可能性を示した。",
+    "impact": "AI Software Factoryの構築において、決定論的アプローチとLLMエージェントを融合させた堅牢な開発パイプライン設計の指針となる。",
+    "tags": [
+      "AISF",
+      "Agent",
+      "CodingAgent",
+      "Research"
+    ],
+    "authors": [
+      "Iván Alfonso",
+      "Jordi Cabot",
+      "Renaud Pawlak",
+      "Armen Sulejmani"
+    ]
+  },
+  {
     "id": "4142a4ff2153",
     "url": "https://qiita.com/mikaka/items/1af857462671c2233e45",
     "title": "Gemini Helium徹底解説！出力トークン40%減でHydrogenを置き換える新モデルと海外の反応",
