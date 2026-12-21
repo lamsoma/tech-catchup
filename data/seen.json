@@ -1506,5 +1506,177 @@
   {
     "url": "https://zenn.dev/beatapi/articles/55cc0006f5cd66",
     "seen_at": "2026-12-20T08:56:04+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.24976",
+    "seen_at": "2026-12-21T09:29:30+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.24159",
+    "seen_at": "2026-12-21T09:29:30+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/",
+    "seen_at": "2026-12-21T09:29:30+09:00"
+  },
+  {
+    "url": "https://developer.nvidia.com/blog/making-agentic-artifact-distribution-more-secure-with-verifiable-oci-packaged-skills/",
+    "seen_at": "2026-12-21T09:29:30+09:00"
+  },
+  {
+    "url": "https://zenn.dev/zozotech/articles/aeb3beabcc3697",
+    "seen_at": "2026-12-21T09:29:30+09:00"
+  },
+  {
+    "url": "https://zenn.dev/amanoese/articles/gemma4-ltx-3080ti-local",
+    "seen_at": "2026-12-21T09:29:30+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/trust-in-depth-at-work-let-agents-do-more-on-your-terms/",
+    "seen_at": "2026-12-21T09:29:30+09:00"
+  },
+  {
+    "url": "https://qiita.com/yuji_hashimoto/items/4cd2b338f3edbe357108",
+    "seen_at": "2026-12-21T09:29:30+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.23791",
+    "seen_at": "2026-12-21T09:29:30+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-churchill-downs-prepared-paddock-pro-for-derby-scale-on-amazon-bedrock/",
+    "seen_at": "2026-12-21T09:29:30+09:00"
+  },
+  {
+    "url": "https://zenn.dev/suna/articles/9bbc6f6e901748",
+    "seen_at": "2026-12-21T09:29:30+09:00"
+  },
+  {
+    "url": "https://zenn.dev/maura/articles/82db1011a1871d",
+    "seen_at": "2026-12-21T09:29:30+09:00"
+  },
+  {
+    "url": "https://zenn.dev/usia2525/articles/loyal_6gb_rtx2070_trial",
+    "seen_at": "2026-12-21T09:29:30+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/",
+    "seen_at": "2026-12-21T09:29:30+09:00"
+  },
+  {
+    "url": "https://zenn.dev/ai_secretary/articles/9a012a39429b49",
+    "seen_at": "2026-12-21T09:29:30+09:00"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+    "seen_at": "2026-12-21T09:29:30+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+    "seen_at": "2026-12-21T09:29:30+09:00"
+  },
+  {
+    "url": "https://www.publickey1.jp/blog/26/state_of_java_script_2026ai.html",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://zenn.dev/logickit/articles/logickit-normative-ai-agents-08",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://zenn.dev/tokeisan081/articles/zcommunity-post-0145",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://qiita.com/Aoi1215/items/d349deef8446ea72f84a",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://www.publickey1.jp/blog/26/ipa_2.html",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://zenn.dev/sky621/articles/7065e130d6d590",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://zenn.dev/idnet/articles/2b449e1f930d02",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://qiita.com/ai_shinkan/items/b1e09c058e3c477a3580",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/19/datasette-io/",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://zenn.dev/ai_daigakusei/articles/claude-code-skills-publish-without-personal-info",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://zenn.dev/7thcode/articles/be4ccb8db4fc10",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://qiita.com/gentlech/items/837509da55edbbf9aad0",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/news/article/2612/21/2000004214/",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://zenn.dev/i_shinya/articles/orca-fork-intro",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://zenn.dev/sugawara_ai/articles/ai-news-20261208",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://qiita.com/minahow3/items/36f6af63da28af4d2ab9",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://kn.itmedia.co.jp/kn/article/2612/21/2000004194/",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://zenn.dev/enjoydarts/articles/4f318c1dfba6e5",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://zenn.dev/ryuji_kokawa/articles/410fe22eb6a0f3",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://zenn.dev/yabutalc/articles/ea2fc15bd6f6b2",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://zenn.dev/xtm_blog/articles/ai-and-imagination",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://zenn.dev/dosquats/articles/claude-code-tips-for-non-engineers",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://zenn.dev/dyama/articles/c64583b0431fe6",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://zenn.dev/y24be/articles/horse-racing-ai-with-muse",
+    "seen_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "url": "https://zenn.dev/pppp303/articles/1121070bcaacc5",
+    "seen_at": "2026-12-21T09:30:07+09:00"
   }
 ]

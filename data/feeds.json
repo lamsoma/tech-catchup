@@ -1,5 +1,189 @@
 [
   {
+    "id": "089c851ac376",
+    "url": "https://www.itmedia.co.jp/aiplus/article/2612/21/2000004215/",
+    "title": "Meta、ローカルで動作するAIモデル「Muse Glimmer 1.5」公開 動画入力にも対応",
+    "source": "ITmedia AI+",
+    "source_type": "news",
+    "published": "2026-12-21T08:29:15+09:00",
+    "fetched_at": "2026-12-21T09:30:07+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "Metaはローカルで動作するオープンウェイトのAIモデル「Muse Glimmer 1.5」を公開した。\n300億パラメータで動画入力や約105万トークンのコンテキストに対応し、400億未満で首位を獲得した。\n4ビット量子化版や推論エンジンが用意され、Apache 2.0ライセンスで商用利用が可能である。",
+    "impact": "大規模なコンテキスト処理と動画入力に対応した高性能なオープンウェイトモデルがローカル環境で利用可能になり、オンデバイスAIの適用範囲が大きく広がる。",
+    "tags": [
+      "LocalLLM",
+      "Multimodal",
+      "Quantization",
+      "LLM"
+    ]
+  },
+  {
+    "id": "4447de07f652",
+    "url": "https://www.itmedia.co.jp/news/article/2612/21/2000004162/",
+    "title": "日本のAIは米中に振り回され続けるのか 3人の識者に聞く「ソブリンAI」の本当の意味",
+    "source": "ITmedia AI+",
+    "source_type": "news",
+    "published": "2026-12-21T08:00:00+09:00",
+    "fetched_at": "2026-12-21T09:30:07+09:00",
+    "category": "AI情勢・トレンド",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "米国による先端AIモデルのアクセス制限などを背景に、日本における「ソブリンAI」の本当の意味を識者3人が議論している。\n国産モデルの構築や国内へのデータ配置だけにとどまらない、日本企業が見落としがちな多角的な論点を提示している。\n政策、モデル開発、企業支援の第一線の視点から、地政学的リスクとAI活用の関係性を浮き彫りにしている。",
+    "impact": "ITコンサルタントや企業のAI戦略策定において、地政学的リスクやインフラの自主性に関する重要な視点を提供してくれる。",
+    "tags": [
+      "Cloud",
+      "Security",
+      "Research"
+    ]
+  },
+  {
+    "id": "3926ca6fd113",
+    "url": "https://zenn.dev/r3dtuxedo/articles/3346a9c3fbbb5f",
+    "title": "プロンプトは依頼し、スクリプトは強制する: Cloudflare がセキュリティ監査スキルにハーネスを組み込んだ理由",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-21T03:03:40+09:00",
+    "fetched_at": "2026-12-21T09:30:07+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "Cloudflareがセキュリティ監査スキルの仕組みを刷新し、プロンプト主導から決定論的スクリプトへ移行した。\nLLM同士の同意によるハルシネーションやカバレッジのばらつきを防ぐため、計画やマージをNode.js等へ移管した。\nLLMの役割を読み取り専用のレビューと独立チェッカーに限定し、品質と検証の信頼性を大幅に向上させている。",
+    "impact": "コーディングエージェントの実務運用において、LLMの自律的な暴走を防ぎ品質を担保するためのアーキテクチャ設計として極めて有用な知見が得られる。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Security",
+      "Testing"
+    ]
+  },
+  {
+    "id": "a57a85df2c10",
+    "url": "https://zenn.dev/rin_agent_audit/articles/agent-operations-audit",
+    "title": "長くなったAGENTS.mdと、止まらない定期タスクを監査する",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-21T00:12:59+09:00",
+    "fetched_at": "2026-12-21T09:30:07+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "SaaS開発チームにおける長大化したAGENTS.md（AI指示書）の弊害と、その監査・見直しの手法を取り上げている。\n例外や注意書きの追加により指示が埋もれる課題に対し、小規模開発チームでの定期的なタスク監査の重要性を指摘している。\nコーディングエージェントの運用において、プロンプトの肥大化を防ぎガバナンスを効かせるための実践的な知見を提供している。",
+    "impact": "複数名でのAI駆動開発において、エージェントの指示書管理や品質統制を維持するための実用的な運用ルールと改善アプローチが学べる。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Productivity",
+      "DevOps"
+    ]
+  },
+  {
+    "id": "23bac4540fd8",
+    "url": "https://zenn.dev/jackgaven_ai/articles/88b1aaf825e6ce",
+    "title": "Claude Agent SDKとMCP連携の設計パターン：stop_reason・Hook・.mcp.json分離",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-20T23:56:25+09:00",
+    "fetched_at": "2026-12-21T09:30:07+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "Claude Agent SDKとMCP連携を用いた本番ワークフロー設計のパターンを解説している。\nループ終了の決定論的な制御、フックの許可評価順序、チーム向け.mcp.jsonの分離を取り上げている。\nプロトタイプから本番運用へスケールさせる際に陥りがちな失敗を防ぐ設計手法を提示している。",
+    "impact": "AIエージェントを業務システムのパイプラインや開発支援基盤に組み込む際のセキュリティ・品質保証・制御設計の標準的な知見となる。",
+    "tags": [
+      "Agent",
+      "CodingAgent",
+      "Security",
+      "AISF"
+    ]
+  },
+  {
+    "id": "e0e7de558fc2",
+    "url": "https://zenn.dev/chataclaw/articles/4fdd95a4750e03",
+    "title": "Claude Codeが.envを読む前に止める: シークレットと個人情報を109個のルールで検査するsensitive-canary",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-20T17:39:34+09:00",
+    "fetched_at": "2026-12-21T09:30:07+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "Claude Codeが意図せず設定ファイルや機密情報を読み込むリスクを防ぐ検証ツールを紹介している。\nsensitive-canaryを用いて特定のファイル読み込みを実行手前でブロックする仕組みを説明している。\n機密データがAPIへ送信されるのを未然に防ぎ、コーディングエージェントの安全性を高める。",
+    "impact": "組織開発へのコーディングエージェント導入におけるセキュリティガバナンスと情報漏洩リスク対策の具体的な実装例として極めて有用。",
+    "tags": [
+      "CodingAgent",
+      "Security",
+      "AISF",
+      "Tool"
+    ]
+  },
+  {
+    "id": "f402122c2fa0",
+    "url": "https://zenn.dev/chataclaw/articles/17349f24314440",
+    "title": "LLMに暗算をさせない: 計算、日付、乱数を21個のツールに任せるcalc-mcp",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-20T17:38:49+09:00",
+    "fetched_at": "2026-12-21T09:30:07+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "LLMの暗算や標準的な数値計算の誤差を補うための専用ツール群「calc-mcp」を紹介している。\n計算、日付、乱数処理などを外部ツールに任せることで正確な結果を担保するアプローチを示す。\nAIアシスタントの出力精度を高めるためのMCPサーバー活用の具体例となっている。",
+    "impact": "LLMアプリやエージェント開発において、ハルシネーションや数値処理の精度不足を防ぐアーキテクチャ設計の参考になる。",
+    "tags": [
+      "Agent",
+      "Tool",
+      "Backend"
+    ]
+  },
+  {
+    "id": "46b34e6ce1fe",
+    "url": "https://zenn.dev/s0u7a/articles/llm-agent-delegation-contract",
+    "title": "LLMエージェントへの委任で踏んだ失敗3つと、実際に回している「完了契約」とブリーフの型",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-20T16:14:43+09:00",
+    "fetched_at": "2026-12-21T09:30:07+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "複数のサブエージェントを並列に走らせて開発と運用を任せる体制での失敗と対策をまとめている。\nモデルの性能よりも委任の仕方に起因する事故が多い点に着目し、具体的な失敗を3つ挙げている。\n再発防止策として、委任ブリーフの型と完了契約の2つの仕組みをテンプレート付きで提案している。",
+    "impact": "複数エージェントによる自律開発フローを実務でスケールさせる際のマネジメント手法や、プロンプト・指示出しのベストプラクティスとして直接応用できる。",
+    "tags": [
+      "Agent",
+      "CodingAgent",
+      "Productivity",
+      "Tool"
+    ]
+  },
+  {
+    "id": "0f593277495a",
+    "url": "https://arxiv.org/abs/2612.28848",
+    "title": "Kwen: From Post-Trained Qwen to Fixed-State Recurrence",
+    "source": "arXiv",
+    "source_type": "paper",
+    "published": "2026-12-17T23:55:13+09:00",
+    "fetched_at": "2026-12-21T09:30:07+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "Qwenモデルの注意機構を固定サイズ再帰状態に変換することで、コンテキスト長に伴うKVキャッシュの肥大化を解消するKwen手法を提案した。\n教師モデルの指導の下でパラメータ転移と再帰レイヤーへの適応を行い、知識・数学・コーディングタスクの性能を維持している。\n4Bモデルでは入力128Kトークン時にキャッシュサイズを大幅に削減しつつ、エンドツーエンドの実行速度を高速化することに成功した。",
+    "impact": "長文脈を扱うローカルLLMやオンデバイス推論において、メモリ使用量を劇的に抑えつつ性能を維持する実用的なモデル変換・最適化アプローチを提供する。",
+    "tags": [
+      "LocalLLM",
+      "Quantization",
+      "PostTraining",
+      "Research"
+    ],
+    "authors": [
+      "Jiajun Huang",
+      "Chengyuan Li",
+      "Feiyu Yin",
+      "TungYu Yeung"
+    ]
+  },
+  {
     "id": "a9e1d09a5077",
     "url": "https://qiita.com/savor-speedup-dotage/items/18b8ca84689c6eb792a2",
     "title": "Text-to-SQLエージェントの評価コストを大幅削減する「ハイブリッド評価手法」の要点と実務適用",
