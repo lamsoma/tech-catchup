@@ -1,5 +1,22 @@
 [
   {
+    "id": "fcc21e285f77",
+    "book_title": "パラドックス思考",
+    "tags": [],
+    "updated_at": "2026-12-22",
+    "chapters": [
+      {
+        "id": "2a57cd0cbbf0",
+        "chapter_title": "第1章: パラドックス思考とは",
+        "content": "1. 感情パラドックスを受容して、悩みを緩和する\n1. 感情パラドックスを編集して、問題の解決策を見つける\n1. 感情パラドックスを利用して、創造性を最大限に高める",
+        "tags": [],
+        "created_at": "2026-12-22",
+        "issue_number": 15,
+        "issue_url": "https://github.com/lamsoma/tech-catchup/issues/15"
+      }
+    ]
+  },
+  {
     "id": "9d7110050334",
     "book_title": "aligned",
     "tags": [],
