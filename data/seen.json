@@ -1730,5 +1730,253 @@
   {
     "url": "https://zenn.dev/penguin_2026/articles/459ffd998855fa",
     "seen_at": "2026-12-21T10:34:17+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
+    "seen_at": "2026-12-22T11:44:45+09:00"
+  },
+  {
+    "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+    "seen_at": "2026-12-22T11:44:45+09:00"
+  },
+  {
+    "url": "https://zenn.dev/miyan/articles/claude-code-mods-guide",
+    "seen_at": "2026-12-22T11:44:45+09:00"
+  },
+  {
+    "url": "https://zenn.dev/suisei498/articles/c86cde57aa5d19",
+    "seen_at": "2026-12-22T11:44:45+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.28382",
+    "seen_at": "2026-12-22T11:44:45+09:00"
+  },
+  {
+    "url": "https://openai.com/index/introducing-gpt-live-1-2",
+    "seen_at": "2026-12-22T11:44:45+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/",
+    "seen_at": "2026-12-22T11:44:45+09:00"
+  },
+  {
+    "url": "https://zenn.dev/engchina/articles/2c96c139904a50",
+    "seen_at": "2026-12-22T11:44:45+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.29296",
+    "seen_at": "2026-12-22T11:44:45+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.28238",
+    "seen_at": "2026-12-22T11:44:45+09:00"
+  },
+  {
+    "url": "https://zenn.dev/yuuichie/articles/df1ac80ba08018",
+    "seen_at": "2026-12-22T11:44:45+09:00"
+  },
+  {
+    "url": "https://zenn.dev/starken/articles/claude-code-sandbox-git-curl-fails",
+    "seen_at": "2026-12-22T11:44:45+09:00"
+  },
+  {
+    "url": "https://openai.com/business/customer-stories/qodo",
+    "seen_at": "2026-12-22T11:44:45+09:00"
+  },
+  {
+    "url": "https://zenn.dev/bitkey_dev/articles/1378dc6b088919",
+    "seen_at": "2026-12-22T11:44:45+09:00"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/18/hang-xu/",
+    "seen_at": "2026-12-22T11:44:45+09:00"
+  },
+  {
+    "url": "https://openai.com/index/faster-inference-with-etched",
+    "seen_at": "2026-12-22T11:44:45+09:00"
+  },
+  {
+    "url": "https://zenn.dev/lube8163/articles/e9e1cdab6f64da",
+    "seen_at": "2026-12-22T11:44:45+09:00"
+  },
+  {
+    "url": "https://zenn.dev/getapipro/articles/6cc52ca900c02f",
+    "seen_at": "2026-12-22T11:44:45+09:00"
+  },
+  {
+    "url": "https://zenn.dev/handy_inc/articles/900f35a23507e7",
+    "seen_at": "2026-12-22T11:44:45+09:00"
+  },
+  {
+    "url": "https://zenn.dev/daimo0120/articles/9a9a04b8c91388",
+    "seen_at": "2026-12-22T11:44:45+09:00"
+  },
+  {
+    "url": "https://openai.com/index/voyager",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/news/article/2612/22/2000004275/",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://www.publickey1.jp/blog/26/jetbrainsidejetbrains_focusai.html",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://zenn.dev/laiken/articles/20261222-learning-watch",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://zenn.dev/hitomi_mep/articles/ac-selection-ai-review-python",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://qiita.com/xdaily/items/d6475fae14bea7785bbd",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://openai.com/index/gpt-ada-physics",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://kn.itmedia.co.jp/kn/article/2612/22/2000004243/",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://www.publickey1.jp/blog/26/bun_15javascripttypescriptaot.html",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://zenn.dev/gixo/articles/rag-search-query-by-llm",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://zenn.dev/flinters_blog/articles/4be7d95d7a461b",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://zenn.dev/dokokichi/articles/ea5d6bee12cd27",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://qiita.com/nico2333/items/7cdf8c4406a3bc341943",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://openai.com/index/next-generation-game-development",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/legacy-etl-migration-with-snaplogic-and-amazon-bedrock-agentcore/",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/news/article/2612/22/2000004273/",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://zenn.dev/trellis/articles/grok-build-cloud-mac-local-llm",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://zenn.dev/hachihou_system/articles/63fb072d3be3ba",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://zenn.dev/tpdd_gm/articles/local-llm-daily-job-failures",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://qiita.com/mikaka/items/98356a328c47c571e00b",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/21/datasette-files/",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.31600",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-efav5-nearly-a-decade-of-engineering-in-the-making/",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/aiplus/article/2612/22/2000004271/",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://zenn.dev/deepgroove_blog/articles/openclaw-slack-loop-engineering",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://zenn.dev/yoshinori_oota/articles/02d84b9d04a88b",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/aiplus/article/2612/22/2000004270/",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://zenn.dev/xtm_blog/articles/cc932a4e3da403",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://zenn.dev/keiji_ai_japan/articles/5f4bf4947b293e",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://zenn.dev/kimkiyong/articles/a7a6d41c92b34e",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://zenn.dev/tama_program/articles/clip-line-chart-overlay-limit",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://zenn.dev/neko3cs/articles/can-ai-create-native-exe-file-revisited",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/aiplus/article/2612/22/2000004268/",
+    "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://zenn.dev/okanenoitte/articles/cf856ddb532abe",
+    "seen_at": "2026-12-22T11:56:51+09:00"
   }
 ]

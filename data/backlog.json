@@ -1,494 +1,6 @@
 [
   {
     "item": {
-      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
-      "title": "Introducing GLM 5.4 on Amazon Bedrock",
-      "published": "2026-12-19T04:10:24+09:00",
-      "source": "AWS",
-      "source_type": "news",
-      "id": "8ca9653b2f31"
-    },
-    "triage": {
-      "category": "AI情勢・トレンド",
-      "priority_flag": "NORMAL",
-      "relevance_score": 4,
-      "summary": "Z.aiの最新フラグシップモデル「GLM 5.4」がAmazon Bedrockで利用可能になった。\nコンソールからの手動テスト、Python APIからの呼び出し方法、OpenCodeとの連携手順を紹介している。\n実務環境において新たなLLMの選択肢をBedrock経由で迅速に検証・導入できる。",
-      "impact": "マルチモデル戦略をとるシステムにおいて、新たな基盤モデルの評価およびAI駆動コーディングへの応用が進めやすくなる。",
-      "tags": [
-        "LLM",
-        "AWS",
-        "Python",
-        "Tool"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
-      "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
-      "title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
-      "published": "2026-12-19T02:00:00+09:00",
-      "source": "NVIDIA",
-      "source_type": "news",
-      "id": "6c0fefd37be6"
-    },
-    "triage": {
-      "category": "ローカルLLM",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "NVIDIAが推論エンジンをモジュール化されたDynamoコンテナで実行する最適化手法を解説している。\nvLLM、SGLang、TensorRT-LLMなどの最適化を通じてGPUのスループット向上を図る。\n推論インフラのコンテナ設計とスループット最大化の実務的なアプローチを提供する。",
-      "impact": "LLMのオンプレミス・クラウド上のローカル推論環境において、推論コスト削減とスループット向上の設計に直結する。",
-      "tags": [
-        "LocalLLM",
-        "ML",
-        "Architecture",
-        "Cloud"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
-      "url": "https://zenn.dev/miyan/articles/claude-code-mods-guide",
-      "title": "Claude Code Mods入門：JS/TSで画面とツール呼び出しを書き換える拡張",
-      "published": "2026-12-18T23:23:51+09:00",
-      "source": "Zenn",
-      "source_type": "article",
-      "id": "6defb9bcbc9d"
-    },
-    "triage": {
-      "category": "エージェント・開発",
-      "priority_flag": "NORMAL",
-      "relevance_score": 4,
-      "summary": "Claude Codeの設定フックや拡張機能を用いて画面やツール呼び出しを書き換える手法を解説している。\nコンテキスト残量の可視化や危険なコマンドの実行前ブロック、カスタム指標の表示を実現する。\n外側からのフックを活用してコーディングエージェントの挙動を安全かつ柔軟に制御できる。",
-      "impact": "開発環境におけるコーディングエージェントの安全なガバナンスと、開発者体験（DX）の向上に応用できる。",
-      "tags": [
-        "Agent",
-        "CodingAgent",
-        "TypeScript",
-        "Productivity"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
-      "url": "https://zenn.dev/suisei498/articles/c86cde57aa5d19",
-      "title": "家の PC で 125B のローカル AI を動かし、問題集の正解番号を点検させた — 12問全部見つけたが6倍遅い",
-      "published": "2026-12-18T16:36:51+09:00",
-      "source": "Zenn",
-      "source_type": "article",
-      "id": "22c320a238a1"
-    },
-    "triage": {
-      "category": "ローカルLLM",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "家庭用PC環境で125Bパラメータの巨大ローカルLLMを実際に稼働させた検証結果を報告している。\nハードウェアの制約下における実効速度や、実際のテキスト点検タスクでの挙動を詳細に測定した。\n巨大モデルの一部のみがアクティブ化する仕組みの動作感や、実用上のパフォーマンスの知見が得られる。",
-      "impact": "オンデバイスやローカル環境での超大型モデルの運用限界や実用性を評価する際の貴重な個人検証データとして活用できる。",
-      "tags": [
-        "LocalLLM",
-        "Hardware",
-        "Evaluation"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
-      "url": "https://arxiv.org/abs/2612.28382",
-      "title": "WorldSeek-Embedding-Mini: 196 MB Multimodal Embeddings via Grid-Native Distillation",
-      "published": "2026-12-17T19:50:59+09:00",
-      "authors": [
-        "Dailiang Wen",
-        "Zhaocheng Lin",
-        "Yijun Liang",
-        "Zhaokai Liang"
-      ],
-      "source": "arXiv",
-      "source_type": "paper",
-      "id": "f2b5d6e146ed"
-    },
-    "triage": {
-      "category": "ローカルLLM",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 5,
-      "summary": "196MBの超小型マルチモーダル埋め込みモデル「WorldSeek-Embedding-Mini」の開発手法を提案している。\n低ビット展開フォーマットを前提としたグリッドネイティブ蒸留により、小サイズながら高精度を達成した。\n量子化後ではなく圧縮形式のまま学習を行うことで、モバイル端末での高速推論と高い性能を両立している。",
-      "impact": "エッジデバイスやオンデバイス環境向けの軽量モデル開発および量子化・蒸留の新しいアプローチとして技術的示唆が大きい。",
-      "tags": [
-        "LocalLLM",
-        "Quantization",
-        "Multimodal",
-        "Research"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
-      "url": "https://openai.com/index/introducing-gpt-live-1-2",
-      "title": "Introducing GPT-Live-1.2 with full-duplex video",
-      "published": "2026-12-18T17:00:00+09:00",
-      "source": "OpenAI",
-      "source_type": "news",
-      "id": "3aeade938fba"
-    },
-    "triage": {
-      "category": "AI情勢・トレンド",
-      "priority_flag": "NORMAL",
-      "relevance_score": 4,
-      "summary": "OpenAIが全二重ビデオ機能を備えた「GPT-Live-1.2」をChatGPTおよびAPI向けに発表した。\nユーザーの画面や視覚情報をリアルタイムで認識しながら、音声で双方向の対話を行うことができる。\nマルチモーダルなインタラクションの遅延と表現力がさらに向上し、応用範囲が広がっている。",
-      "impact": "リアルタイムの音声・映像処理を前提とした新しいAIアプリケーションやカスタマーサポートシステムの設計に影響を与える。",
-      "tags": [
-        "Multimodal",
-        "LLM",
-        "Tool"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
-      "url": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/",
-      "title": "Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore",
-      "published": "2026-12-19T03:17:12+09:00",
-      "source": "AWS",
-      "source_type": "news",
-      "id": "e1aff37a12f5"
-    },
-    "triage": {
-      "category": "エージェント・開発",
-      "priority_flag": "NORMAL",
-      "relevance_score": 4,
-      "summary": "Amazon Bedrock AgentCoreのオブザーバビリティ機能を用いたAIエージェントのコスト可視化手法を解説している。\n実行パスが動的に変わるエージェントのコストをセッションやトレース単位で追跡・配賦する方法を説明している。\nコストアラームの設定や、タスク成功率に対するコスト効率のスコアリング手法について網羅している。",
-      "impact": "本番環境で稼働するAIエージェントの費用対効果を測定し、運用コストの予測とガバナンスを効かせるための実用的な知見が得られる。",
-      "tags": [
-        "Agent",
-        "AWS",
-        "DevOps",
-        "Evaluation"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
-      "url": "https://zenn.dev/engchina/articles/2c96c139904a50",
-      "title": "Qwen4-35B-A3B（Q8）と Qwen3.8-Flash-Next（Q4）はどちらが賢いか──同じ 109 問を解かせて比べた",
-      "published": "2026-12-18T22:35:59+09:00",
-      "source": "Zenn",
-      "source_type": "article",
-      "id": "575a53573c82"
-    },
-    "triage": {
-      "category": "ローカルLLM",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "Qwen4-35B-A3B（Q8）とQwen3.8-Flash-Next（Q4）の性能比較を行った実測検証記事。\n4基のRTX 4090環境を用いて、速度と賢さ（109問のベンチマーク）をそれぞれ評価している。\n新世代の8ビット量子化モデルと、大規模かつ4ビット量子化されたモデルの実用的な差を比較している。",
-      "impact": "ハードウェアリソースが限られた環境における最新オープンウェイトモデルの選択や量子化の判断材料になる。",
-      "tags": [
-        "LocalLLM",
-        "Quantization",
-        "LLM"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
-      "url": "https://arxiv.org/abs/2612.29296",
-      "title": "Executable contracts and version selection govern capability retention in artificial intelligence agents",
-      "published": "2026-12-18T03:11:38+09:00",
-      "authors": [
-        "Tianyi Yu",
-        "Lilin Wang"
-      ],
-      "source": "arXiv",
-      "source_type": "paper",
-      "id": "04c18d1136c4"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "AIエージェントがセッション間でコードや制御ソフトを引き継ぐ際の機能劣化を防ぐフレームワークTENETを提案した。\n実行可能な契約と暗号学的ハッシュを用いて、計算上のアイデンティティと資格権限を分離しガバナンスを強制する。\n1,70万を超えるシミュレーションを通じて、継続的な移行における品質保証やライン損失の抑制効果を実証している。",
-      "impact": "AIエージェントによる自動開発環境や複数セッションにまたがるコード生成パイプラインにおいて、品質管理とガバナンスを担保する重要な学術的アプローチを提供する。",
-      "tags": [
-        "AISF",
-        "Agent",
-        "Evaluation",
-        "Research"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
-      "url": "https://arxiv.org/abs/2612.28238",
-      "title": "A Fusion of Minds: Multi-Teacher On-Policy Distillation across Dynamic Depth",
-      "published": "2026-12-17T18:17:04+09:00",
-      "authors": [
-        "Runyang You",
-        "Zhiyuan Liu",
-        "Juntao Cheng",
-        "Tiezheng Yu",
-        "Yongqi Li"
-      ],
-      "source": "arXiv",
-      "source_type": "paper",
-      "id": "4c6fb7391211"
-    },
-    "triage": {
-      "category": "ローカルLLM",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 5,
-      "summary": "複数教師モデルのオンポリシー蒸留において、中間層の予測を動的に統合するDepth-MOPD手法を提案した。\n最終出力だけでなく中間層のギャップに着目し、学習時の計算量を39.7%削減しつつベース・専門モデル間の性能差を大幅に縮小した。\n数学・コーディング等のタスクで従来の手法を上回るリカバリ性能と効率性を実証している。",
-      "impact": "LLMのPost-trainingや蒸留プロセスにおいて、計算コストを抑えながら特定ドメイン特化型モデルを高効率に育成するための強力な技術的ブレイクスルーとなる。",
-      "tags": [
-        "PostTraining",
-        "LocalLLM",
-        "Research",
-        "ML"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
-      "url": "https://zenn.dev/yuuichie/articles/df1ac80ba08018",
-      "title": "475.3 GiBのDeepSeek-V4.1-Flash-1214を32 GB M1 Pro Macと外付けUSB HDDで動かした話",
-      "published": "2026-12-18T22:27:12+09:00",
-      "source": "Zenn",
-      "source_type": "article",
-      "id": "0f8b6ba36ee1"
-    },
-    "triage": {
-      "category": "ローカルLLM",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "大規模なDeepSeekモデルを、32GBメモリのMacと外付けHDDというリソース制限下で動作させる検証が行われた。\nC++20製のローカル推論サーバーを利用して、物理メモリを超える巨大な重みデータを効率的にストリーミング処理した。\nハードウェアの制約が大きい環境でも、適切な推論サーバーを用いることで超大型モデルの実行可能性を示す好例である。",
-      "impact": "PCのメモリ容量を大きく超える巨大なオープンウェイトモデルを、限られたハードウェア環境でローカル実行するための実践的な知見が得られる。",
-      "tags": [
-        "LocalLLM",
-        "Quantization",
-        "Tool"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
-      "url": "https://zenn.dev/starken/articles/claude-code-sandbox-git-curl-fails",
-      "title": "Claude Codeのサンドボックスでgitやcurlが失敗する2つの原因",
-      "published": "2026-12-19T00:40:56+09:00",
-      "source": "Zenn",
-      "source_type": "article",
-      "id": "ad9920ce9508"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "Claude Codeのサンドボックス環境において、gitやcurlの実行が失敗する具体的な2つの原因と切り分け方法を解説している。\n通信がタイムアウトで切断される現象や、gitコマンドが部分的にしか成功しない挙動の背景にあるトラブルシューティングをまとめている。\nAIコーディングエージェントを開発環境に導入した際に直面する、インフラやサンドボックス起因のエラー対応の知見を提供する。",
-      "impact": "開発環境にAIコーディングエージェントを導入する際、サンドボックス特有のコマンド実行失敗の原因を迅速に切り分け、環境構築のトラブルを解消できる。",
-      "tags": [
-        "CodingAgent",
-        "DevOps",
-        "AISF"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
-      "url": "https://openai.com/business/customer-stories/qodo",
-      "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
-      "published": "2026-12-18T09:00:00+09:00",
-      "source": "OpenAI",
-      "source_type": "news",
-      "id": "d0c14dbf5a76"
-    },
-    "triage": {
-      "category": "AI情勢・トレンド",
-      "priority_flag": "NORMAL",
-      "relevance_score": 4,
-      "summary": "OpenAI関連の最新アップデートとして、GPT-5.6がコードレビューの速度を向上させつつトークン消費量を削減したことが報告された。\nさらに次世代モデルのGPT-6では、ユーザーが実際に修正対応したバグ検出の割合が向上している。\nLLMの世代進化に伴い、開発現場におけるコードレビューの効率や実用的なバグ発見精度が着実に向上していることを示している。",
-      "impact": "最新LLMモデルのアップデートにより、AIを活用したコードレビューの処理速度や検出精度の向上が開発業務の効率化に直結する。",
-      "tags": [
-        "LLM",
-        "CodeReview",
-        "Productivity"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
-      "url": "https://zenn.dev/bitkey_dev/articles/1378dc6b088919",
-      "title": "AI はスクラムマスターになれるか？ SM がいないチームで 4 週間試してみた",
-      "published": "2026-12-19T00:00:05+09:00",
-      "source": "Zenn",
-      "source_type": "article",
-      "id": "c3abb9c50128"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "専任のスクラムマスターがいないチームで、AIを活用してイベント準備などの雑務を4週間試行した。\nスクラムマスターの視点やイベント運営の補助としてAIを導入し、チームの生産性と運用プロセスを検証した。\n開発組織へのAI導入における実践的な知見と、スクラムプロセスへの適用可能性が示されている。",
-      "impact": "開発組織へのAI導入や、アジャイル開発プロセスにおけるAIエージェントの活用実態を評価する上で参考になる。",
-      "tags": [
-        "Agent",
-        "Productivity",
-        "AISF"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
-      "url": "https://simonwillison.net/2026/Dec/18/hang-xu/",
-      "title": "Quoting Hang Xu",
-      "published": "2026-12-18T17:03:51+09:00",
-      "source": "Simon Willison",
-      "source_type": "article",
-      "id": "d9b1f9b0879d"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "従来のMVPからの段階的な開発とは異なり、AI設計ツールは最初から広範で複雑な成果物を生成する特性を持つ。\nそのため、デザイナーはゼロから作る「ビルダー」ではなく、生成された機能から不要なものを削る「デコンストラクター」の役割に変化する。\nコーディングエージェント等のAIツールを活用した開発・設計の現場におけるパラダイムシフトを指摘している。",
-      "impact": "AI駆動開発の普及に伴う、エンジニアやデザイナーの役割の変化や品質管理・ガバナンスのあり方を考える示唆を与える。",
-      "tags": [
-        "Agent",
-        "CodingAgent",
-        "AISF"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
-      "url": "https://openai.com/index/faster-inference-with-etched",
-      "title": "From better models to faster inference with Etched",
-      "published": "2026-12-18T09:00:00+09:00",
-      "source": "OpenAI",
-      "source_type": "news",
-      "id": "d89c0cd582d7"
-    },
-    "triage": {
-      "category": "ローカルLLM",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "OpenAIモデルの推論処理をEtched社製チップ上で高速化することに成功した。\nわずか28時間でKimi-K3カーネルを構築・最適化し、推定性能上限の97%に到達した。\n専用ハードウェアを活用した推論の省メモリ化・高速化において高い実用性を示している。",
-      "impact": "LLMの推論インフラやハードウェア最適化の最前線を知る上で重要であり、大規模展開時のコスト削減に直結する。",
-      "tags": [
-        "LLM",
-        "Cloud",
-        "Architecture"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
-      "url": "https://zenn.dev/lube8163/articles/e9e1cdab6f64da",
-      "title": "VRAM 12GBのRTX 5070で、Qwen3.8-27Bをどこまで速く動かせるか",
-      "published": "2026-12-18T20:00:18+09:00",
-      "source": "Zenn",
-      "source_type": "article",
-      "id": "996f450b1999"
-    },
-    "triage": {
-      "category": "ローカルLLM",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "VRAM 12GBのRTX 5070環境でQwen3.8-27Bの4ビット版をllama.cppで動作させ検証している。\n1トークン生成に107ミリ秒かかる中、GPUの計算は23ミリ秒に留まりCPU処理がボトルネックとなっている。\n限られたVRAM環境における大規模モデルのオンデバイス実行時の挙動とパフォーマンスの知見が得られる。",
-      "impact": "ローカル環境で大型モデルを動かす際のボトルネックやハードウェア性能の限界を把握するのに役立ちます。",
-      "tags": [
-        "LocalLLM",
-        "Quantization",
-        "LLM",
-        "Python"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
-      "url": "https://zenn.dev/getapipro/articles/6cc52ca900c02f",
-      "title": "AI動画生成パイプラインを1モデルで完結させない設計：4エンジン分業と非同期403対策",
-      "published": "2026-12-19T04:16:10+09:00",
-      "source": "Zenn",
-      "source_type": "article",
-      "id": "3896acd8d37d"
-    },
-    "triage": {
-      "category": "エージェント・開発",
-      "priority_flag": "NORMAL",
-      "relevance_score": 4,
-      "summary": "EC向けAI動画生成において単一モデルでの完結は文字崩れやコスト肥大の壁に直面する。\n1本の絵コンテをロール別に4つのエンジンへ割り振る分業パイプライン設計を実務的に解説している。\nペイロード肥大や同期タイムアウトなど本番導入時の具体的なトラブル対策も網羅されている。",
-      "impact": "マルチモーダルAIを実務の自動化パイプラインに組み込む際のスケーラビリティと品質担保の設計指針になります。",
-      "tags": [
-        "Multimodal",
-        "Architecture",
-        "Backend",
-        "Tool"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
-      "url": "https://zenn.dev/handy_inc/articles/900f35a23507e7",
-      "title": "【自作 PR Board】「AIの並列開発で自分がマルチタスク化する問題」をなんとかしたい話",
-      "published": "2026-12-18T23:48:45+09:00",
-      "source": "Zenn",
-      "source_type": "article",
-      "id": "5cf83350cbfd"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "Claude Codeを用いたAIエージェントの並列開発で生じるエンジニア自身のマルチタスク化の課題を取り上げている。\n複数のエージェントが同時に異なるタスクを進める環境下で、人間の認知負荷を軽減するための工夫を紹介している。\nAI駆動開発の現場におけるチーム運用のリアルな課題と試行錯誤の知見が共有されている。",
-      "impact": "複数エージェントによる並列開発を組織導入する際の、開発者の負荷管理やワークフロー設計の参考になります。",
-      "tags": [
-        "AISF",
-        "CodingAgent",
-        "Agent",
-        "Productivity"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
-      "url": "https://zenn.dev/daimo0120/articles/9a9a04b8c91388",
-      "title": "複数のAIエージェントを3台のマシンで並行して動かす(後編): 困りごとをツールに変えた1週間",
-      "published": "2026-12-18T18:00:05+09:00",
-      "source": "Zenn",
-      "source_type": "article",
-      "id": "bc093001ece2"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 4,
-      "summary": "複数のAIエージェントを3台のマシン（Mac・Linux・Windows）で並行稼働させてゲーム開発を行う手法の後編。\nMac上のエージェントからSSH経由で各マシンへファイル編集やコマンド実行を行う運用体制を解説している。\nタスクの割り当てからツールの運用まで、AI駆動開発をスケールさせるための実践的なノウハウを提供している。",
-      "impact": "複数環境をまたいだコーディングエージェントの分散・並列運用のアーキテクチャや実務知見を得られます。",
-      "tags": [
-        "AISF",
-        "CodingAgent",
-        "DevOps",
-        "Agent"
-      ]
-    },
-    "evaluated_at": "2026-12-19T09:40:58+09:00"
-  },
-  {
-    "item": {
       "url": "https://zenn.dev/unote/articles/orca-multi-agent-guide",
       "title": "Claude Code・Codex・Antigravityをまとめて使える「Orca」が便利すぎる",
       "published": "2026-12-20T00:21:54+09:00",
@@ -1140,5 +652,477 @@
       ]
     },
     "evaluated_at": "2026-12-21T09:30:07+09:00"
+  },
+  {
+    "item": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/",
+      "title": "Calibrate LLM judges with human experts using dataset generation in Amazon Bedrock AgentCore evaluation",
+      "published": "2026-12-22T06:20:55+09:00",
+      "source": "AWS",
+      "source_type": "news",
+      "id": "f0ef3d66e0c0"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "AWSはAmazon Bedrock AgentCore評価機能におけるデータセット生成を用いたLLMジャッジの校正方法を発表した。\n保存されたセッションから校正セットを構築し、専門家のグランドトゥルースとスコアを比較して評価者を調整する。\nエージェントの変更を同一基準で測定できるよう、評価者とデータセットのバージョン管理を実現する。",
+      "impact": "AIエージェントの品質保証や評価プロセスの信頼性を高めるための実用的な検証ハーネス構築手法として直接活用できる。",
+      "tags": [
+        "Agent",
+        "Evaluation",
+        "AWS"
+      ]
+    },
+    "evaluated_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/hybridworks_10x/articles/1db34fd8f44e6f",
+      "title": "AIエージェントの各種モード、実はちゃんと理解していなかったので調べてみた",
+      "published": "2026-12-22T05:00:52+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "298f8451ab2b"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Claude CodeにおけるPlan Mode、Auto Mode、Permissions、Sandboxなどの各種制御機構について調査・整理している。\nAI駆動開発においてエージェントの挙動を安全にコントロールするためのハーネス設計の重要性を考察している。\n従来システムのサンドボックスの概念との違いを踏まえ、AIエージェントの制御機構の理解を深める内容となっている。",
+      "impact": "開発組織へのコーディングエージェント導入時における権限管理や安全な実行環境（サンドボックス）の設計・ガバナンス策定に直結する知見が得られる。",
+      "tags": [
+        "CodingAgent",
+        "Security",
+        "DevOps",
+        "AISF"
+      ]
+    },
+    "evaluated_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.31856",
+      "title": "Loose Bounds Move Bytes: Certifying Quantized KV Cache Reads",
+      "published": "2026-12-19T11:41:41+09:00",
+      "authors": [
+        "Yubo Gao",
+        "Junyan Zhang",
+        "Hong Chen",
+        "Yujie Bai",
+        "Haotian Wu"
+      ],
+      "source": "arXiv",
+      "source_type": "paper",
+      "id": "cc6814777201"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "KVキャッシュの量子化におけるGPUメモリ削減と、推論時の動的なエラー証明手法であるKeyWiを提案している。\nプレフィルクエリから選択した方向で符号付き係数を保存し、丸め誤差と省略コンポーネントを別々に境界づけている。\nLongBench等のベンチマークにおいて、従来のバンドノルム証人よりも多くの読み込みを証明し、処理を高速化する。",
+      "impact": "オンデバイスやリソース制限のある環境で大規模言語モデルを効率的かつ正確に動作させるための、KVキャッシュ最適化技術の知見を提供する。",
+      "tags": [
+        "LocalLLM",
+        "Quantization",
+        "Architecture",
+        "Research"
+      ]
+    },
+    "evaluated_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "item": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/",
+      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6 on AWS",
+      "published": "2026-12-22T04:58:28+09:00",
+      "source": "AWS",
+      "source_type": "news",
+      "id": "1d63b742de83"
+    },
+    "triage": {
+      "category": "AI情勢・トレンド",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "Claude Opus 5.6とClaude Sonnet 5.6がAmazon BedrockおよびClaude Platform on AWSで利用可能になった。\n両モデルの新機能やそれぞれの強み、組み合わせて活用する方法についての解説が含まれている。\nAWS環境上で最新のClaudeモデルを活用したアプリケーション開発を直ちに開始できるようになる。",
+      "impact": "AWS環境を基盤とするシステムにおいて、最新の高性能LLMを迅速にアーキテクチャに組み込んで評価・導入する道が開かれる。",
+      "tags": [
+        "LLM",
+        "AWS",
+        "Cloud"
+      ]
+    },
+    "evaluated_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.31867",
+      "title": "Loud Alarms, Missed Bugs: How Expert Personas and Prompt Framing Skew LLM Vulnerability Detection",
+      "published": "2026-12-19T11:57:27+09:00",
+      "authors": [
+        "Yang Lu",
+        "Wujie Xiong",
+        "Rabimba Karanjai",
+        "David Yu",
+        "Ivan Homoliak"
+      ],
+      "source": "arXiv",
+      "source_type": "paper",
+      "id": "466368ba6d1a"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "LLMによる脆弱性検出においてプロンプト指示がレビュー精度に与える影響を検証した論文である。\n専門家ペルソナを与えても実際の欠陥特定率は改善せずアラート頻度だけが偏ることが判明した。\nプロンプトの違いだけで検出件数とレビュー工数が大きく変動するため明確な評価基準を求めている。",
+      "impact": "AIコードレビューパイプラインを構築する際、無駄なペルソナ指定を避け、見逃しと誤検知のコストトレードオフに応じたプロンプト設計を行う必要性が明確になります。",
+      "tags": [
+        "AISF",
+        "CodeReview",
+        "Security",
+        "Evaluation"
+      ]
+    },
+    "evaluated_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.31639",
+      "title": "Beyond Selection: Recycling Noisy Real-World Preference Data for Post-Training",
+      "published": "2026-12-19T05:54:13+09:00",
+      "authors": [
+        "Junmo Kang",
+        "Wei Xu",
+        "Alan Ritter"
+      ],
+      "source": "arXiv",
+      "source_type": "paper",
+      "id": "fbacbdbee404"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "実ユーザーのノイズ混じりな選好データをPost-training用に再生するフレームワークを提案した。\n従来の有用なデータのみを残す選択方式に対し廃棄候補のクエリから新たなタスク指示を生成する。\n複数の評価ベンチマークにおいて既存データと混ぜて学習させることでモデル性能向上を確認した。",
+      "impact": "限られた実運用ログから高品質な学習データを増強できるようになり、ドメイン特化モデルのSFTやRLHFにおけるデータ調達コストを削減できます。",
+      "tags": [
+        "PostTraining",
+        "LocalLLM",
+        "LLM",
+        "Research"
+      ]
+    },
+    "evaluated_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/imochuhai/articles/0ccc6b91d1c0d5",
+      "title": "Claude Code の長い会話を --resume すると、1時間の前と後で費用が約10倍ちがった",
+      "published": "2026-12-22T01:58:16+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "9cc3850b3315"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Claude Codeの会話再開機能におけるプロンプトキャッシュ有効期限とAPI費用の実測レポートです。\n約14万トークンのセッション再開で10分後と70分後を比較し、キャッシュ切れで費用が約10倍跳ね上がることを実証しました。\n長時間の会話は再開せず要点を短い引き継ぎとして新規セッションを開始する運用ルールを提唱しています。",
+      "impact": "コーディングエージェントの実務運用において、プロンプトキャッシュTTLを意識したセッション分割を行うことでAPIコストを大幅に抑制できます。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.31630",
+      "title": "Mitigating Non-Determinism in LLM-Based Judges through Ensembling",
+      "published": "2026-12-19T05:41:12+09:00",
+      "authors": [
+        "Aayush Garg",
+        "Jordi Cabot",
+        "Renzo Degiovanni"
+      ],
+      "source": "arXiv",
+      "source_type": "paper",
+      "id": "d39e7237a620"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "LLM-as-a-Judgeにおける非決定性と判定ブレをアンサンブル手法によって低減する研究です。\n17種類のLLMと複数の集約戦略を比較し、多数決よりも厳格な完全一致（strict agreement）が優れることを示しました。\n同系統や異系列モデルの3者アンサンブルと完全一致判定を組み合わせることでF1スコアが0.80前後まで大幅改善しています。",
+      "impact": "AIによるコードレビューや自動テスト検証ハーネスの信頼性を向上させるため、複数LLMによる合意形成アーキテクチャの指針が得られます。",
+      "tags": [
+        "AISF",
+        "Evaluation",
+        "Testing",
+        "CodeReview"
+      ]
+    },
+    "evaluated_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/itoken_lab/articles/always-read-habits-as-skill",
+      "title": "毎回読ませる指示を Skill に移し、CLAUDE.md には1行だけ置いてみた結果",
+      "published": "2026-12-22T00:29:12+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "dbb9b8115be4"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "CLAUDE.mdの指示肥大化を防ぐため、ルールをAgent Skillsへ外出しする設計を検証した知見です。\n毎回読み込む基本ファイルは1行にとどめ、必要なタスク手順書をSkillとして動的に参照させる手法です。\n指示の見通し向上や、チームおよび複数リポジトリ間でのルール再利用性の改善を実証しています。",
+      "impact": "Claude Codeなどのコーディングエージェントを現場導入する際、コンテキスト長を節約しつつ保守性の高い設定管理アーキテクチャを構築できます。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "item": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/encoding-ai-discovered-document-linkage-rules-with-amazon-bedrock-and-amazon-redshift/",
+      "title": "Encoding AI-discovered document linkage rules with Amazon Bedrock and Amazon Redshift",
+      "published": "2026-12-22T04:00:09+09:00",
+      "source": "AWS",
+      "source_type": "news",
+      "id": "cff99e00cde8"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "Bedrockで非構造化文書間の突合ルールを抽出し、Redshiftの決定論的SQLに変換して実行する設計です。\n共通IDのない財務書類などの関連付けを生成AIで行わせつつ、本番照合はSQL化してコストと監査性を両立します。\n監査対応で重要となる決定論的な追跡可能性を維持しながら、大量データを安価に処理する手法です。",
+      "impact": "エンタープライズの監査・財務データ突合業務において、LLMの推論コストを抑えつつ説明責任を果たせる実用的なハイブリッドパイプラインを構築できます。",
+      "tags": [
+        "AWS",
+        "RAG",
+        "Database",
+        "Architecture"
+      ]
+    },
+    "evaluated_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/rdagentlabs/articles/llm-unit-dimension-pydantic-pint",
+      "title": "LLM の構造化出力では単位の正しさは守れない ― Pydantic × Pint で次元を照合する",
+      "published": "2026-12-22T08:41:03+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "ec2fa1b2fc6e"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "LLMの構造化出力において単位や次元の不一致が検出をすり抜ける問題を取り上げている。\nPydanticと単位計算ライブラリPintを組み合わせ、型と次元を自動照合する仕組みを解説する。\n論文からのデータ抽出などにおいて科学的数値の単位換算ミスやサイレントエラーを防ぐ。",
+      "impact": "LLMを用いたデータ抽出・RAGパイプラインにおいて、数値単位の誤りを自動検知しデータベース入力の整合性と信頼性を担保できる。",
+      "tags": [
+        "LLM",
+        "Agent",
+        "Python",
+        "Testing"
+      ]
+    },
+    "evaluated_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/ai_jikogakari/articles/f3564688ac0494",
+      "title": "Claude Code の rm -rf と git push --force を、実行前に PreToolUse フックで止める",
+      "published": "2026-12-22T00:25:54+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "d14b909d32be"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Claude Codeが破壊的コマンドを実行しようとした際に事前阻止するフック構成を提案している。\nPreToolUseフックを用い、rm -rfやgit push --forceなどを機械的に検出して実行前にブロックする。\nブロック理由を日本語で返却し、AI側に別の安全な実行手段を再考させる手法を提示する。",
+      "impact": "AIコーディングエージェントの誤操作による環境破壊や誤送信を防ぎ、チーム開発への安全性と導入ガバナンスを向上できる。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Security",
+        "Python"
+      ]
+    },
+    "evaluated_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/yasur34/articles/ffc8d007918430",
+      "title": "RTX 2060で検査台帳を実測：全文だと61.50秒、ロット別の原文抜粋だと0.42秒",
+      "published": "2026-12-21T20:15:29+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "15d146b473fa"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "ローカルLLM（RTX 2060）にて台帳全文と必要箇所の抜粋入力によるレスポンスを比較検証した。\n6万トークンの全文処理は中央値61.50秒で正解0件だったが、抜粋処理は0.42秒で高い正解率を示した。\nローカル環境の制限下では入力コンテキストの事前削減が応答速度と精度に決定的な差を生む。",
+      "impact": "リソースが限られるローカルLLM運用において、適切な前処理やRAGによるコンテキスト圧縮が実用化の鍵になることを定量的データで確認できる。",
+      "tags": [
+        "LocalLLM",
+        "RAG",
+        "Evaluation"
+      ]
+    },
+    "evaluated_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "item": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/cyber-security-llm-training-and-long-context-inference-at-trendai/",
+      "title": "Cyber security LLM training and long-context inference at TrendAI",
+      "published": "2026-12-22T03:57:41+09:00",
+      "source": "AWS",
+      "source_type": "news",
+      "id": "6a4a3c88ad08"
+    },
+    "triage": {
+      "category": "AI情勢・トレンド",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "TrendAIとAWSがセキュリティ特化LLMの長文コンテキスト推論性能と推論品質を最適化した。\nAWS環境での推論最適化により、P95レイテンシを214秒から25秒へと大幅に短縮した。\n評価した全ての脅威検知タスクで精度向上を維持しつつプロダクション運用効率を高めている。",
+      "impact": "セキュリティなどの専門領域における長文コンテキストLLMのプロダクション運用で、レイテンシとコストを劇的に改善する設計の参考となる。",
+      "tags": [
+        "LLM",
+        "AWS",
+        "Cloud",
+        "Security"
+      ]
+    },
+    "evaluated_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "item": {
+      "url": "https://www.itmedia.co.jp/news/article/2612/22/2000004269/",
+      "title": "OpenAI、新AIモデル「GPT-Ada」発表 半導体設計から宇宙物理学、3Dゲーム開発まで",
+      "published": "2026-12-22T08:48:55+09:00",
+      "source": "ITmedia AI+",
+      "source_type": "news",
+      "id": "4c65efe78e90"
+    },
+    "triage": {
+      "category": "AI情勢・トレンド",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "OpenAIが複数分野向けの新AIモデル「GPT-Ada」を発表しました。\n半導体設計やソフト開発、3Dゲーム制作などで高い性能を示し一部指標でGPT-6.3 Astraを上回ります。\n現在は一般公開せず特定の企業や研究機関へ限定提供されています。",
+      "impact": "次世代の基幹モデルによる半導体設計や高度ソフトウェア開発の自動化トレンドを把握する上で重要な情報です。",
+      "tags": [
+        "LLM",
+        "Research"
+      ]
+    },
+    "evaluated_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/optibuddy/articles/2456ee3834b096",
+      "title": "検査の門をなくすつもりで、Claude Codeで作り直してみた ― 禁止ルールの次に試したこと",
+      "published": "2026-12-22T00:17:53+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "eeb13d9cb508"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Claude Codeを活用し数理最適化モデリングアプリの構築手法を再設計した解説記事です。\nLLMがもっともらしい間違いを出力する問題に対し禁止ルールではなく構造的な制約手法を導入しました。\n事前検証やDSL設計を組み合わせることで生成コードの信頼性と品質を高めています。",
+      "impact": "コーディングエージェントを用いた開発プロセスにおいて、静的ルール依存から抜け出し仕様構築の品質保証を自動化する設計パターンを導入できます。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Testing",
+        "CodeReview"
+      ]
+    },
+    "evaluated_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/moonpour_c/articles/56a5d3591e9a57",
+      "title": "\"AIエージェントに「理論や設計を整理して」と丸投げすると凡庸化する問題 ― 削除を禁じて「確定ピース積み上げ＋隔離反証」に変えた話\"",
+      "published": "2026-12-21T12:24:05+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "f9810bbb3b0f"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "ローカルLLMを自律エージェントとして運用する際に出力が凡庸化する課題とその対策を解説しています。\nAIに修正や削除を自由に許可すると複雑な思考構造が失われる現象を分析しています。\n確定ピースの積み上げと隔離された反証プロセスという決定論的ハーネスにより凡庸化を防いでいます。",
+      "impact": "AIエージェントに設計やモデリング等の高度業務を自律実行させる際の制御ハーネス設計や品質管理の決定的な指針となります。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Agent",
+        "LocalLLM"
+      ]
+    },
+    "evaluated_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/tama_program/articles/rag-vector-db-necessity",
+      "title": "社内文書RAGでベクトルDBは要るか検証したら、pgvectorのHNSW既定値がrecallを静かに落としていた",
+      "published": "2026-12-22T08:30:05+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "c572cc7c7880"
+    },
+    "triage": {
+      "category": "エージェント・開発",
+      "priority_flag": "NORMAL",
+      "relevance_score": 4,
+      "summary": "社内文書RAGにおいてベクトルDBの必要性を実データを用いて比較検証した技術記事です。\npgvectorのHNSW既定値(ef_search=40)が原因で検索適合率が著しく低下していたことを発見しました。\nパラメータ最適化により小〜中規模文書では全文検索や適切な設定で十分対応可能であると示しています。",
+      "impact": "RAGシステム構築時に無駄な構成増加を避け、既存DB（pgvector等）の正しい設定調整によって検索精度を向上させることができます。",
+      "tags": [
+        "RAG",
+        "Database",
+        "Architecture"
+      ]
+    },
+    "evaluated_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/stafes_blog/articles/d00dcc7f4c90f6",
+      "title": "テストファーストを強制するClaude modsを作ってみた",
+      "published": "2026-12-22T00:00:07+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "fc5b076c9cbb"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Claude Codeでテスト通過までアプリコードの編集を制限する拡張機能を自作した解説です。\nプロンプト指示だけではAIがTDDを守らない課題に対しガードレールを物理的に強制しました。\n開発状態（Red/Green）を画面可視化しAI駆動開発の品質をコントロールしています。",
+      "impact": "AIコーディングエージェントの開発パイプラインにTDDを機械的に組み込み、安全で高品質なテスト駆動開発を全自動化できます。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Testing",
+        "CodeReview"
+      ]
+    },
+    "evaluated_at": "2026-12-22T11:56:51+09:00"
   }
 ]
