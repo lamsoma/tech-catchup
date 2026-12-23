@@ -1978,5 +1978,197 @@
   {
     "url": "https://zenn.dev/okanenoitte/articles/cf856ddb532abe",
     "seen_at": "2026-12-22T11:56:51+09:00"
+  },
+  {
+    "url": "https://zenn.dev/unote/articles/orca-multi-agent-guide",
+    "seen_at": "2026-12-23T10:28:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/bpf/articles/c226ce9dea6851",
+    "seen_at": "2026-12-23T10:28:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/localai_lab/articles/safe-gguf-chat-template-check",
+    "seen_at": "2026-12-23T10:28:56+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/news/article/2612/19/2000004206/",
+    "seen_at": "2026-12-23T10:28:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/m8i_51/articles/af1c0d992be501",
+    "seen_at": "2026-12-23T10:28:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/matsushima_a/articles/day-080-llmfit-estimate-vs-measured",
+    "seen_at": "2026-12-23T10:28:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/kauche/articles/2ac71537d8fc3f",
+    "seen_at": "2026-12-23T10:28:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/mtk0/articles/qwen38-vs-qwen36-27b-benchmark",
+    "seen_at": "2026-12-23T10:28:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/miyan/articles/claude-code-autocompact-400k",
+    "seen_at": "2026-12-23T10:28:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/mtk0/articles/qwen38-27b-quantization-q4-vs-q2",
+    "seen_at": "2026-12-23T10:28:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/tomoki33/articles/skill-dev-flow-efficiency",
+    "seen_at": "2026-12-23T10:28:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/mtk0/articles/granite42-8b-vs-qwen35-9b-benchmark",
+    "seen_at": "2026-12-23T10:28:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/yuuichie/articles/93e08088bf1135",
+    "seen_at": "2026-12-23T10:28:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/chooser/articles/lc-081-local-llm",
+    "seen_at": "2026-12-23T10:28:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/yutaro1031/articles/claude-code-meta-repository",
+    "seen_at": "2026-12-23T10:28:56+09:00"
+  },
+  {
+    "url": "https://openai.com/index/chatgpt-financial-services-updates",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://www.publickey1.jp/blog/26/amazon_aurora_dsql.html",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/manaty226/articles/20261223_aauth",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://qiita.com/folkbench/items/e0f0b46ff30c732ebc15",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/22/datasette-export-database/",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://openai.com/index/openai-safety-cases-update",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/aiplus/article/2612/23/2000004311/",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/hiroyamayu/articles/gemini-helium-switch",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://qiita.com/kenji_harada/items/1b089b036d866dac82ff",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/22/llm-anthropic/",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/news/article/2612/23/2000004319/",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/hyeonsang/articles/b8a3a027309930",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/shiori_hime_ai/books/shiori-ai-house-book",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/22/asgi-gzip/",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/narasuzume/articles/8d2c5e076f718e",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/ukei/articles/30f77a88a35ded",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://qiita.com/fukukei23/items/183d39727a8eb025f358",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/aiplus/article/2612/23/2000004304/",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/sosakubito/articles/f04516a48b8d48",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/truestar/articles/21d3d4fd5b072b",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/taketake36/books/a87f7293f11804",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-workflows-for-in-house-legal-teams-with-aws-quick-and-harvey/",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/news/article/2612/23/2000004317/",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/apex_micro/books/open-apex-4market-quant",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/apex_micro/articles/open-apex-4market-ai-quant-blueprint",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/enterprise/articles/2612/23/news026.html",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/globis/articles/29732d80b6f9cb",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://kn.itmedia.co.jp/kn/article/2612/23/2000004297/",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/ai_secretary/articles/c372d7bc0a4086",
+    "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/business/articles/2612/23/news017.html",
+    "seen_at": "2026-12-23T10:30:06+09:00"
   }
 ]

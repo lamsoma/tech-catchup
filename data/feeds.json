@@ -1,5 +1,189 @@
 [
   {
+    "id": "7f2387d41087",
+    "url": "https://qiita.com/sfs_/items/8127a98e05896d28ca13",
+    "title": "「エージェントにすべきか」は間違った問い — LLM アプリのアーキテクチャ5段階",
+    "source": "Qiita",
+    "source_type": "article",
+    "published": "2026-12-23T10:17:31+09:00",
+    "fetched_at": "2026-12-23T10:30:06+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "LLMアプリケーションの設計思想として、エージェント化の是非ではなく「決定性をどの工程で手放すか」が本質であると論じている。\nLLMなしからマルチエージェントに至るまで、LLMアプリのアーキテクチャを5つの段階に分類して整理している。\nシステム要件やユースケースに応じて、どの段階の設計を採用すべきかの判断基準を提供する。",
+    "impact": "AIエージェントやLLMアプリを設計・開発する際、過度に複雑なエージェント構造を避けて適切な決定性と自律性のバランスをとるためのアーキテクチャ指針として活用できます。",
+    "tags": [
+      "Agent",
+      "Architecture",
+      "LLM"
+    ]
+  },
+  {
+    "id": "a5fd12edab45",
+    "url": "https://www.itmedia.co.jp/enterprise/articles/2612/23/news039.html",
+    "title": "富士通の「脱人月」宣言が示す未来 2027年に向けたIT調達の現実解は？",
+    "source": "ITmedia AI+",
+    "source_type": "news",
+    "published": "2026-12-23T09:00:00+09:00",
+    "fetched_at": "2026-12-23T10:30:06+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "富士通の「脱人月」宣言を契機に、AI時代のITサービスの値付けと調達のあり方を論じている。\n人月計算から成果報酬や従量課金へのモデル転換が進む背景と課題を解説する。\n2027年に向けたベンダーの価格モデル変化とユーザー企業のIT調達の現実解を探る。",
+    "impact": "AIによる開発自動化や生産性向上に伴う、ITコンサルティングや受託開発のビジネスモデル変革（人月からの脱却）を予見させる。",
+    "tags": [
+      "Productivity",
+      "Career"
+    ]
+  },
+  {
+    "id": "02ccfe3668f1",
+    "url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
+    "title": "Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI",
+    "source": "AWS",
+    "source_type": "news",
+    "published": "2026-12-23T08:26:22+09:00",
+    "fetched_at": "2026-12-23T10:30:06+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "ZuoraはインシデントトリアージエージェントをClaudeからオープンウェイトのQwen3.6-27Bへ移行した。\nAmazon Bedrock AgentCoreとSageMaker AIを活用し、本番トレースのみで強化学習を実施した。\n人手によるラベル付けデータなしで、P2インシデントの再現率を大幅に向上させることに成功した。",
+    "impact": "オープンウェイトモデルと本番トレースを用いた強化学習（Post-training）により、商用モデルと同等以上の実用性能をコスト効率よく引き出せることを示す重要事例である。",
+    "tags": [
+      "LocalLLM",
+      "Agent",
+      "PostTraining",
+      "AWS"
+    ]
+  },
+  {
+    "id": "545294abed44",
+    "url": "https://zenn.dev/jackey_watawata/books/1e6be23eeeb40e",
+    "title": "AIエージェントを本番で動かす——評価・安全・MCPの実測ノート",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-23T08:11:37+09:00",
+    "fetched_at": "2026-12-23T10:30:06+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "AIエージェントを本番運用するための評価や安全対策、MCPの実測ノートをまとめている。\nテストファーストの評価、ガードレール、プロンプトインジェクション対策などをプログラムで検証している。\n個人開発から実務への応用を見据えた、失敗と試行錯誤に基づく実践的な知見を提供する。",
+    "impact": "AIエージェントを安全かつ安定して本番稼働させるための具体的なセキュリティ対策やテスト手法の参考になる。",
+    "tags": [
+      "Agent",
+      "Evaluation",
+      "Security",
+      "Tool"
+    ]
+  },
+  {
+    "id": "4ddda8eab485",
+    "url": "https://www.itmedia.co.jp/enterprise/articles/2612/23/news024.html",
+    "title": "大和総研、課長も課員もAIの「Quality-AI課」創設 品質管理部門でAIをどう生かす？",
+    "source": "ITmedia AI+",
+    "source_type": "news",
+    "published": "2026-12-23T08:00:00+09:00",
+    "fetched_at": "2026-12-23T10:30:06+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "大和総研が品質管理部門に課長も課員もAIエージェントで構成される「Quality-AI課」を新設した事例を取り上げている。\nシステム開発の進捗評価をAIエージェントが担うことで、開発部門への初回報告を9営業日早めることに成功した。\nAIエージェントが担う定型業務と人間が担うべき最終判断の切り分け方について言及している。",
+    "impact": "開発組織へのAI導入およびソフトウェアの品質管理・評価プロセスにおける自動化の具体的なユースケースとして、組織体制や生産性評価の参考になります。",
+    "tags": [
+      "AISF",
+      "Productivity",
+      "Agent",
+      "DevOps"
+    ]
+  },
+  {
+    "id": "d40bcf5df6ca",
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/",
+    "title": "How SAP post-trained Amazon Nova for ABAP and proprietary enterprise code with Amazon Nova Forge",
+    "source": "AWS",
+    "source_type": "news",
+    "published": "2026-12-23T04:42:53+09:00",
+    "fetched_at": "2026-12-23T10:30:06+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "AWSとSAPが共同で、Amazon Nova 2 Liteに対してABAPやSAP Aribaの独自コードベースを適用した事例である。\n2段階の継続事前学習（Continued Pre-training）と教師ありファインチューニングのレシピを実行している。\n実稼働するSAPシステムでの実行ベースの評価を通じて、独自ドメインコード向けにモデルを最適化する手法を示している。",
+    "impact": "エンタープライズ領域における独自コードやレガシー言語に対するLLMのポストトレーニング手法の実践知として、実務に直結する高い価値を持つ。",
+    "tags": [
+      "LLM",
+      "PostTraining",
+      "AWS",
+      "Research"
+    ]
+  },
+  {
+    "id": "7dd65a0f9b8a",
+    "url": "https://zenn.dev/aoken/articles/50cfc616f40b43",
+    "title": "AI時代の「認知負債（Cognitive Debt）」とは何か？OpenAI・Anthropic・Thoughtworksの一次情報から整理",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-23T00:00:09+09:00",
+    "fetched_at": "2026-12-23T10:30:06+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "AIコーディングエージェントの利用により開発スピードが上がる一方の課題を整理している。\n実装や設計の全体像が人間の頭に残らない「認知負債」という概念を提示している。\nOpenAIやAnthropic等の一次情報をもとに、変更対応時における構造把握の難しさを考察する。",
+    "impact": "AI駆動開発を導入する開発組織において、コードベースの保守性やアーキテクチャ統制を維持するための重要な課題意識が得られる。",
+    "tags": [
+      "CodingAgent",
+      "Productivity",
+      "AISF",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "28664ecdbe8e",
+    "url": "https://zenn.dev/miyan/articles/claude-code-auto-mode-safety-check-ending",
+    "title": "Claude Code auto modeの内蔵安全チェック終了：/statusで分かる影響判定と移行チェック",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-22T23:59:18+09:00",
+    "fetched_at": "2026-12-23T10:30:06+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "Claude Codeのauto modeにおける内蔵安全チェック終了の方針と影響を解説している。\n対象セッションへの警告表示や、ツール入力書き換えフックへの影響について言及する。\n移行期におけるステータス確認や安全性の担保に向けたチェックポイントを整理している。",
+    "impact": "コーディングエージェントを実務の自動化パイプラインに組み込むチームにとって、権限管理やセキュリティ上の変更点に直ちに対応できる。",
+    "tags": [
+      "CodingAgent",
+      "Security",
+      "AISF",
+      "DevOps"
+    ]
+  },
+  {
+    "id": "030bee76fb21",
+    "url": "https://arxiv.org/abs/2612.35488",
+    "title": "LLM Agents Can Beat Commercial EDA Tool from Scratch",
+    "source": "arXiv",
+    "source_type": "paper",
+    "published": "2026-12-22T03:53:11+09:00",
+    "fetched_at": "2026-12-23T10:30:06+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "LLMエージェントが既存の商用EDAツールを使わずゼロから配置・配線アルゴリズムを設計することに成功した。\nGPT-6.3-Astraを用いたエージェントが複数のPPA指標やタイミング制約で商用フローを上回る実績を残した。\nコードベースの共同最適化や再帰的自己改善により、業界レベルのソフトウェア開発の自動化への道を開いた。",
+    "impact": "AI駆動開発およびAI Software Factoryの最前線を示す画期的な成果であり、ハードウェア設計や複雑なシステム開発の自動化プロセスに大きな変革をもたらす。",
+    "tags": [
+      "AISF",
+      "Agent",
+      "Research",
+      "Productivity"
+    ],
+    "authors": [
+      "Ming Chen",
+      "Chengrui Gao",
+      "Rong-Xi Tan",
+      "Peng Xie",
+      "Ruo-Tong Chen"
+    ]
+  },
+  {
     "id": "d1c546509e25",
     "url": "https://qiita.com/hxbot-mercywang/items/1e32607a59a07df0badf",
     "title": "LLMエージェントの冪等なタスクキューと決定論的検証ループの設計パターン",
