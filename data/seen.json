@@ -2170,5 +2170,181 @@
   {
     "url": "https://www.itmedia.co.jp/business/articles/2612/23/news017.html",
     "seen_at": "2026-12-23T10:30:06+09:00"
+  },
+  {
+    "url": "https://zenn.dev/kisaburo_y/articles/jibundev-overview",
+    "seen_at": "2026-12-24T10:34:11+09:00"
+  },
+  {
+    "url": "https://zenn.dev/shacikku3/articles/ollama-qwen4-35b-16gb-cpu-65-percent",
+    "seen_at": "2026-12-24T10:34:11+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/enterprise/articles/2612/18/news006.html",
+    "seen_at": "2026-12-24T10:34:11+09:00"
+  },
+  {
+    "url": "https://zenn.dev/maruhana/articles/qwen4-35b-a3b-agent-brain",
+    "seen_at": "2026-12-24T10:34:11+09:00"
+  },
+  {
+    "url": "https://zenn.dev/hukusuke/articles/4ecfc558782b9b",
+    "seen_at": "2026-12-24T10:34:11+09:00"
+  },
+  {
+    "url": "https://zenn.dev/namespace/articles/claude-code-parallel-agents-workflow",
+    "seen_at": "2026-12-24T10:34:11+09:00"
+  },
+  {
+    "url": "https://zenn.dev/miyan/articles/claude-code-goal-completion-loop",
+    "seen_at": "2026-12-24T10:34:11+09:00"
+  },
+  {
+    "url": "https://zenn.dev/katzumi/articles/clean-architecture-ai-context-size",
+    "seen_at": "2026-12-24T10:34:11+09:00"
+  },
+  {
+    "url": "https://zenn.dev/ps012025/articles/muse-glimmer-1-5-mac-ollama-setup",
+    "seen_at": "2026-12-24T10:34:11+09:00"
+  },
+  {
+    "url": "https://zenn.dev/a_nkt/articles/claude-code-usage-breakdown-30days",
+    "seen_at": "2026-12-24T10:34:11+09:00"
+  },
+  {
+    "url": "https://zenn.dev/sun_asterisk/articles/9b61ee4b2fa34e",
+    "seen_at": "2026-12-24T10:34:11+09:00"
+  },
+  {
+    "url": "https://zenn.dev/cruizlab/articles/2e873e69a67bee",
+    "seen_at": "2026-12-24T10:34:11+09:00"
+  },
+  {
+    "url": "https://zenn.dev/deepgroove_blog/articles/0fde9019e822d7",
+    "seen_at": "2026-12-24T10:34:11+09:00"
+  },
+  {
+    "url": "https://openai.com/index/animating-worlds",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://www.publickey1.jp/blog/26/ai3040.html",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://zenn.dev/kamaprostudio/articles/zimage-v3-two-hearts-guide",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/enterprise/articles/2612/24/news010.html",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://zenn.dev/petittomato/articles/ai-model-kimi-opus56",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://zenn.dev/tokusan/articles/android-cloud-muse",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://zenn.dev/nislab/articles/1671e57a68d354",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://qiita.com/folkbench/items/83768e67df68bc862f1e",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://zenn.dev/coresmithlab/articles/823fea68117155",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://zenn.dev/hukuda222/articles/b9cdfd9e135078",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://qiita.com/chooser/items/4fd6711d24a89da22ef2",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/22/opentelemetry-traces/",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/enterprise/articles/2612/24/news019.html",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://zenn.dev/azally/articles/8df884e69752dc",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://zenn.dev/snowflakejp/articles/988897432ce3c3",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://qiita.com/Kuroyanagi96/items/010a5d7afcba97bd522e",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/enterprise/articles/2612/24/news012.html",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://zenn.dev/chisamikan/articles/b35e3b4a3664b3",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/business/articles/2612/24/news013.html",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://zenn.dev/jigjp_engineer/articles/41ceaa2ca90c04",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/business/articles/2612/24/news011.html",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://zenn.dev/laiken/articles/20261224-learning-watch",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://zenn.dev/deepgroove_blog/articles/f64640564af405",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://kn.itmedia.co.jp/kn/article/2612/24/2000004347/",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://zenn.dev/headwaters/articles/4220f505ff1ebf",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/aiplus/article/2612/23/2000004344/",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://zenn.dev/hakarukuon/articles/ai-inquiry-desk-handoff-rules",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/business/articles/2612/23/news079.html",
+    "seen_at": "2026-12-24T10:36:43+09:00"
+  },
+  {
+    "url": "https://zenn.dev/aquos090909/articles/5ecdb072005e58",
+    "seen_at": "2026-12-24T10:36:43+09:00"
   }
 ]

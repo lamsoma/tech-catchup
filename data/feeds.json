@@ -1,5 +1,189 @@
 [
   {
+    "id": "75457140340f",
+    "url": "https://qiita.com/dayaa/items/6986955e0b06a8a4eade",
+    "title": "「シニアの好み」でAIを採点する限界：コーディングエージェントを「進化耐性」で評価する提案",
+    "source": "Qiita",
+    "source_type": "article",
+    "published": "2026-12-24T10:29:15+09:00",
+    "fetched_at": "2026-12-24T10:36:43+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "シニアエンジニアの主観的な好みによるコード採点の限界と新しい評価軸の必要性を論じている。\n従来のテスト通過率の次に来る壁として、コーディングエージェントの「進化耐性」による評価を提案している。\nAI駆動開発の品質保証や評価フレームワークのあり方に対して深い示唆を与えている。",
+    "impact": "開発組織へのコーディングエージェント導入時における、長期的な保守性や品質評価の基準を見直す契機となる。",
+    "tags": [
+      "CodingAgent",
+      "Evaluation",
+      "Testing",
+      "AISF"
+    ]
+  },
+  {
+    "id": "9550fdf2ee9f",
+    "url": "https://www.itmedia.co.jp/aiplus/article/2612/24/2000004363/",
+    "title": "Claude Code開発者「今の私の使い方」12選を紹介 「1年前から大きく変わった」",
+    "source": "ITmedia AI+",
+    "source_type": "news",
+    "published": "2026-12-24T09:40:42+09:00",
+    "fetched_at": "2026-12-24T10:36:43+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "AnthropicのClaude Code開発担当者が自身の活用法12選をXで紹介した。\n開発者自身の実務におけるコーディングエージェントの運用ノウハウやアプローチが共有されている。\n1年前からの変化を交え、実際の開発プロセスへのエージェント導入のリアルな知見が得られる。",
+    "impact": "コーディングエージェントを実際の開発フローに深く組み込む際の具体的なプラクティスや活用方法の参考になる。",
+    "tags": [
+      "CodingAgent",
+      "Productivity",
+      "AISF"
+    ]
+  },
+  {
+    "id": "82f5c318680b",
+    "url": "https://zenn.dev/litalico/articles/07d2019545b845",
+    "title": "LLM に「お願いすること」と「お願いしないこと」の線をどう引くか ― 「確かめられるか」と「戻せるか」で分ける",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-24T09:35:42+09:00",
+    "fetched_at": "2026-12-24T10:36:43+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "LLMに任せる作業の境界線を「確かめられるか」と「戻せるか」の軸で整理する記事。\n何でもできるLLMに対して実務でどこまでを委譲すべきかの判断基準を提案している。\n検証可能性や可逆性に着目することで、AI活用時の過度な期待や手戻りを防ぐ指針となる。",
+    "impact": "開発現場や日常業務でLLMに依存しすぎるリスクを管理し、適切な役割分担を設計するための実践的な思考法が得られる。",
+    "tags": [
+      "Evaluation",
+      "Productivity",
+      "AISF"
+    ]
+  },
+  {
+    "id": "2d9e256b924f",
+    "url": "https://www.itmedia.co.jp/news/article/2612/24/2000004362/",
+    "title": "Cloudflare、AIサイバー攻撃の急増を報告 インシデント対応の依頼は12月に入り3000％増",
+    "source": "ITmedia AI+",
+    "source_type": "news",
+    "published": "2026-12-24T09:23:21+09:00",
+    "fetched_at": "2026-12-24T10:36:43+09:00",
+    "category": "AI情勢・トレンド",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "CloudflareがAIエージェントを用いたサイバー攻撃の急増について報告を行っている。\n12月1日以降、インシデント対応の依頼が3000%増加した事例や侵入の手口が解説されている。\n通信の異常をAIで検知して遮断ルールを提案するAutonomous WAFが新たに発表された。",
+    "impact": "セキュリティ対策においてAIを用いた攻撃の脅威が高まっている現実を示しており、迅速なインシデント対応と自動防御の導入が急務となる。",
+    "tags": [
+      "Agent",
+      "Security",
+      "Cloud"
+    ]
+  },
+  {
+    "id": "74615a65a296",
+    "url": "https://zenn.dev/ts/articles/business-context-layers-compared",
+    "title": "AWS・Databricks・Google Cloudの業務コンテキスト層を比較した",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-24T09:18:14+09:00",
+    "fetched_at": "2026-12-24T10:36:43+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "AIエージェントに業務知識を伝えるための「業務コンテキスト層」について3社の動向を比較している。\n用語辞書・関係図・指標定義の前半3層の整備が進む一方、実行制約の層はまだ標準化の途上である。\n実務へのエージェント導入において、社内ルールや制約を正確に構造化して渡す基盤の現状と課題が整理されている。",
+    "impact": "企業がAIエージェントを業務システムへ安全に統合する際、ガバナンスとコンテキスト管理のアーキテクチャ設計に有益な示唆を与える。",
+    "tags": [
+      "Agent",
+      "RAG",
+      "Architecture",
+      "Database"
+    ]
+  },
+  {
+    "id": "3853b43c7d16",
+    "url": "https://zenn.dev/kkawa/articles/acp-minimal-client-typescript",
+    "title": "Claude Code を自分のプログラムから動かす最小のコードを ACP で書く",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-24T09:13:48+09:00",
+    "fetched_at": "2026-12-24T10:36:43+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "TypeScriptを用いたACP（Agent Client Protocol）による最小限のクライアント実装コードを解説する。\n自作の管理画面などのプログラムからClaude Codeへプロンプトを直接送信して応答を受け取る仕組みを説明。\nコーディングエージェントを外部アプリケーションから独自に制御・統合するための実用的な手引きとなる。",
+    "impact": "自社製ツールや管理画面にコーディングエージェントを組み込む際のプロトコル実装の足がかりとして直接役立つ。",
+    "tags": [
+      "Agent",
+      "TypeScript",
+      "CodingAgent",
+      "Tool"
+    ]
+  },
+  {
+    "id": "f05936abc72c",
+    "url": "https://zenn.dev/satoh_y_0323/articles/216d284dc9cd1f",
+    "title": "Claude Code をチームで無人運転するために、検証を AI の外に置いた",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-23T23:08:13+09:00",
+    "fetched_at": "2026-12-24T10:36:43+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "チーム開発でClaude Codeを無人・自動運転させるために、検証ハーネスをAIの外部に構築するアプローチを解説。\n複数メンバーがAIエージェントを使う環境において、PRの品質担保や競合・暴走を防ぐための管理策を提示している。\nAI駆動開発を組織全体に安全にスケールさせるための具体的な検証・ガバナンス手法を学ぶことができる。",
+    "impact": "コーディングエージェントをチーム開発のパイプラインに組み込み、品質と安全性を担保する運用の必須知見となる。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Testing",
+      "CodeReview"
+    ]
+  },
+  {
+    "id": "1fee6f221105",
+    "url": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+    "title": "Quoting Boris Cherny",
+    "source": "Simon Willison",
+    "source_type": "article",
+    "published": "2026-12-23T19:29:47+09:00",
+    "fetched_at": "2026-12-24T10:36:43+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "AnthropicのClaude CodeチームのBoris Cherny氏の発言を引用し、同社でのコード生成におけるAIの比率の変化を伝えている。\n2025年2月の数パーセントから15ヶ月経過した現在ではほぼ100%に達し、チームのロードマップ策定プロセスも短期的なイテレーション重視へと完全に移行した。\nソフトウェア開発におけるAIファースト（AI Software Factory）の極限的な実例と組織プロセスの変革を示している。",
+    "impact": "AIコーディングエージェントの実務適用が開発プロセスの計画手法やエンジニアの役割そのものを根本から変えるという決定的な示唆を与えており、組織へのAI導入戦略に直結する。",
+    "tags": [
+      "CodingAgent",
+      "AISF",
+      "Productivity",
+      "DevOps"
+    ]
+  },
+  {
+    "id": "0dc99bb7e2f7",
+    "url": "https://arxiv.org/abs/2612.35406",
+    "title": "Judging the Thinking Pattern Enables Self-Distillation on Hard Reasoning Tasks",
+    "source": "arXiv",
+    "source_type": "paper",
+    "published": "2026-12-22T03:22:07+09:00",
+    "fetched_at": "2026-12-24T10:36:43+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "長文の思考プロセスを要する困難な推論タスクにおいて、自己蒸留時の思考パターン崩壊を防ぐ手法「Jupiter」が提案された。\n凍結したベースモデルをジャッジとして活用し、生徒モデルの思考パターンに適合した忠実な推論トレースを報酬として与える。\nGRPOや従来のオンポリシー自己蒸留を上回る性能を達成し、SFTや教師モデルからの蒸留による効率的な学習を可能にする。",
+    "impact": "LLMのポストトレーニングや推論性能向上の効率を高める重要な知見であり、小型モデルやオープンウェイトモデルの高度化に直接応用できる。",
+    "tags": [
+      "PostTraining",
+      "LocalLLM",
+      "Research",
+      "NLP"
+    ],
+    "authors": [
+      "Jingwu Tang",
+      "Xingzhi Guo",
+      "Chen Henry Wu",
+      "Zhiwei Steven Wu",
+      "Fei Fang"
+    ]
+  },
+  {
     "id": "7f2387d41087",
     "url": "https://qiita.com/sfs_/items/8127a98e05896d28ca13",
     "title": "「エージェントにすべきか」は間違った問い — LLM アプリのアーキテクチャ5段階",
