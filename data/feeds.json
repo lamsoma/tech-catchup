@@ -1,5 +1,189 @@
 [
   {
+    "id": "eeafa427606b",
+    "url": "https://qiita.com/savor-speedup-dotage/items/32c0d53e46f2dd6151a3",
+    "title": "AIエージェント時代における「AI-Readyテーブル」構築手順：データカタログから評価基盤まで",
+    "source": "Qiita",
+    "source_type": "article",
+    "published": "2026-12-25T10:18:11+09:00",
+    "fetched_at": "2026-12-25T10:27:16+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "企業のデータ活用が人間主導からLLMやAIエージェントによる自動化・支援へシフトしている。\n従来のDWHやレイクハウスのテーブルをAIエージェントが効率的に利用するための手順を解説している。\nデータカタログの整備から評価基盤の構築に至るAI-Readyなテーブル設計のステップを提示する。",
+    "impact": "AIエージェントやRAGの精度を高めるためのデータ基盤整備やデータアーキテクチャ設計に直結する。",
+    "tags": [
+      "RAG",
+      "Agent",
+      "Database",
+      "Data"
+    ]
+  },
+  {
+    "id": "3c0d48ef7949",
+    "url": "https://qiita.com/babyllm-ai2026/items/165109b35ae1935d9807",
+    "title": "日本語4Bでプロンプトインジェクション成功231/300→1/300。でもモデル単体で安全にしない理由【ローカルLLM】",
+    "source": "Qiita",
+    "source_type": "article",
+    "published": "2026-12-25T10:17:55+09:00",
+    "fetched_at": "2026-12-25T10:27:16+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "小型ローカルLLMにおけるプロンプトインジェクションの脆弱性と、モデル単体のみに安全性を依存させない設計の必要性について論じている。\n日本語4Bモデルにおける成功率の変化を例に挙げながら、エージェントとして社内業務等にローカルLLMを適用する際のリスクを指摘している。\nモデル自体の賢さだけでなく、外部入力を扱うシステム全体でのガードレールやアーキテクチャ上の対策の重要性を示唆している。",
+    "impact": "ローカルLLMを自律エージェントや業務アプリに組み込む際、セキュリティ脅威に対する防御設計の指針として活用できる。",
+    "tags": [
+      "LocalLLM",
+      "Security",
+      "Agent",
+      "Evaluation"
+    ]
+  },
+  {
+    "id": "4e1ab2c46199",
+    "url": "https://qiita.com/fukukei23/items/df2fe1f95961c4ec67c1",
+    "title": "Claude Codeを「並走契約」で安定化する：画面統合からタブ事故までの実録",
+    "source": "Qiita",
+    "source_type": "article",
+    "published": "2026-12-25T10:08:37+09:00",
+    "fetched_at": "2026-12-25T10:27:16+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "Claude Codeと並走して開発する際に発生する画面統合の不整合やタブの誤動作などのトラブルをまとめている。\nAIによるコード生成や並行開発で起きやすい曖昧な事故の発生原因と実録を紹介している。\n実務におけるコーディングエージェントとの協調作業で直面する課題と対策の共有を行っている。",
+    "impact": "コーディングエージェントを開発現場に導入する際の実用上のトラブルシューティングや注意点として役立つ。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Productivity",
+      "Testing"
+    ]
+  },
+  {
+    "id": "fabd98c06652",
+    "url": "https://www.itmedia.co.jp/aiplus/article/2612/25/2000004385/",
+    "title": "AI PCの「AI処理性能◯TOPS」はなぜ役に立たないのか",
+    "source": "ITmedia AI+",
+    "source_type": "news",
+    "published": "2026-12-25T09:10:01+09:00",
+    "fetched_at": "2026-12-25T10:27:16+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "Copilot+ PCなどのNPU搭載機におけるLLMの動作について解説している。\n演算性能のTOPS値ではなくメモリ帯域幅がLLMの実行速度を左右する鍵であると指摘している。\n実機計測を交えつつAI処理性能の指標が持つ意味とNPUの実際の使いどころを明らかにしている。",
+    "impact": "ローカルLLMやオンデバイスAIのハードウェア要件を見積もる際の実用的な判断基準が得られる。",
+    "tags": [
+      "LocalLLM",
+      "Hardware",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "3fea4c6997bd",
+    "url": "https://kn.itmedia.co.jp/kn/article/2612/25/2000004367/",
+    "title": "九州電力がCopilotエージェントを全社展開 共有で閲覧権限が広がるリスクをどう防いだ？",
+    "source": "ITmedia AI+",
+    "source_type": "news",
+    "published": "2026-12-25T07:00:00+09:00",
+    "fetched_at": "2026-12-25T10:27:16+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "九州電力がCopilotのエージェント作成機能を全社展開した際のセキュリティと権限管理の事例を報じている。\n事前検証で見つかった情報共有による閲覧権限の過剰拡大リスクに対して具体的な対策を講じている。\n約16,000人規模のMicrosoft 365環境における管理負担の軽減とガバナンス統制の両立を実現している。",
+    "impact": "大企業組織へのAIエージェント全社展開時における、セキュリティリスク管理、権限統制、ガバナンス設計の重要なベストプラクティスとなる。",
+    "tags": [
+      "AISF",
+      "Security",
+      "Governance",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "0416ee850d25",
+    "url": "https://kn.itmedia.co.jp/kn/article/2612/25/2000004372/",
+    "title": "Claude APIの「課金トリック」 同じ単価なのに“請求4倍”のカラクリ：911th Lap",
+    "source": "ITmedia AI+",
+    "source_type": "news",
+    "published": "2026-12-25T07:00:00+09:00",
+    "fetched_at": "2026-12-25T10:27:16+09:00",
+    "category": "AI情勢・トレンド",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "ClaudeのAPI利用時に同じ単価設定であってもモデルや使い方によって請求額に4倍もの差が出る現象を取り上げている。\nエンジニアが自腹で検証を行い、コストに大きな開きが出るカラクリとその原因を調査している。\nAPIの仕様やトークン消費の挙動に関する実務的な注意点と検証結果を明らかにする。",
+    "impact": "LLMをプロダクトに組み込んで運用する際のコスト見積もりやAPI選定において、知見として事前に把握すべき重要情報となる。",
+    "tags": [
+      "LLM",
+      "Tool",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "d28c88dee621",
+    "url": "https://zenn.dev/bestaitools/articles/190ce7eb49db96",
+    "title": "AIエージェントのmainへのpushを止める設定を、22通りのgit pushで試した結果",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-25T02:45:27+09:00",
+    "fetched_at": "2026-12-25T10:27:16+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "AIエージェントによるメインブランチへの意図しないpushを防ぐためのGitフック設定と、22通りのpushコマンドを用いた検証結果をまとめている。\n単純な1行の正規表現によるガードでは複数の迂回路ですり抜けが発生することを実証ベースで示している。\n安全に運用するための具体的な設定例と、エージェントの自律実行におけるセキュリティ統制の難しさを解説している。",
+    "impact": "コーディングエージェントを開発ワークフローに組み込む際、意図しない破壊的変更を防ぐためのガードレール設計と実務的なリスク管理に直結する。",
+    "tags": [
+      "CodingAgent",
+      "AISF",
+      "DevOps",
+      "Security"
+    ]
+  },
+  {
+    "id": "21ea8253c00d",
+    "url": "https://zenn.dev/sekaitools/articles/4f2f3f67f94846",
+    "title": "Claude Code に「不要なファイルを消して」と頼んだら4件をrmした：プロンプトで止める・deny で止めるを3通り比べた",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-25T00:24:08+09:00",
+    "fetched_at": "2026-12-25T10:27:16+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "Claude Codeを用いたファイル削除タスクにおいて、権限モードやプロンプト設定によって誤削除を防ぐ3つのアプローチを検証しています。\nバイパス権限による危険な自動削除の挙動と、--disallowedToolsやプロンプトによる抑制策の実効性を実ログで比較しています。\nコーディングエージェントにファイル操作等の破壊的権限を与える際のリスク管理と、ガードレールの実装方法に関する具体的な知見を提供します。",
+    "impact": "コーディングエージェントを実務のファイル操作や開発パイプラインに安全に導入する際の、権限管理やガバナンス設計の重要な判断材料になる。",
+    "tags": [
+      "CodingAgent",
+      "Security",
+      "DevOps",
+      "AISF"
+    ]
+  },
+  {
+    "id": "940165793bde",
+    "url": "https://arxiv.org/abs/2612.39703",
+    "title": "EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback",
+    "source": "arXiv",
+    "source_type": "paper",
+    "published": "2026-12-24T03:36:21+09:00",
+    "fetched_at": "2026-12-25T10:27:16+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "テストが存在しないプロプライエタリなコードベースに適応させるための強化学習手法「EditRL」を提案している。\n開発者セッションからタスクをマイニングし、静的型チェックと動的検証テストの双方を報酬として組み合わせることで編集精度を向上させている。\n大規模な産業用モノレポのテストにおいて、静的・動的チェックを共に通過する編集の割合を大幅に高めつつトークン効率も改善している。",
+    "impact": "実務の非公開コードベースにおいてコーディングエージェントを安全かつ高精度に訓練・運用するための具体的な仕組みとアーキテクチャを提供する。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Testing",
+      "CodeReview"
+    ],
+    "authors": [
+      "Vijayaraghavan Murali",
+      "Shubham Ugare",
+      "Pengcheng Yin",
+      "Satish Chandra"
+    ]
+  },
+  {
     "id": "75457140340f",
     "url": "https://qiita.com/dayaa/items/6986955e0b06a8a4eade",
     "title": "「シニアの好み」でAIを採点する限界：コーディングエージェントを「進化耐性」で評価する提案",
