@@ -2490,5 +2490,165 @@
   {
     "url": "https://zenn.dev/pdfractal/articles/15cf134a82f7de",
     "seen_at": "2026-12-25T10:27:16+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/",
+    "seen_at": "2026-12-26T10:19:13+09:00"
+  },
+  {
+    "url": "https://zenn.dev/hybridworks_10x/articles/1db34fd8f44e6f",
+    "seen_at": "2026-12-26T10:19:13+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.31856",
+    "seen_at": "2026-12-26T10:19:13+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-opus-5-6-and-claude-sonnet-5-6-on-aws/",
+    "seen_at": "2026-12-26T10:19:13+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.31867",
+    "seen_at": "2026-12-26T10:19:13+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.31639",
+    "seen_at": "2026-12-26T10:19:13+09:00"
+  },
+  {
+    "url": "https://zenn.dev/imochuhai/articles/0ccc6b91d1c0d5",
+    "seen_at": "2026-12-26T10:19:13+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.31630",
+    "seen_at": "2026-12-26T10:19:13+09:00"
+  },
+  {
+    "url": "https://zenn.dev/itoken_lab/articles/always-read-habits-as-skill",
+    "seen_at": "2026-12-26T10:19:13+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/encoding-ai-discovered-document-linkage-rules-with-amazon-bedrock-and-amazon-redshift/",
+    "seen_at": "2026-12-26T10:19:13+09:00"
+  },
+  {
+    "url": "https://zenn.dev/rdagentlabs/articles/llm-unit-dimension-pydantic-pint",
+    "seen_at": "2026-12-26T10:19:13+09:00"
+  },
+  {
+    "url": "https://zenn.dev/ai_jikogakari/articles/f3564688ac0494",
+    "seen_at": "2026-12-26T10:19:13+09:00"
+  },
+  {
+    "url": "https://zenn.dev/yasur34/articles/ffc8d007918430",
+    "seen_at": "2026-12-26T10:19:13+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/cyber-security-llm-training-and-long-context-inference-at-trendai/",
+    "seen_at": "2026-12-26T10:19:13+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/news/article/2612/22/2000004269/",
+    "seen_at": "2026-12-26T10:19:13+09:00"
+  },
+  {
+    "url": "https://zenn.dev/optibuddy/articles/2456ee3834b096",
+    "seen_at": "2026-12-26T10:19:13+09:00"
+  },
+  {
+    "url": "https://zenn.dev/moonpour_c/articles/56a5d3591e9a57",
+    "seen_at": "2026-12-26T10:19:13+09:00"
+  },
+  {
+    "url": "https://zenn.dev/tama_program/articles/rag-vector-db-necessity",
+    "seen_at": "2026-12-26T10:19:13+09:00"
+  },
+  {
+    "url": "https://zenn.dev/stafes_blog/articles/d00dcc7f4c90f6",
+    "seen_at": "2026-12-26T10:19:13+09:00"
+  },
+  {
+    "url": "https://zenn.dev/rrioh/articles/a9afcc7eab8d0b",
+    "seen_at": "2026-12-26T10:19:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/stafes_blog/articles/nano72mkn-ai-secretary",
+    "seen_at": "2026-12-26T10:19:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/orectic/articles/mac-ai-work-outside-network",
+    "seen_at": "2026-12-26T10:19:56+09:00"
+  },
+  {
+    "url": "https://qiita.com/fukukei23/items/5838005d64b353709584",
+    "seen_at": "2026-12-26T10:19:56+09:00"
+  },
+  {
+    "url": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
+    "seen_at": "2026-12-26T10:19:56+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/business/articles/2612/26/news007.html",
+    "seen_at": "2026-12-26T10:19:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/tamashimon/articles/oreore-dietter",
+    "seen_at": "2026-12-26T10:19:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/hyuunyackman/articles/tokens-basics",
+    "seen_at": "2026-12-26T10:19:56+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/enterprise/articles/2612/25/news027.html",
+    "seen_at": "2026-12-26T10:19:56+09:00"
+  },
+  {
+    "url": "https://qiita.com/zaio_rin/items/6485fbe2afe9bc12285d",
+    "seen_at": "2026-12-26T10:19:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/matsushima_a/articles/day-086-last30days-research-skill",
+    "seen_at": "2026-12-26T10:19:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/zuck3r/articles/a7bae143a17d6d",
+    "seen_at": "2026-12-26T10:19:56+09:00"
+  },
+  {
+    "url": "https://qiita.com/nakanokensetsu/items/03aed3fca5f36e2fc4de",
+    "seen_at": "2026-12-26T10:19:56+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/enterprise/articles/2612/25/news018.html",
+    "seen_at": "2026-12-26T10:19:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/lonebula/articles/pageindex-toc-reasoning-rag",
+    "seen_at": "2026-12-26T10:19:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/kmiura55/articles/soracam-key-check",
+    "seen_at": "2026-12-26T10:19:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/openmontage/articles/3b3b501d2d0dd5",
+    "seen_at": "2026-12-26T10:19:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/ca1773130n/articles/cf38a40631c811",
+    "seen_at": "2026-12-26T10:19:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/o0l/articles/741c50440ac198",
+    "seen_at": "2026-12-26T10:19:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/ray_keymaso/articles/ccdvf-evaluation-drill",
+    "seen_at": "2026-12-26T10:19:56+09:00"
+  },
+  {
+    "url": "https://zenn.dev/museaiinvite/articles/baf9987cf4eed2",
+    "seen_at": "2026-12-26T10:19:56+09:00"
   }
 ]

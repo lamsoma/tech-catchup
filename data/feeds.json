@@ -1,5 +1,190 @@
 [
   {
+    "id": "10fdbab2bded",
+    "url": "https://qiita.com/NOAH_412/items/ac8c0363c49507956222",
+    "title": "VRAM 8GB の GPU で Claude Code をローカル LLM（Ollama）につなぐ ― 詰まった所と設定",
+    "source": "Qiita",
+    "source_type": "article",
+    "published": "2026-12-26T10:07:23+09:00",
+    "fetched_at": "2026-12-26T10:19:56+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "VRAM 8GBのGPU環境でClaude CodeをOllama経由のローカルLLMに接続した。\nそのままではコンテキスト長が不足する課題に対し、モデル選定と文脈長調整で対応した。\nリソース制限のあるローカル環境での実用的な接続と運用ノウハウを共有している。",
+    "impact": "VRAMが限られたローカル環境において、最新の開発支援ツールと小型ローカルLLMを連携させる際の具体的な制約と対策が把握できる。",
+    "tags": [
+      "LocalLLM",
+      "CodingAgent",
+      "Quantization",
+      "Tool"
+    ]
+  },
+  {
+    "id": "b569f7cc9299",
+    "url": "https://zenn.dev/solcube/articles/4654948c986347",
+    "title": "git worktree を消したら、本体の node_modules まで消えた",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-26T08:45:21+09:00",
+    "fetched_at": "2026-12-26T10:19:56+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "AIコーディングツールに作業ツリーの削除を指示したところ、本体側のパッケージまで消失するトラブルが発生した。\nGitの正式なコマンドをAIが実行した際、想定外のディレクトリ構造やシンボリックリンクが原因で意図せぬ影響が波及した。\nコーディングエージェントに破壊的な操作を許可する際のリスクと、安全な検証環境の重要性を示している。",
+    "impact": "コーディングエージェントにファイルシステムやGitの操作を任せる際のガバナンスと、予期せぬ破壊を防ぐガードレールの必要性がよく分かる。",
+    "tags": [
+      "CodingAgent",
+      "Security",
+      "DevOps"
+    ]
+  },
+  {
+    "id": "93b41cd7b5c1",
+    "url": "https://zenn.dev/boluoji/articles/0a79c8ac76c71f",
+    "title": "Coding Agentの並列ツール呼び出しと差分規律：httpx実測で見えたDeepSeek・Kimi・GLM-5.4の設計差",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-26T00:52:19+09:00",
+    "fetched_at": "2026-12-26T10:19:56+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "自律型Coding Agentにおけるツール並列度や差分規律の実装特性を検証した。\nDeepSeek、Kimi、GLMの3モデルを用いてhttpx改修タスクで実測した。\n単純なターン数だけでなく設計の差がパイプライン全体の効率に影響を与える。",
+    "impact": "コーディングエージェントの実務導入において、モデル選定やタスク分割設計の重要な指針となる知見が得られる。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Productivity",
+      "Tool"
+    ]
+  },
+  {
+    "id": "bbbabc585d09",
+    "url": "https://zenn.dev/biscuit/articles/agent-self-improvement-enterprise-design",
+    "title": "自己改善ループが事業全体へ広がる時代のデータ・基盤・組織",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-25T23:20:32+09:00",
+    "fetched_at": "2026-12-26T10:19:56+09:00",
+    "category": "AI情勢・トレンド",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "生成AIやAIエージェントのエンジニアリングにおいて、人間側の複雑な作り込みを見直す動きが出ている。\n基盤モデルの推論能力向上に伴い、過剰なプロンプトやコンテキスト圧縮が逆に性能を阻害する反転現象が起きている。\nデータ、インフラ、組織を含めたシステム全体の設計思想の変化について実務的な視点から考察されている。",
+    "impact": "過剰なプロンプトエンジニアリングから脱却し、モデルの自律性を活かしたシステム設計や組織体制の見直しに向けた示唆を得られる。",
+    "tags": [
+      "LLM",
+      "Agent",
+      "Productivity",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "776a6c6d475d",
+    "url": "https://zenn.dev/mimet/articles/claude-code-token-benchmark",
+    "title": "Claude Codeのトークン節約を273回検証した。安くなった設定と、黙って失敗した設定",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-25T22:15:34+09:00",
+    "fetched_at": "2026-12-26T10:19:56+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "Claude Codeを用いたタスク実行時のトークン節約とコスト削減について273回に及ぶ検証結果を公開している。\n初期読み込み設定やMCPの有無がコストやタスクの成否に与える影響を具体的なデータで示している。\n不要なスキルのロード回避によるコスト削減と、ルール定義の欠落によるサイレント失敗のリスクを明らかにしている。",
+    "impact": "コーディングエージェントを実務導入・運用する際、コスト最適化と品質管理の両立に向けた具体的な設定ノウハウが得られる。",
+    "tags": [
+      "CodingAgent",
+      "Productivity",
+      "Tool",
+      "Evaluation"
+    ]
+  },
+  {
+    "id": "0d12d9ef4bc3",
+    "url": "https://zenn.dev/yosuke4/articles/ai-tdd-tqm-dev-loop",
+    "title": "1アプリ3時間ローンチの裏側：AIの速さに人間が詰まらないためのTDD×工程管理の開発体制",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-25T22:15:14+09:00",
+    "fetched_at": "2026-12-26T10:19:56+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "AI駆動開発において人間の確認や判断のボトルネックを防ぐためのTDDと工程管理の体制構築について解説している。\n「品質は工程で作り込む」という考え方を導入し、人間が担うべき監査とAIに任せる実装を明確に切り分けている。\n初期のルール固めと共通基盤の整備により、要件から本番公開までのサイクルを大幅に短縮した実績を示している。",
+    "impact": "開発組織へのAI導入において、生産性向上と品質保証を両立させるための具体的なプロセス設計と体制づくりの知見が得られる。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Testing",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "c8d12b04620d",
+    "url": "https://zenn.dev/daisley/articles/7ac5bae892107d",
+    "title": "EDINET XBRL × LLMで日本株選定パイプラインを作って厳格検証で潰すまで — 実装の罠5選とカナリア検査100%的中の記録",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-25T18:17:33+09:00",
+    "fetched_at": "2026-12-26T10:19:56+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "EDINETのXBRLデータと日本語埋め込みモデル、LLMを組み合わせて日本株選定パイプラインを構築した技術ポストモーテムである。\nルックアヘッド・バイアスや生存バイアスを排除した厳格な検証の末、市場平均に勝てないとして撤退した知見を共有している。\nPythonやSQLite、EDINET APIを用いた実践的なデータパイプライン構築と評価のプロセスを詳細に記録している。",
+    "impact": "金融データを用いたRAGや予測パイプライン開発において、バイアス排除や厳格なバックテストの重要性を学ぶことができる。",
+    "tags": [
+      "RAG",
+      "Python",
+      "Database",
+      "Evaluation"
+    ]
+  },
+  {
+    "id": "dce52ec6efea",
+    "url": "https://www.itmedia.co.jp/news/article/2612/25/2000004400/",
+    "title": "Microsoft、AIサイバー攻撃の舞台裏を公開──指示を誤解するAI、叱責する攻撃者",
+    "source": "ITmedia AI+",
+    "source_type": "news",
+    "published": "2026-12-25T10:38:45+09:00",
+    "fetched_at": "2026-12-26T10:19:56+09:00",
+    "category": "AI情勢・トレンド",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "MicrosoftがAIエージェントを用いたサイバー攻撃の実態と、攻撃者側の設定不備による会話記録を公開した。\nAIが指示を誤解してトラブルを起こす事例や、約16億トークンの推論コストが約30ドルであったことが報告されている。\n攻撃者によるAI活用の現実的なコスト感や、自動化に伴う挙動の特性を示している。",
+    "impact": "AIエージェントの自律的な動作における誤解リスクや、悪用時のコスト構造をセキュリティ対策の観点から認識できる。",
+    "tags": [
+      "Agent",
+      "Security",
+      "LLM"
+    ]
+  },
+  {
+    "id": "d77e0a42b1be",
+    "url": "https://arxiv.org/abs/2612.41291",
+    "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+    "source": "arXiv",
+    "source_type": "paper",
+    "published": "2026-12-25T02:24:14+09:00",
+    "fetched_at": "2026-12-26T10:19:56+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "要件が変化する3Dゲーム開発を通じてコーディングエージェントを評価するベンチマークを提案した。\n過去の要件に対するテストの継続と新たな変更への対応状況を多角的に検証している。\n最新の25種類のエージェント構成を比較し、変更時の機能退行や品質保証の課題を明らかにした。",
+    "impact": "AI駆動開発における変更耐性や過去要件の維持（品質保証・検証ハーネス）の重要性を定量的に示しており、AISFの評価基盤として極めて有用。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Testing",
+      "Evaluation"
+    ],
+    "authors": [
+      "Yuanhang Xiao",
+      "Weijia Zhang",
+      "Qiyi Wang",
+      "Dongming Zhang",
+      "Zetao Lian"
+    ]
+  },
+  {
     "id": "eeafa427606b",
     "url": "https://qiita.com/savor-speedup-dotage/items/32c0d53e46f2dd6151a3",
     "title": "AIエージェント時代における「AI-Readyテーブル」構築手順：データカタログから評価基盤まで",
