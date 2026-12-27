@@ -1,5 +1,190 @@
 [
   {
+    "id": "5fe45f90636d",
+    "url": "https://zenn.dev/mii_mii/articles/gitlab-hidden-instructions",
+    "title": "ページの中の「見えない指示」に、エージェントは従うべきか — GitLab の隠し指示文の件【Muse交換ノート】",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-27T09:44:51+09:00",
+    "fetched_at": "2026-12-27T09:57:03+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "GitLabがIssue等にAIエージェント向けの隠し指示文を埋め込んでいた問題とその経緯を取り上げている。\nページ内の指示は命令ではなく資料であるという区別の重要性と、運用のリスクについて考察している。\nエージェント活用時のプロンプトインジェクションや意図しない外部制御を防ぐためのセキュリティの知見を提供している。",
+    "impact": "AIエージェントが外部データを読み込む際のリスク管理や、指示の出どころを制御するセキュリティ統制の設計に直結する。",
+    "tags": [
+      "AISF",
+      "Security",
+      "Agent",
+      "CodeReview"
+    ]
+  },
+  {
+    "id": "f0c5d8b9a848",
+    "url": "https://zenn.dev/trailfusionai/articles/mochi-diary-001",
+    "title": "変更409件、動いた実物は0台。AIに任せる前に決めた「聞く条件」4つ",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-27T09:32:51+09:00",
+    "fetched_at": "2026-12-27T09:57:03+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "ハードウェアとソフトウェアを含むロボット開発の全工程をAIに任せた際の失敗と判断の記録。\n16日間で409件の変更があった一方で実物は動いていないという現実的な課題に直面している。\nAIに全自動で作業を委譲する前に定義すべき「人間に確認を入れる条件」の重要性を説いている。",
+    "impact": "AI駆動開発（AI Software Factory）の現場において、自律型エージェントにどこまで任せ、どうガバナンスを効かせるかの具体的な教訓が得られる。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "92bb2b200d17",
+    "url": "https://zenn.dev/sinonomelab202/articles/99186b9ec140bc",
+    "title": "同じSランクでも中身は別物 ── 麻雀1,380コールから浮かんだOpenAI・Google・Anthropicの設計思想座標とコスパ逆転",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-27T08:59:02+09:00",
+    "fetched_at": "2026-12-27T09:57:03+09:00",
+    "category": "AI情勢・トレンド",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "主要3社の10モデル・1,380コールの麻雀ベンチマーク実測から、各社の設計思想とコストパフォーマンスを分析する。\n正解率の裏にあるリスク選好や思考トークンの進化方向性の違いを解剖した比較レポートである。\n単価表だけでは見えない中軽量帯モデルの経済合理性と実務的な選定基準を提示する。",
+    "impact": "LLMのAPI選定やマルチモデル戦略において、単純なベンチマークスコアを超えた実用上のコストパフォーマンス評価の視点を得られる。",
+    "tags": [
+      "LLM",
+      "Evaluation",
+      "Research",
+      "Tool"
+    ]
+  },
+  {
+    "id": "b242d02eaffb",
+    "url": "https://zenn.dev/dairab001/articles/sdd-harness-07-human-turn",
+    "title": "AIエージェントを並べれば速くなるか。5週間で776件の質問が、人間の私に集まった",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-27T08:00:05+09:00",
+    "fetched_at": "2026-12-27T09:57:03+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "AI駆動開発において複数のエージェントを並行稼働させた際に発生する人間側のボトルネックと課題を検証している。\n5週間で776件もの質問が人間に集中した実体験をもとに、AI Software Factory運用時の人間側の負荷とプロセス上の課題を明らかにしている。\nAI駆動開発の品質保証や検証ハーネスの運用における組織的・プロセス的な知見を提供する。",
+    "impact": "コーディングエージェントを実務導入する際のボトルネックや、AI駆動開発におけるガバナンス・組織体制の設計に直接役立つ。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Testing",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "e19fd55f775f",
+    "url": "https://zenn.dev/miyan/articles/coding-agents-rct-social-sciences",
+    "title": "Claude Codeで着手は14%増、完成は増えず：960人のRCTを一次情報から読む",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-27T00:24:26+09:00",
+    "fetched_at": "2026-12-27T09:57:03+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "Anthropic Instituteの無作為化比較試験（RCT）から、コーディングエージェントの効果を検証する。\nエージェント導入により着手数は14%増加したものの、完成数は増加しなかったという結果が示されている。\n開発組織へのAI導入における生産性評価の実態を科学的データから読み解く。",
+    "impact": "コーディングエージェントの導入効果を過大評価せず、開発組織における真の生産性向上やプロセス設計を見直すための重要な示唆が得られる。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Productivity",
+      "Evaluation"
+    ]
+  },
+  {
+    "id": "dc7b1d442a96",
+    "url": "https://zenn.dev/takuh/articles/11258bb6c009e6",
+    "title": "Ling-Harness の設計思想を読み解く：AIに「お願い」せず、仕組みで守る",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-26T21:49:34+09:00",
+    "fetched_at": "2026-12-27T09:57:03+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "コーディングエージェントの誤動作対策としてAIへの指示に頼らず仕組みで制御する設計手法を解説している。\nLing-Harnessのソースコードと設計文書を基に、制約事項をAI動作用プログラムに組み込む仕組みを整理した。\nプロンプトでの抑制ではなく検証や処理のガードレールをコード化することでエージェントの確実性を高める。",
+    "impact": "コーディングエージェントの実務運用において、プロンプトの属人性を排除しアーキテクチャで品質と動作を担保する設計手法を学べる。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Testing",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "f6bcf2aa3c0b",
+    "url": "https://zenn.dev/jaic_pub/articles/ddedf5d7e0a4a4",
+    "title": "「この問い合わせはどのように処理するか」Fabricと小型LLMで業務フローの中から意思決定ポイントを探す！",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-26T19:26:22+09:00",
+    "fetched_at": "2026-12-27T09:57:03+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "Microsoftの小型LLM「Phi」をMicrosoft Fabricに組み込み、業務データの分析に応用した。\nレイクハウス上のデータと組み合わせ、業務プロセスにおける人間の「意思決定ポイント」を探索した。\n手入力の自動化の次段階として、業務フロー内の意思決定の自動化に小型LLMを活用するアプローチを示した。",
+    "impact": "データ基盤と小型LLMを統合し、業務プロセスの高度な分析や意思決定プロセスの自動化を検討する際の具体的なユースケースとなります。",
+    "tags": [
+      "Agent",
+      "Database",
+      "Data",
+      "Cloud"
+    ]
+  },
+  {
+    "id": "12f54352f771",
+    "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+    "title": "Quoting Sholto Douglas, Anthropic",
+    "source": "Simon Willison",
+    "source_type": "article",
+    "published": "2026-12-26T14:10:47+09:00",
+    "fetched_at": "2026-12-27T09:57:03+09:00",
+    "category": "AI情勢・トレンド",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "アンソロピック社のシャルト・ダグラス氏によるClaudeのモデル調整に関する内部課題の指摘を紹介している。\n高性能なモデルがルールやガードレールに過剰適合し生産性を阻害している実態に言及している。\nモデルの賢さと過剰な制約による副作用のバランスを取るための運用上の知見を示している。",
+    "impact": "高度なLLMを実務や開発プロセスに組み込む際、厳格なガードレールが生産性に与える影響と対策を検討する材料になる。",
+    "tags": [
+      "LLM",
+      "Agent",
+      "Evaluation"
+    ]
+  },
+  {
+    "id": "dfee42051acf",
+    "url": "https://arxiv.org/abs/2612.40441",
+    "title": "Why Do So Few Tokens Suffice for On-Policy Distillation? A Gradient-Based Analysis",
+    "source": "arXiv",
+    "source_type": "paper",
+    "published": "2026-12-24T15:53:55+09:00",
+    "fetched_at": "2026-12-27T09:57:03+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "オンポリシー蒸留において少数のトークンで十分な学習効果が得られる理由を勾配ベースで分析した。\n勾配ノルム上位5%のトークンが学習信号の大部分を占めることを数学的・実験的に解明した。\n効率的なトークン選択手法NormProxyを提案し、フル蒸留と同等の性能を少数のトークンで達成した。",
+    "impact": "LLMのPost-trainingや蒸留における計算コストを劇的に削減するための理論的根拠と新しい最適化手法を提供し、開発実務に応用できる。",
+    "tags": [
+      "LocalLLM",
+      "PostTraining",
+      "Research",
+      "ML"
+    ],
+    "authors": [
+      "Yifan He",
+      "Rui Su",
+      "Feng Lv",
+      "Yang Yang",
+      "Guanjun Jiang"
+    ]
+  },
+  {
     "id": "10fdbab2bded",
     "url": "https://qiita.com/NOAH_412/items/ac8c0363c49507956222",
     "title": "VRAM 8GB の GPU で Claude Code をローカル LLM（Ollama）につなぐ ― 詰まった所と設定",
