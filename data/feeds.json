@@ -1,5 +1,185 @@
 [
   {
+    "id": "3a5e76be2459",
+    "url": "https://qiita.com/aitoolboxlab/items/abcf7c93f60e2e822b9c",
+    "title": "ソフトウェアの“クローン”は60〜70%で止まる：本番オンプレAI導入チェックリスト【PanelAI】",
+    "source": "Qiita",
+    "source_type": "article",
+    "published": "2026-12-28T10:13:25+09:00",
+    "fetched_at": "2026-12-28T10:21:41+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "ソフトウェアのクローン開発はデモ段階なら比較的速く進むが本番運用への移行には高い壁があることを指摘している。\n認証、権限管理、監査ログ、バックアップ、監視などの本番要件が残りの工数と難易度の大半を占める。\nAIによるコード生成を活用する際にも、こうした非機能要件やガバナンスの組み込みが不可欠であると説いている。",
+    "impact": "AI駆動開発や自動生成されたコードを本番システムへ導入する際に考慮すべき、非機能要件とガバナンスの重要性が明確になる。",
+    "tags": [
+      "AISF",
+      "Security",
+      "DevOps"
+    ]
+  },
+  {
+    "id": "1daafc1702ef",
+    "url": "https://qiita.com/babyllm-ai2026/items/2105f1ed17217ceb067c",
+    "title": "ローカルLLMのチャットにWeb検索を自然に入れる。検索語だけ外へ出す設計の開発日誌",
+    "source": "Qiita",
+    "source_type": "article",
+    "published": "2026-12-28T10:13:13+09:00",
+    "fetched_at": "2026-12-28T10:21:41+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "ローカルLLMのチャット環境において、Web検索機能を自然に組み込むための設計アプローチを解説している。\nモデル自体は手元で動作させつつ、検索キーワードの抽出と外部検索の連携を安全に行う仕組みを模索する。\nプライバシーやデータ流出に配慮したローカル環境ならではの外部連携アーキテクチャの知見を提供する。",
+    "impact": "社内データやローカル環境を前提としたLLMシステム構築において、外部API連携のセキュリティ設計の参考になる。",
+    "tags": [
+      "LocalLLM",
+      "RAG",
+      "Architecture",
+      "Security"
+    ]
+  },
+  {
+    "id": "bb864d58f5e1",
+    "url": "https://www.itmedia.co.jp/news/article/2612/28/2000004449/",
+    "title": "Google、「Gemini」の暗号解読への利用を制限 最新モデルに専用の安全対策",
+    "source": "ITmedia AI+",
+    "source_type": "news",
+    "published": "2026-12-28T07:58:56+09:00",
+    "fetched_at": "2026-12-28T10:21:41+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "Google DeepMindが、暗号技術の安全性を下げる目的でのGemini利用を明示的に禁止する方針を発表した。\n最新モデル「Carbon」「Neon」には専用の安全対策が組み込まれており、耐量子暗号等の正当な利用は維持される。\nAIモデルの悪用防止に向けたセキュリティガバナンスとセーフガードの強化を示す動きである。",
+    "impact": "エンタープライズ領域におけるAI導入やセキュリティポリシーの策定において、モデルプロバイダー側の安全規制や利用規約の動向を把握する上で重要。",
+    "tags": [
+      "Security",
+      "Multimodal"
+    ]
+  },
+  {
+    "id": "5d1a7001ee8e",
+    "url": "https://zenn.dev/corbenic/articles/4c5638e5c0a0c7",
+    "title": "Measuring Repeated Prefill Work on Self-Hosted GPUs Before Scaling Out",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-28T07:58:45+09:00",
+    "fetched_at": "2026-12-28T10:21:41+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "セルフホスト型LLMクラスターにおいて、GPU使用率の高さだけで性能判断せず重複するプレフィル処理を計測する重要性を論じる。\nハードウェアがビジー状態であっても、リクエスト間で同一コンテキストの再読み込みに計算資源が割かれている場合がある点を指摘する。\nスケーリングアウト前のボトルネック特定とGPU最適化の新たな視点を提供する。",
+    "impact": "LLMのオンプレミス環境や自社サーバーにおける推論インフラのパフォーマンスチューニングやコスト最適化に直結する。",
+    "tags": [
+      "LocalLLM",
+      "Architecture",
+      "ML"
+    ]
+  },
+  {
+    "id": "a1ac9fff483f",
+    "url": "https://zenn.dev/shoyomayabot/articles/ai-code-review-bench-leak",
+    "title": "AIレビューのモデル比較で、答えが課題に漏れていた：Sonnet・Opus・振り分けの実験記録",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-28T07:08:41+09:00",
+    "fetched_at": "2026-12-28T10:21:41+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "Claudeの複数モデルでPRレビューを比較した実験において、課題データに答えが漏れていたことが判明した。\n「どのモデルも完璧に見つけた」という結果が、実は評価ベンチマークの不備に起因していたことを報告している。\nAIを用いたコードレビューや品質検証の仕組みを検証する際の、ベンチマーク設計の重要性を示している。",
+    "impact": "AIによるコードレビュー機能や検証ハーネスを導入・評価する際、テストデータの漏洩やベンチマークの妥当性検証が不可欠であるという教訓になる。",
+    "tags": [
+      "CodeReview",
+      "Testing",
+      "Evaluation",
+      "AISF"
+    ]
+  },
+  {
+    "id": "ccacfaadf617",
+    "url": "https://zenn.dev/t5kit/articles/spec-to-merge-claude-code",
+    "title": "仕様書を置くと、AI エージェントが質問しながらマージまで進める仕組みを作った",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-28T00:01:13+09:00",
+    "fetched_at": "2026-12-28T10:21:41+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "AIエージェントによる開発の自動化において、仕様の曖昧さを解消するパイプラインを構築した。\n不明点が生じた際にAIが人間に質問し、応答待ちの間も別作業を進める仕組みをOSSとして公開している。\n仕様の推測による手戻りを防ぎ、自律的なコーディングプロセスの品質と効率を向上させる。",
+    "impact": "コーディングエージェントの実務運用において、仕様駆動開発と人間による介入のバランスをとる具体的なアーキテクチャ設計の参考になる。",
+    "tags": [
+      "CodingAgent",
+      "AISF",
+      "Testing",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "e69a5b7612a6",
+    "url": "https://zenn.dev/mar_kun/books/openclaw-guide-jp",
+    "title": "OpenClaw入門 ― 自分のマシンで動くオープンソースAIエージェント実践ガイド",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-27T22:02:20+09:00",
+    "fetched_at": "2026-12-28T10:21:41+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "ローカル環境で動作するオープンソースの個人向けAIエージェント「OpenClaw」の実践的な日本語ガイドを解説している。\nOllamaなどのローカルモデル連携やチャットチャネル接続、自動化からセキュリティ上の注意点まで網羅している。\nサンドボックスの仕様や小規模モデルにおけるツール呼び出しの不安定性といった実運用上の課題も示されている。",
+    "impact": "ローカル環境でAIエージェントを構築・検証する際の具体的なアーキテクチャやセキュリティ面の注意点を把握できる。",
+    "tags": [
+      "Agent",
+      "LocalLLM",
+      "Tool",
+      "Security"
+    ]
+  },
+  {
+    "id": "cd1c669e1aaf",
+    "url": "https://zenn.dev/mun/articles/0a358035b79d00",
+    "title": "クォータ配分と別ベンダー確認で組む、複数モデルのリレー開発",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-25T01:39:51+09:00",
+    "fetched_at": "2026-12-28T10:21:41+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "複数のAIモデルを用途に応じて組み合わせ、クォータ制限を回避しながら開発を進めるリレー開発手法を解説している。\n計画や進行管理、並列実装をGoogle系モデルに寄せ、レビューと難所をOpenAI系に割り振る構成をとっている。\n利用枠の枯渇を防ぎつつ自己採点のバイアスを排除するための実践的なマルチモデル運用体制を提案している。",
+    "impact": "複数ベンダーのLLMをコスト効率よく開発プロセスに分業配置するための実践的なアーキテクチャ設計の参考になる。",
+    "tags": [
+      "LLM",
+      "Agent",
+      "Productivity",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "13f58ee8d32a",
+    "url": "https://arxiv.org/abs/2612.39207",
+    "title": "Coding Agents Can Write Code. Can They Delete It?",
+    "source": "arXiv",
+    "source_type": "paper",
+    "published": "2026-12-23T23:33:02+09:00",
+    "fetched_at": "2026-12-28T10:21:41+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "コーディングエージェントが不要なコードを適切に削除できるかを評価するための新しいベンチマーク「RepoDiet」の紹介。\nPythonリポジトリの過去のクリーンアップ履歴をベースに、エージェントが自律的に削除対象を判断する能力を検証している。\n第一ラウンドのパッチでは過剰な削除やパブリックAPIの破壊などが発生し、コードの削除判断の難しさが示されている。",
+    "impact": "AIによるソフトウェア開発プロセスの自動化において、コード生成だけでなくコードベースの維持・リファクタリングを統制・評価するための重要知見が得られる。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Evaluation",
+      "Research"
+    ],
+    "authors": [
+      "Bowen Qin",
+      "Yi Xie"
+    ]
+  },
+  {
     "id": "5fe45f90636d",
     "url": "https://zenn.dev/mii_mii/articles/gitlab-hidden-instructions",
     "title": "ページの中の「見えない指示」に、エージェントは従うべきか — GitLab の隠し指示文の件【Muse交換ノート】",

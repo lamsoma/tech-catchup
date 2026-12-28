@@ -161,34 +161,6 @@
   },
   {
     "item": {
-      "url": "https://arxiv.org/abs/2612.39207",
-      "title": "Coding Agents Can Write Code. Can They Delete It?",
-      "published": "2026-12-23T23:33:02+09:00",
-      "authors": [
-        "Bowen Qin",
-        "Yi Xie"
-      ],
-      "source": "arXiv",
-      "source_type": "paper",
-      "id": "13f58ee8d32a"
-    },
-    "triage": {
-      "category": "AISF・ガバナンス",
-      "priority_flag": "MUST_WATCH",
-      "relevance_score": 5,
-      "summary": "コーディングエージェントが不要なコードを適切に削除できるかを評価するための新しいベンチマーク「RepoDiet」の紹介。\nPythonリポジトリの過去のクリーンアップ履歴をベースに、エージェントが自律的に削除対象を判断する能力を検証している。\n第一ラウンドのパッチでは過剰な削除やパブリックAPIの破壊などが発生し、コードの削除判断の難しさが示されている。",
-      "impact": "AIによるソフトウェア開発プロセスの自動化において、コード生成だけでなくコードベースの維持・リファクタリングを統制・評価するための重要知見が得られる。",
-      "tags": [
-        "AISF",
-        "CodingAgent",
-        "Evaluation",
-        "Research"
-      ]
-    },
-    "evaluated_at": "2026-12-25T10:27:16+09:00"
-  },
-  {
-    "item": {
       "url": "https://arxiv.org/abs/2612.38796",
       "title": "Locating the Errors That Matter in a Quantized KV Cache",
       "published": "2026-12-23T19:36:34+09:00",
@@ -237,30 +209,6 @@
         "CodingAgent",
         "Productivity",
         "Tool"
-      ]
-    },
-    "evaluated_at": "2026-12-25T10:27:16+09:00"
-  },
-  {
-    "item": {
-      "url": "https://zenn.dev/mun/articles/0a358035b79d00",
-      "title": "クォータ配分と別ベンダー確認で組む、複数モデルのリレー開発",
-      "published": "2026-12-25T01:39:51+09:00",
-      "source": "Zenn",
-      "source_type": "article",
-      "id": "cd1c669e1aaf"
-    },
-    "triage": {
-      "category": "エージェント・開発",
-      "priority_flag": "NORMAL",
-      "relevance_score": 4,
-      "summary": "複数のAIモデルを用途に応じて組み合わせ、クォータ制限を回避しながら開発を進めるリレー開発手法を解説している。\n計画や進行管理、並列実装をGoogle系モデルに寄せ、レビューと難所をOpenAI系に割り振る構成をとっている。\n利用枠の枯渇を防ぎつつ自己採点のバイアスを排除するための実践的なマルチモデル運用体制を提案している。",
-      "impact": "複数ベンダーのLLMをコスト効率よく開発プロセスに分業配置するための実践的なアーキテクチャ設計の参考になる。",
-      "tags": [
-        "LLM",
-        "Agent",
-        "Productivity",
-        "Architecture"
       ]
     },
     "evaluated_at": "2026-12-25T10:27:16+09:00"
@@ -1382,5 +1330,386 @@
       ]
     },
     "evaluated_at": "2026-12-27T09:57:03+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/nabeyasu/articles/fe0702f7d3b34d",
+      "title": "Claude Code のフックで、数分で5時間の利用枠を使い切った話",
+      "published": "2026-12-28T07:01:07+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "888ad7a7ecd8"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Claude Codeの設定不備により、自動記録用のフックが無限ループを引き起こし利用枠を短時間で消費した事例である。\n開発セッションの終了時に自動で記録スクリプトを実行する設定で、予期せぬ再帰的な呼び出しが発生した。\nコーディングエージェントの自動化機能やフックを運用する際の安全管理と検証の重要性を示している。",
+      "impact": "コーディングエージェントのフック機能を自動化する際のリスク管理や、暴走を防ぐための設計上の注意点が分かる。",
+      "tags": [
+        "CodingAgent",
+        "AISF",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-28T10:21:41+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/forexnewsradar/articles/50e2099d7d597e",
+      "title": "価格ルール539個全滅から考える、年末FOMC前にLLMの外へ置く決定的ゲート",
+      "published": "2026-12-28T01:02:10+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "5beeb0b3b4d8"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "AIコーディングツールを用いた検証と、リスク管理を徹底したAIトレードエージェントの運用実績を比較している。\nLLM単体の判断に頼るのではなく、システムの外部に「破られないリスク境界」を設ける設計の重要性を強調する。\n自動化プロセスの暴走を防ぐためのガバナンスとガードレールの必要性について示唆を与える。",
+      "impact": "AIエージェントやコーディングツールを実運用する際、安全性を担保するためのアーキテクチャ設計やガバナンスの重要性を再認識できる。",
+      "tags": [
+        "Agent",
+        "Security",
+        "AISF",
+        "Evaluation"
+      ]
+    },
+    "evaluated_at": "2026-12-28T10:21:41+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/repogami/articles/7bc7643eb3da3b",
+      "title": "RTX 4070 Laptop (8GB) で PLaMo-3 を 4,136語/54秒 にした全設定と133言語ローカル検証の落とし穴",
+      "published": "2026-12-27T16:41:11+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "e416f0c9ec29"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "ノートPCのRTX 4070 Laptop上でPLaMo-3を用いたローカル翻訳パイプラインの高速化手法を解説している。\n全層GPUオフロードやllama-serverの設定を組み合わせることで、VRAMを抑えつつ長文の高速処理を実現した。\n133言語の実機検証を通じた具体的な設定値とパフォーマンスの数値が示されている。",
+      "impact": "コンシューマー向けGPU環境でローカルLLMを実用的な速度で稼働させるための具体的なチューニング手法として大いに役立つ。",
+      "tags": [
+        "LocalLLM",
+        "Quantization",
+        "ML"
+      ]
+    },
+    "evaluated_at": "2026-12-28T10:21:41+09:00"
+  },
+  {
+    "item": {
+      "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+      "title": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+      "published": "2026-12-27T19:05:56+09:00",
+      "source": "Simon Willison",
+      "source_type": "article",
+      "id": "1f42131e05e1"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "コーディングエージェントの活用により、技術的負債に対する許容度が劇的に低下していることを指摘している。\nメソッドのリファクタリングやテスト・ドキュメントの更新を指示して数分でレビューするワークフローを紹介している。\nAIエージェントの普及が開発プロセスのコード品質管理のあり方を変えつつある。",
+      "impact": "コーディングエージェントの活用によってリファクタリングのコストが下がり、技術的負債の解消プロセスやコードベースの保守体制の前提が変わる。",
+      "tags": [
+        "CodingAgent",
+        "Productivity",
+        "AISF",
+        "DevOps"
+      ]
+    },
+    "evaluated_at": "2026-12-28T10:21:41+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/temairazu/articles/114bb6cd91414f",
+      "title": "何日も続く仕事をAIに任せるとき、plan.mdに書いている5つのこと",
+      "published": "2026-12-28T00:58:58+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "154e411a4af4"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "長期にわたるAIとの共同開発において、コンテキストの忘却を防ぐためにplan.mdを活用する手法を紹介している。\n会話が変わっても保持すべき初期条件やタスクの進捗状況を1枚のファイルに集約する運用ルールを解説している。\nAIに数日単位のまとまった開発作業を自律的に行わせる際の実用的なプロセスマネジメントの知見である。",
+      "impact": "コーディングエージェントを長期的な開発タスクに適用する際、仕様や文脈の劣化を防ぐためのガバナンス・管理手法として直接応用できる。",
+      "tags": [
+        "CodingAgent",
+        "AISF",
+        "Productivity",
+        "DevOps"
+      ]
+    },
+    "evaluated_at": "2026-12-28T10:21:41+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/tickercode/articles/tech-2026-12-26-local-llm-read-all",
+      "title": "手元の LLM が「1年前の最先端」になったら何を作れるか。6つの案と、全件読みを73行で試した記録",
+      "published": "2026-12-27T15:49:12+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "100b7f266ec8"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "将来的にMacBook Proで最先端級の小型モデルが動く予測をベースに、実現可能なサービス案と実装記録を述べている。\nEpoch AIの分析を参考に、手元のローカルLLMで特定の機能を試作した際の失敗点までを公開している。\nオンデバイス環境の性能向上を見据えたアプリケーション設計の可能性を提示している。",
+      "impact": "ハードウェアの進化と小型モデルの性能向上を見越した、オンデバイスAI活用のユースケース検討やプロトタイピングの参考になる。",
+      "tags": [
+        "LocalLLM",
+        "Research",
+        "Tool"
+      ]
+    },
+    "evaluated_at": "2026-12-28T10:21:41+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/naveed92/articles/6342b2ddc7aa2c",
+      "title": "日本語WebページをJSONにする2Bモデル「Yomitori-2B」を公開しました",
+      "published": "2026-12-28T06:36:17+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "5dab1b5bd883"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "日本語WebページからJSON Schemaに沿ってデータを抽出する2B規模の小型モデル「Yomitori-2B」が公開された。\nQwen3.5-2BをLoRAでファインチューニングしており、GGUF版はllama.cpp等で最小1.29GBで実行可能である。\n特定の情報抽出タスクに特化した軽量なオンデバイスモデルの具体的な構築・配布事例を示している。",
+      "impact": "構造化データ抽出などの特定業務において、APIに依存せずローカル環境で高速かつ安価に動作する小型モデルの実装・運用アプローチとして有用。",
+      "tags": [
+        "LocalLLM",
+        "Quantization",
+        "NLP",
+        "Python"
+      ]
+    },
+    "evaluated_at": "2026-12-28T10:21:41+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/miyan/articles/claude-code-otel-cost-context-failures",
+      "title": "Claude CodeをOTelで観測する：コスト・文脈・失敗の見方と、記録しない設計",
+      "published": "2026-12-28T01:54:23+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "2b9f8c0bff6c"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Claude Codeの利用量をOpenTelemetryを用いて自前バックエンドで観測する手法を解説している。\nコストや文脈、失敗のトラッキング方法に加え、個人情報を保護するための記録しない設計を整理している。\n開発チームへのAI導入と運用管理、プラットフォームエンジニア向けの監視設計の指針を提供する。",
+      "impact": "組織的なAIコーディングツールの導入において、コスト管理やオブザーバビリティを確保しつつガバナンスを効かせる設計の参考になる。",
+      "tags": [
+        "CodingAgent",
+        "AISF",
+        "DevOps",
+        "Security"
+      ]
+    },
+    "evaluated_at": "2026-12-28T10:21:41+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/wat_builds/articles/stale-docs-mislead-ai",
+      "title": "AI が古い設計書を信じて、提出前に大幅修正になった。だから情報に「状態」と「履歴」を持たせた",
+      "published": "2026-12-27T23:37:26+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "9e1bc59b5739"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "AIコーディングツール利用時に古い設計書をベースに処理が行われ、手戻りが発生する課題を取り上げている。\n元資料の更新忘れを防ぐため、情報に「状態」と「履歴」を持たせる運用上のアプローチを提案している。\nAI駆動開発において正確なコンテキストを維持し、品質を担保するための組織的な知見を提供する。",
+      "impact": "AIエージェントを用いたドキュメント生成や設計プロセスの信頼性を高め、情報の陳腐化による手戻りリスクを抑制できる。",
+      "tags": [
+        "CodingAgent",
+        "AISF",
+        "Productivity",
+        "Architecture"
+      ]
+    },
+    "evaluated_at": "2026-12-28T10:21:41+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/twsnmp/books/twsnmp-solo-it-guide",
+      "title": "ひとり情シスのためのTWSNMP FK / NEO実践入門 — サーバー不要・完全ローカルAIで作る負けない監視基盤",
+      "published": "2026-12-27T10:58:08+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "cb358b9951c0"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "予算や人員が限られる環境において、国産OSS監視ツールとローカルLLMを組み合わせた監視基盤の構築手法を解説している。\n手元PCでの構成図自動生成や機械学習による遅延原因の分析、ローカルLLMとMCPによるAI相棒の構築を実現している。\nクラウドへデータを送信せずに、24時間監視やログ統合、脱属人化を進めるための実践的な入門書となっている。",
+      "impact": "セキュリティ制約の厳しい環境やリソースが限られた現場において、ローカルLLMとMCPを活用した自律的な運用の具体例となる。",
+      "tags": [
+        "LocalLLM",
+        "Tool",
+        "Architecture",
+        "Security"
+      ]
+    },
+    "evaluated_at": "2026-12-28T10:21:41+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/foreverse/articles/8eb1a42edc949e",
+      "title": "SillyTavern ロールプレイの API 代が 2.8 倍になる原因：Prompt Caching とロアブック配置の実測",
+      "published": "2026-12-28T01:54:36+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "7393e0c9d989"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "SillyTavern等のチャットアプリでプロンプトキャッシュを活用しているにもかかわらずAPIコストが2.8倍に増加した原因を検証している。\nプレフィックスキャッシュのヒット率低下や、ワールドブックの配置・古いメッセージ削除方法の影響を実測データで示している。\n大規模なコンテキストを持つ対話システムにおいて、コスト最適化を図るための具体的なチューニング知見を提供する。",
+      "impact": "LLMのAPI利用におけるプロンプトキャッシュの挙動を理解し、コスト効率の高いアプリケーション設計や運用を行うための重要な知見が得られる。",
+      "tags": [
+        "LLM",
+        "LocalLLM",
+        "Tool",
+        "Research"
+      ]
+    },
+    "evaluated_at": "2026-12-28T10:21:41+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/temairazu/books/c440e56cbb81a7",
+      "title": "AIに1万円と22日を渡して働かせる型：計画書・承認・規約・帳簿",
+      "published": "2026-12-27T23:14:55+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "9ccf097e3db3"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "AIエージェントに資金と期間を渡し、規約を守りながら業務を自律実行させる実証実験の途中経過を記録している。\n会話をまたぐ計画書や承認の仕組み、規約の比較、帳簿の点検プログラムなど、管理手法の工夫が示されている。\n挑戦の最終結果ではなく、長期運用におけるプロセスの統制やトラブルシューティングの知見が共有されている。",
+      "impact": "自律型AIエージェントを業務プロセスに組み込み、ガードレールや監査の仕組みを設計する際の具体的な参考事例となる。",
+      "tags": [
+        "Agent",
+        "AISF",
+        "Productivity",
+        "Python"
+      ]
+    },
+    "evaluated_at": "2026-12-28T10:21:41+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/tamon_it_lab/articles/2bc0e55afc7b64",
+      "title": "モデルを変えてもダメなものはダメ？AIにDDD設計をやらせて見えた「見直しポイント」その1",
+      "published": "2026-12-28T01:25:34+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "8ef894a673f4"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "JR新幹線の複雑な料金ルールを題材に、AIにDDD設計（ドメイン駆動設計）を適用した際のモデル別の挙動を比較している。\nやり方を変えずにモデルだけを替えた場合、大きく向上する指標と全く上がらない指標に分かれる傾向が示されている。\nAIによる設計・実装プロセスにおいて、モデル選定やタスク分解の見直しポイントを明らかにしている。",
+      "impact": "複雑な業務ロジックの設計にAIを適用する際、どの工程でどの程度のモデル性能が必要かを見極める実践的な知見となる。",
+      "tags": [
+        "AISF",
+        "Evaluation",
+        "Architecture",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2026-12-28T10:21:41+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/koizumiiiii/articles/bd51dff1b7d069",
+      "title": "個人開発でClaude CodeとCodexをどう使っているか",
+      "published": "2026-12-27T22:30:05+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "7a8f9725d3c5"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "個人開発においてClaude CodeとCodexを実務のコーディング、テスト、レビュー、データ分析に活用している手法を紹介している。\nAIに任せる作業と人間が統制・決定する範囲を明確に分け、本番への反映は仕組みで守る運用体制をとっている。\n開発プロセスの大部分をAIに委譲しつつ、品質と安全性を担保するための具体的なワークフローが示されている。",
+      "impact": "開発チームや個人開発におけるコーディングエージェントの実務運用とガバナンス設計の具体例として活用できる。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "CodeReview",
+        "Testing"
+      ]
+    },
+    "evaluated_at": "2026-12-28T10:21:41+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/wjsghk7664/articles/9dea63d69587a4",
+      "title": "VoltaからBlackwell 5世代を統合したC++20/CUDA推論エンジン CUDAXceed v1.0.1",
+      "published": "2026-12-27T02:41:24+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "85e06f1ae7b8"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "VoltaからBlackwellまでの5世代のハードウェアを統合したC++20/CUDA推論エンジン「CUDAXceed」のアップデート情報である。\n複数世代のGPUカーネルやMoE、Dense、VLMモデルを単一のアップストリームとして統合・管理している。\n多様な世代のハードウェア環境で大規模モデルを効率的に動かすための実装上のアプローチを示している。",
+      "impact": "オンプレミスやレガシーを含む多様なGPU環境でローカルLLMの推論基盤を構築・最適化するエンジニアにとって有用な知見となる。",
+      "tags": [
+        "LocalLLM",
+        "Quantization",
+        "Architecture",
+        "Backend"
+      ]
+    },
+    "evaluated_at": "2026-12-28T10:21:41+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/matsushima_a/articles/day-088-vibe-trading-local-llm-backtest",
+      "title": "無料ローカルLLMだけで『自然言語→バックテスト』は動くか、OSSトレーディングエージェントVibe-Tradingで試した",
+      "published": "2026-12-27T23:10:43+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "93a422b6aba4"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "オープンソースのトレーディングエージェント「Vibe-Trading」を、有料APIを使わずローカルの小型LLMだけで動作させた検証記録である。\n自然言語の指示だけでは小型LLMがバックテストを実行できず数値を作文してしまう一方、バックテストエンジン自体は正常に動作した。\nローカル小型LLMをエージェントの頭脳として使う際の限界と、検証プロセスの重要性を実証している。",
+      "impact": "ローカル小型LLMを業務やエージェント開発に適用する際の能力限界や、期待値調整の具体的なベンチマークとして役立つ。",
+      "tags": [
+        "LocalLLM",
+        "Agent",
+        "Evaluation",
+        "Python"
+      ]
+    },
+    "evaluated_at": "2026-12-28T10:21:41+09:00"
   }
 ]
