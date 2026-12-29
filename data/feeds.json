@@ -1,5 +1,187 @@
 [
   {
+    "id": "7f0119e175e1",
+    "url": "https://zenn.dev/sinonomelab202/articles/7c9e80810f871e",
+    "title": "「測る器」が壊れていれば順位表は嘘をつく ── 独自LLMベンチマークの監査で潰した5つの罠と評価設計の到達点【第1部・完結】",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-29T09:43:45+09:00",
+    "fetched_at": "2026-12-29T12:47:46+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "独自のLLMベンチマーク（麻雀・ヨット・コネクトフォー）の構築と実測の総括、独立監査で判明した5つの罠をまとめた完結編です。\n複数のゲームを組み合わせた座標系による評価設計において、測定器の不備が順位表に与える影響と検証の重要性を詳解しています。\nLLMの性能評価やベンチマークを自社で設計・運用する際の実践的な知見と落とし穴を提供しています。",
+    "impact": "社内やプロダクトで独自のLLM評価環境を構築・検証するAIエンジニアにとって、評価設計の妥当性を高めるための重要な教訓となります。",
+    "tags": [
+      "LLM",
+      "Evaluation",
+      "Research"
+    ]
+  },
+  {
+    "id": "9c4748e7bab0",
+    "url": "https://zenn.dev/kamatec/articles/29edb895dde8ec",
+    "title": "Claude Code のスキル154本を正規表現で点検したら、警告の約3割は誤検出だった",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-29T09:41:01+09:00",
+    "fetched_at": "2026-12-29T12:47:46+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "公開されているClaude Codeのスキルやプラグイン154本を正規表現と生成AIで点検した。\n警告の約3割が誤検出であることを明らかにし、導入前の安全性確認の手法を検証している。\n安全なスキル導入のための実用的なgrepコマンドや誤検出の実例を紹介している。",
+    "impact": "コーディングエージェントの拡張機能やプラグインを組織に導入する際のセキュリティ統制や安全性の検証に直結する知見が得られる。",
+    "tags": [
+      "CodingAgent",
+      "Security",
+      "Testing",
+      "CodeReview"
+    ]
+  },
+  {
+    "id": "a07a8e158761",
+    "url": "https://zenn.dev/aizangyobu/articles/claude-code-agent-skills-teigata",
+    "title": "Claude Codeのスキル作り方：SKILL.mdの書き方・置き場所と、月次レポートの実例",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-29T09:28:47+09:00",
+    "fetched_at": "2026-12-29T12:47:46+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "Claude Codeのスキル機能を活用し、定型作業の手順をSKILL.mdとして定義する方法を解説している。\nCLAUDE.mdとは異なり、必要なときだけ読み込まれるため普段の文脈を圧迫しない特徴を持つ。\n月次レポートの下書き作成などを例に、オープンな標準に沿ったエージェントスキルの実装手順をまとめている。",
+    "impact": "コーディングエージェントへの定型業務の指示出しやプロセスの自動化において、コンテキスト長を効率的に管理する実用的な設計手法を提供す。",
+    "tags": [
+      "CodingAgent",
+      "Productivity",
+      "Tool"
+    ]
+  },
+  {
+    "id": "2cb047de19f7",
+    "url": "https://zenn.dev/dawon/articles/0669d005c11f56",
+    "title": "MacBook の蓋を閉じて Claude Code を夜間稼働させると何が止まるか — pmset と承認待ちの実測まとめ",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-29T09:16:36+09:00",
+    "fetched_at": "2026-12-29T12:47:46+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "MacBookでClaude Codeを夜間稼働させる際の課題と対策を実測データをもとに解説している。\nmacOSのpmset設定やPermissionRequestフックを利用し、蓋を閉じた状態でのプロセス停止を防ぐ手法を提示している。\n長時間の自律コーディングタスクを安定して実行するための実務的な知見が得られる。",
+    "impact": "コーディングエージェントを夜間や長時間バックグラウンドで自律稼働させる際のインフラ・OS設定のノウハウとして直ちに活用できる。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Productivity",
+      "Tool"
+    ]
+  },
+  {
+    "id": "79f617cb5fe1",
+    "url": "https://zenn.dev/kawanova/articles/llm-cache-reset-vs-orchestration",
+    "title": "安いLLMへ切り替えると逆に高い？キャッシュ崩壊とオーケストレーションの落とし穴を16モデルで試算",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-29T09:02:55+09:00",
+    "fetched_at": "2026-12-29T12:47:46+09:00",
+    "category": "AI情勢・トレンド",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "AIコーディングツール等における上位モデル固定と安いモデルへの切り替えによるコスト効率のトレードオフを試算している。\nプロンプトキャッシュのリセットやオーケストレーションの司令塔モデルの挙動を考慮した16モデルでのコスト比較を行う。\n実際の開発現場におけるLLMのコスト最適化とモデル選定の具体的な判断材料を提供する。",
+    "impact": "AI支援ツールの運用コスト構造を正しく把握し、パフォーマンスとコストのバランスが取れたアーキテクチャ設計に寄与する。",
+    "tags": [
+      "LLM",
+      "Tool",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "8baf4801f62f",
+    "url": "https://zenn.dev/smkc/articles/notebooklm-200mb-50sources-markdown-merge",
+    "title": "NotebookLMの「200MB・50ソース上限」に詰まったとき、分厚い資料群を出典つきで統合するMD設計",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-29T08:05:18+09:00",
+    "fetched_at": "2026-12-29T12:47:46+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "NotebookLMのソース数やファイルサイズの制限に直面した際の大規模な社内資料の取り扱いノウハウを共有している。\nPDFの分割や圧縮による品質低下を防ぐため、軽量なMarkdownへ変換して統合パックを作成する手法を提案している。\n業務上の膨大なドキュメント群をRAGや要約ツールへ効率的に投入するための具体的な設計手順を示している。",
+    "impact": "社内文書を対象としたRAGやナレッジ管理ツールの運用において、ドキュメントの前処理と容量制限対策のベストプラクティスとして活用できる。",
+    "tags": [
+      "RAG",
+      "Tool",
+      "Productivity",
+      "Data"
+    ]
+  },
+  {
+    "id": "69e1e4a61323",
+    "url": "https://zenn.dev/satoh_y_0323/articles/ef51c85a8b44d4",
+    "title": "Claude Code の無人運転ハーネス Okloom は、なぜこの構成なのか",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-29T01:47:29+09:00",
+    "fetched_at": "2026-12-29T12:47:46+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "Claude Codeを用いた無人でのIssueからPR作成までのプロセスを支える検証ハーネス Okloom の設計思想を解説している。\n型チェックやE2Eテスト、独立した判定役を作業エージェントの外部に置くことの重要性と実践的な制御手法を論じている。\nチームが安全にAIへ開発作業を委譲するための自動化パイプラインとガバナンスの条件を提示している。",
+    "impact": "コーディングエージェントの実務適用において、品質保証や人間による介入タイミングを組み込んだ堅牢なAI開発組織の構築に直結する。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Testing",
+      "CodeReview"
+    ]
+  },
+  {
+    "id": "c21d82bb099f",
+    "url": "https://zenn.dev/devlog/articles/regex-guard-hook-bypass",
+    "title": "Claude Codeのガードフックを正規表現で書いたら、2巡のレビューで7通りすり抜けた",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-28T23:29:12+09:00",
+    "fetched_at": "2026-12-29T12:47:46+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "Claude CodeのPreToolUseフックを正規表現で記述して危険なBashコマンドをブロックする手法の限界を検証している。\nコマンドの書き方の多様性により、正規表現によるフィルタリングはレビューを重ねても多数の抜け道が生じることを示した。\n文字列マッチングによるエージェントの制御には限界があり、コンテナやVM等による物理的な隔離の必要性を説いている。",
+    "impact": "コーディングエージェントの安全な実務運用において、単なる文字列フィルタリングの危険性と、コンテナ等の強固なサンドボックス化によるガバナンスの重要性が理解できる。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Security",
+      "DevOps"
+    ]
+  },
+  {
+    "id": "eeb385fd1002",
+    "url": "https://arxiv.org/abs/2612.42393",
+    "title": "Teaching Coding Agents Engineering Judgment",
+    "source": "arXiv",
+    "source_type": "paper",
+    "published": "2026-12-26T06:28:22+09:00",
+    "fetched_at": "2026-12-29T12:47:46+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "専門家の評価基準を報酬として強化学習させることで、コーディングエージェントにエンジニアリングの判断力を学習させた研究である。\nSurge AIのデータセットを用いてGLM-5.3をポストトレーニングし、各種ベンチマークで大幅な性能向上を確認した。\n単なるテスト通過だけでなく、要件の確認や隠れたケースの網羅といったシニアエンジニア的な判断力が向上することを示している。",
+    "impact": "AIによるソフトウェア開発の自動化において、コードの正しさだけでなく品質や設計判断をエージェントに自律実行させるための極めて重要なブレイクスルーとなる。",
+    "tags": [
+      "CodingAgent",
+      "PostTraining",
+      "Research",
+      "Evaluation"
+    ],
+    "authors": [
+      "Sushant Mehta",
+      "Nick Heiner",
+      "Edwin Chen"
+    ]
+  },
+  {
     "id": "3a5e76be2459",
     "url": "https://qiita.com/aitoolboxlab/items/abcf7c93f60e2e822b9c",
     "title": "ソフトウェアの“クローン”は60〜70%で止まる：本番オンプレAI導入チェックリスト【PanelAI】",
