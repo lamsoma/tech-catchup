@@ -1,5 +1,183 @@
 [
   {
+    "id": "7ffaf5f7f3f9",
+    "url": "https://qiita.com/wjsghk7664/items/3a7ad311bfb5d5a92660",
+    "title": "NVLink なしの 2× RTX 3090 (PCIe 4.0) で TP=2 が PP=2 を全項目で上回った話（All-Reduce 156→104 回削減と 2× A6000 NVLink 実測比較）",
+    "source": "Qiita",
+    "source_type": "article",
+    "published": "2026-12-30T10:46:22+09:00",
+    "fetched_at": "2026-12-30T10:57:47+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "NVLinkなしのPCIe接続された2× RTX 3090環境でTP=2がPP=2を上回った検証の同等内容を扱っている。\nAll-Reduceの通信回数削減の仕組みや、A6000のNVLink環境との実測比較に踏み込んでいる。\nハードウェア制約下での効率的な推論エンジンの実装上のブレークスルーを解説している。",
+    "impact": "ローカル環境での大規模モデル推論におけるハードウェア構成と並列化戦略の選択に直接役立つ高度な技術知見が得られる。",
+    "tags": [
+      "LocalLLM",
+      "Architecture",
+      "Backend",
+      "Research"
+    ]
+  },
+  {
+    "id": "0809d0c6576c",
+    "url": "https://zenn.dev/wjsghk7664/articles/0c32a55338ba7e",
+    "title": "NVLink なしの 2× RTX 3090 (PCIe 4.0) で TP=2 が PP=2 を全項目で上回った話",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-30T10:16:17+09:00",
+    "fetched_at": "2026-12-30T10:57:47+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "NVLinkやP2P非対応のPCIe接続環境における2枚のRTX 3090での推論性能を検証した技術記事である。\n独自実装のC++20/CUDA推論エンジンを用いて、Tensor Parallel（TP=2）がPipeline Parallel（PP=2）を上回ることを実証している。\n通信の最適化やAll-Reduce回数の削減による具体的なパフォーマンス向上効果を示している。",
+    "impact": "コンシューマ向けGPUを用いたローカルLLMのマルチGPU推論環境において、通信ボトルネックを克服する設計や並列化手法の大きな参考になる。",
+    "tags": [
+      "LocalLLM",
+      "Architecture",
+      "Backend",
+      "Research"
+    ]
+  },
+  {
+    "id": "ee67a571608d",
+    "url": "https://zenn.dev/gomameshi_app/articles/gomameshi-nutrient-decomposition-confidence",
+    "title": "「アジの竜田揚げをアジフライで押し切るAI」を直す：マスタにない食事を根拠つきで推定させる仕組み",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-30T10:00:06+09:00",
+    "fetched_at": "2026-12-30T10:57:47+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "LLMによる栄養計算の捏造を防ぐため、成分表マスタとresolve_foodsを組み合わせたMCPサーバー設計の続編記事。\nマスタに存在しない食事の入力を防ぐ厳格な境界線設計と、根拠つきで推定させる仕組みを実サービス開発ベースで解説する。\nLLMの推論と決定論的なサーバー処理を組み合わせた実践的なアプリケーションアーキテクチャの知見が得られる。",
+    "impact": "LLMアプリにおけるハルシネーション対策や、外部ツール・データベース（MCPサーバー）との堅牢な連携設計の実装パターンとして参考になる。",
+    "tags": [
+      "Agent",
+      "Backend",
+      "Architecture",
+      "Tool"
+    ]
+  },
+  {
+    "id": "41ee1b36a46a",
+    "url": "https://zenn.dev/xim2jp_tokyo/articles/neta-75-zenn-summary",
+    "title": "国がAI駆動開発のルールを書いた：DS-930で開発者が押さえる5つの記載",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-30T09:38:20+09:00",
+    "fetched_at": "2026-12-30T10:57:47+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "デジタル庁が公表した「AI駆動開発実践ガイドブック」（DS-930）の重要な5つの記載ポイントを解説している。\nAIによる開発の作業自動化を前提としつつ、判断と責任は人間が負うことや免責されない点が明記されている。\n認証情報のアクセス制御やテスト結果の人間による確定など、政府案件における具体的な遵守事項を示している。",
+    "impact": "AI駆動開発を導入する組織のガバナンス設計や、官公庁向けシステム開発におけるコンプライアンス・リスク管理に不可欠な指針となる。",
+    "tags": [
+      "AISF",
+      "Security",
+      "Testing",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "ee10252ec73a",
+    "url": "https://zenn.dev/m8i_51/articles/d183f5add11e52",
+    "title": "Issueからdevマージまで自走するAI開発基盤を、Mac miniで作ってみた",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-30T09:27:15+09:00",
+    "fetched_at": "2026-12-30T10:57:47+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "Issue起票からdevブランチへのマージまでをAI同士で自走させるローカル開発基盤の構築事例。\nコード実装だけでなくPR作成やレビューまでAIに委譲し、人間が介在しないパイプラインを実現している。\n本番デプロイ前までの自動化フローを通じて、AI駆動開発の実務適用における生産性向上を示唆する。",
+    "impact": "開発プロセス全体をAIで自動化するAI Software Factory（AISF）の具体的な構築アプローチとして、今後のチーム開発のワークフロー設計に直結する知見が得られる。",
+    "tags": [
+      "AISF",
+      "Agent",
+      "CodingAgent",
+      "DevOps"
+    ]
+  },
+  {
+    "id": "74885df02cdf",
+    "url": "https://kn.itmedia.co.jp/kn/article/2612/30/2000004478/",
+    "title": "米Google、「Gemini 4」の2モデルでコード流出 クラウドテスト環境への不正侵入で",
+    "source": "ITmedia AI+",
+    "source_type": "news",
+    "published": "2026-12-30T09:00:20+09:00",
+    "fetched_at": "2026-12-30T10:57:47+09:00",
+    "category": "AI情勢・トレンド",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "米GoogleがAIモデルGemini 4 HydrogenおよびCarbonに関するコードの流出を公表した。\n独立したクラウドテスト環境への不正侵入が原因であると報じられている。\n最先端AIモデルの開発環境におけるセキュリティ管理の重要性を示す事例となっている。",
+    "impact": "AI開発ベンダーにおけるクラウドインフラやテスト環境のセキュリティ統制の重要性を再認識させるインシデント情報である。",
+    "tags": [
+      "Security",
+      "Cloud"
+    ]
+  },
+  {
+    "id": "c0174733e11a",
+    "url": "https://zenn.dev/volcane/articles/2a8de5d0cbf0f8",
+    "title": "AIエージェントは長い会話をどう覚える？ Dot・Muse・Gemini Context Hub",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-30T08:41:50+09:00",
+    "fetched_at": "2026-12-30T10:57:47+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "AIエージェントが長期の会話や過去の仕様を記憶するためのコンテキスト管理の設計手法について解説している。\nOpenAIやMetaの公開資料を読み解きつつ、チャットの分散を補う「Gemini Context Hub」の構築例を提示している。\nトークン上限というLLMの制約を克服し、エージェントの記憶と参照を効率化するためのアーキテクチャ設計に寄与する。",
+    "impact": "高度なAIエージェントや長期セッションを伴うRAGシステムのバックエンド設計において、コンテキスト管理の具体的な設計パターンとして活用できる。",
+    "tags": [
+      "Agent",
+      "LLM",
+      "RAG",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "ee6ed1fa8886",
+    "url": "https://zenn.dev/taichiendoh/articles/eval-sampling-knowledge-base-decay-detection",
+    "title": "公開前ゲートの次に要るのは「増え続けるものの定期採点」― SKILL.mdのeval設計を、自己増殖型ナレッジベースの劣化検知に転用する",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-30T06:13:24+09:00",
+    "fetched_at": "2026-12-30T10:57:47+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "ナレッジベースの自動拡張と、Anthropic公式skill-creatorのeval設計を組み合わせた品質維持の仕組みを論じる。\nAIが生成・更新するナレッジやスキルの質を維持するため、テストケースと判定グラダーによる自動評価サイクルを導入する。\n属人的な主観に頼らず、自動化されたテストと検証ハーネスによってAI生成コンテンツの品質を担保するアプローチを示す。",
+    "impact": "AIによるコード生成やドキュメント自動化パイプラインにおいて、継続的な品質保証と劣化検知の仕組みを構築する際の重要な示唆が得られる。",
+    "tags": [
+      "AISF",
+      "Evaluation",
+      "Testing",
+      "CodingAgent"
+    ]
+  },
+  {
+    "id": "2136e61bd7e3",
+    "url": "https://zenn.dev/evertonresende/articles/03630bab88341d",
+    "title": "防御的プロンプトから決定論的ハーネスへ：Claude Code・Stripe・OpenAIに共通する設計原則",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-30T02:24:18+09:00",
+    "fetched_at": "2026-12-30T10:57:47+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "長時間・並列のエージェント運用においてプロンプトの指示だけでは不変条件を維持できない課題を取り上げている。\nAnthropicのガイドに沿い、制御の重心をプロンプトからリポジトリ設定や決定論的なハーネス・実行環境へ移す設計原則を解説する。\nAI駆動開発における品質保証や統制を、属人的なプロンプトから仕組み化された環境へ移行する重要性を示している。",
+    "impact": "AIエージェントを活用した開発プロセスの自動化（AISF）において、予期せぬ動作を防ぎ品質を担保するためのガバナンス設計の必須知識となる。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Testing",
+      "Architecture"
+    ]
+  },
+  {
     "id": "7f0119e175e1",
     "url": "https://zenn.dev/sinonomelab202/articles/7c9e80810f871e",
     "title": "「測る器」が壊れていれば順位表は嘘をつく ── 独自LLMベンチマークの監査で潰した5つの罠と評価設計の到達点【第1部・完結】",
