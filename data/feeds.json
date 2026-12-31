@@ -1,5 +1,190 @@
 [
   {
+    "id": "3396455832de",
+    "url": "https://qiita.com/istb16/items/e116228a6f2bf195b59c",
+    "title": "AI コードレビューを 2 回流すなら、どのモデルの組み合わせがよいか実測で比較",
+    "source": "Qiita",
+    "source_type": "article",
+    "published": "2026-12-31T10:41:51+09:00",
+    "fetched_at": "2026-12-31T10:46:54+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "AIによるコードレビューを2回実施する場合のモデルの組み合わせによる効果を過去のPRデータで実測比較した。\n同じモデルを2回使うべきか、異なるモデルを組み合わせるべきかはモデルの特性によって異なることが判明した。\n実際の不具合検出データに基づき、品質保証プロセスにおける最適なAIパイプラインの構成を示唆している。",
+    "impact": "AI駆動開発やCI/CDパイプラインにおけるコードレビューの精度向上と、モデル選定の具体的な指針となる。",
+    "tags": [
+      "CodeReview",
+      "Testing",
+      "AISF",
+      "Evaluation"
+    ]
+  },
+  {
+    "id": "7eabb4b5dce3",
+    "url": "https://zenn.dev/hiroalchem/articles/e54743781321b7",
+    "title": "ローカルLLMの量子化、どこまで削って大丈夫？ 論文読み取りで Q8〜Q2 を比べた",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-31T10:14:59+09:00",
+    "fetched_at": "2026-12-31T10:46:54+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 4,
+    "summary": "Gemmaモデルを対象に、量子化の度合い（Q8からQ2まで）がタスク性能に与える影響を論文評価を通じて比較した。\n定番のQ4_K_M量子化が精度と効率のバランスにおいて依然として十分実用的であるという結果を示している。\nQ3以下では発行年などの細かい情報やタイトルの正確性が著しく低下する具体的な傾向が確認できる。",
+    "impact": "ローカル環境やオンデバイスへのLLM導入時において、モデルの軽量化と精度低下のトレードオフを適切に判断できる。",
+    "tags": [
+      "LocalLLM",
+      "Quantization",
+      "Research",
+      "Python"
+    ]
+  },
+  {
+    "id": "b712c759b280",
+    "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+    "title": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters",
+    "source": "AWS",
+    "source_type": "news",
+    "published": "2026-12-31T08:30:18+09:00",
+    "fetched_at": "2026-12-31T10:46:54+09:00",
+    "category": "AI情勢・トレンド",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "Amazon SageMaker AIの推論最適化レコメンデーション機能がHyperPodクラスターで利用可能になった。\n実際のトラフィックを用いて候補となるサービング構成をノード上でベンチマークし、結果をランキングする。\n評価完了後には、デプロイ即応型のKubernetesマニフェストを出力して効率的な運用を支援する。",
+    "impact": "LLMや生成AIの商用展開において、最適なインフラ構成の選定と検証工数を大幅に削減できる。",
+    "tags": [
+      "AWS",
+      "Cloud",
+      "Architecture",
+      "ML"
+    ]
+  },
+  {
+    "id": "4d9acd2bb04a",
+    "url": "https://zenn.dev/sodeyama/articles/tech-2026-ai-retrospective",
+    "title": "AIにコードを書かせていたら、年末にはゲームパッドでSoftware Factoryを操作していた【2026年振り返り】",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-31T07:45:59+09:00",
+    "fetched_at": "2026-12-31T10:46:54+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "社内で稼働する「Software Factory」により、AIが仕様策定から実装、テスト、レビューまでを自律的に遂行する環境が構築されている。\n開発者はゲームパッドやダッシュボードを通じてPRのマージやプロセスの検査・管理を行っている。\n決済や権限管理など重要な変更には人間が介在しつつ、大部分のコーディングプロセスが自動化されている。",
+    "impact": "AI駆動によるソフトウェア開発プロセスの完全自動化（AISF）の実運用における最先端の知見を提供し、開発組織の生産性とガバナンスのあり方に大きな示唆を与える。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "DevOps",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "292bf4b3ca38",
+    "url": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/",
+    "title": "Dropbox transforms product launch process with AWS Quick",
+    "source": "AWS",
+    "source_type": "news",
+    "published": "2026-12-31T01:32:47+09:00",
+    "fetched_at": "2026-12-31T10:46:54+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "DropboxがAWS Quickを活用し、製品ローンチの準備プロセスを自動化する事例について紹介している。\n非エンジニアチームが所有するAIパイプラインにより、20以上のシステムからの情報収集を効率化した。\n手作業で40時間かかっていたリリースノートやFAQの作成業務を大幅に削減することに成功した。",
+    "impact": "業務部門が自らAIパイプラインを構築・運用し、ドキュメント作成プロセスを自動化する具体的なユースケースとして参考になる。",
+    "tags": [
+      "Agent",
+      "AWS",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "7c5d89d2c9b9",
+    "url": "https://zenn.dev/yoshinn/articles/agentscope_introduction",
+    "title": "AgentScope 2.0 で始める AI エージェント管理入門",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-30T22:42:16+09:00",
+    "fetched_at": "2026-12-31T10:46:54+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "Alibaba系が開発するオープンソースのAIエージェント管理フレームワークAgentScope 2.0の解説である。\n単体のエージェント作成から、複数ユーザー・セッションで動作させる基盤までをカバーする。\nPythonを用いたエージェントシステムの構築・管理手法の基礎を提供する。",
+    "impact": "マルチエージェントシステムや業務向けAIエージェントの基盤構築・スケーリングを検討する際の技術選択肢として参考になる。",
+    "tags": [
+      "Agent",
+      "Python",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "ad381d120d82",
+    "url": "https://zenn.dev/aiworkcanvas/articles/broken-hook-says-no-error",
+    "title": "AI の見張りをわざと壊したら「エラーは出ていません」と返ってきた。足りなかったのは設定の1行",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2026-12-30T01:54:07+09:00",
+    "fetched_at": "2026-12-31T10:46:54+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "Claude Codeの危険なコマンド実行を阻止するフック機能において、見張りが壊れた際のエラー挙動の課題を指摘している。\nフックの設定に 'onFailure': 'block' の1行を追加しないと、見張りが停止した際にコマンドが素通りしてしまう危険性がある。\nコーディングエージェントを実務導入する際のセキュリティ統制や、安全装置のフェイルセーフ設定の重要性を実証している。",
+    "impact": "コーディングエージェントを安全に現場運用するための必須のセキュリティ設定として、直ちにチームの運用ルールに組み込むべき知見である。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Security",
+      "DevOps"
+    ]
+  },
+  {
+    "id": "42998fc41373",
+    "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+    "title": "Reuse Layer: What compounds when AI engineers leave the room",
+    "source": "AWS",
+    "source_type": "news",
+    "published": "2026-12-30T01:52:04+09:00",
+    "fetched_at": "2026-12-31T10:46:54+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "AIエンジニアがプロジェクトを離れた際にノウハウが失われる課題に対しReuse Layerのアーキテクチャを提案している。\nプロンプトやパイプライン、レビューなどの構築物を意図ベースで管理・再利用できるガバナンスドカタログの仕組みを解説している。\n人間とAIエージェントの両方が検証済みのビルディングブロックを効率的に活用できる基盤構築の実務知見を提供する。",
+    "impact": "AI開発やエージェント運用の属人化を防ぎ、組織的な資産としてプロンプトやパイプラインを再利用・ガバナンスするための有用な設計指針が得られる。",
+    "tags": [
+      "AISF",
+      "Agent",
+      "Architecture",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "61ba5cf5975a",
+    "url": "https://arxiv.org/abs/2612.46785",
+    "title": "REDKNOT-MLA: Cross-Prefix Deep-State Reuse for Multi-Agent Systems on DeepSeek-V4.1-Flash",
+    "source": "arXiv",
+    "source_type": "paper",
+    "published": "2026-12-30T00:20:04+09:00",
+    "fetched_at": "2026-12-31T10:46:54+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "マルチエージェント開発ワークフローにおけるクロスプレフィックスのディープステート再利用ランタイムを提案している。\n従来の正確なプレフィックスキャッシュでは共有できない重複トークンを効率化する仕組みを構築した。\nHuawei Ascendクラスター上で推論コストを大幅に削減しつつ精度を維持することに成功している。",
+    "impact": "大規模なマルチエージェント型AIソフトウェア開発環境における推論コスト削減とアーキテクチャ最適化の最先端知見が得られる。",
+    "tags": [
+      "AISF",
+      "Agent",
+      "Architecture",
+      "Research"
+    ],
+    "authors": [
+      "Yang Liu",
+      "Junhao Hu",
+      "Hongyan Chen",
+      "Huayi Jin",
+      "Canhui Chen"
+    ]
+  },
+  {
     "id": "7ffaf5f7f3f9",
     "url": "https://qiita.com/wjsghk7664/items/3a7ad311bfb5d5a92660",
     "title": "NVLink なしの 2× RTX 3090 (PCIe 4.0) で TP=2 が PP=2 を全項目で上回った話（All-Reduce 156→104 回削減と 2× A6000 NVLink 実測比較）",
