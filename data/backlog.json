@@ -1688,5 +1688,366 @@
       ]
     },
     "evaluated_at": "2026-12-31T10:46:54+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.48999",
+      "title": "Reprise: Adapting Post-Trained Reasoning Language Models for Looping",
+      "published": "2026-12-31T03:00:00+09:00",
+      "authors": [
+        "Miles Williams",
+        "Rui Li",
+        "Young D. Kwon",
+        "Stylianos I. Venieris"
+      ],
+      "source": "arXiv",
+      "source_type": "paper",
+      "id": "fcf482f3d707"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "既存の事後学習済み推論モデルをループ型モデルへ変換する手法Repriseを提案している。\nループ残差の注入と初期方策の蒸留を組み合わせることで、モデルサイズを増やさずに計算深度を拡張する。\n多様な推論ベンチマークにおいてQwen3の各モデルを上回る精度向上を達成している。",
+      "impact": "オンデバイスや小型モデルにおいて、パラメータ数を増やさずに推論能力を大幅に引き上げるための有力な手法として、モデル軽量化設計に応用できる。",
+      "tags": [
+        "LocalLLM",
+        "PostTraining",
+        "Research",
+        "LLM"
+      ]
+    },
+    "evaluated_at": "2027-01-01T10:57:56+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/neoai/articles/2832d92c146f4b",
+      "title": "2026年、オンプレミスLLMは実務で使えるまでに進化した",
+      "published": "2026-12-31T17:23:38+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "044c3d76f263"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "2026年における社内GPUでのオンプレミスLLMの進化と実務適用の状況を振り返る記事である。\nセキュリティやプライバシー、トークンコストの課題に対応するためオープンモデルの導入が進んでいる。\n30Bの中型オープンモデルの性能がクラウド上の大規模モデルに匹敵するレベルに達していることを示している。",
+      "impact": "コスト削減やデータガバナンスの観点からオンプレミスLLMの導入を検討する企業にとって、現在のオープンモデルの実用性を評価する基準となる。",
+      "tags": [
+        "LocalLLM",
+        "LLM",
+        "Security"
+      ]
+    },
+    "evaluated_at": "2027-01-01T10:57:56+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.49042",
+      "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
+      "published": "2026-12-31T03:24:34+09:00",
+      "authors": [
+        "Zihan Chen",
+        "Di Zhu",
+        "Zixuan Li",
+        "Lei Nico Zheng"
+      ],
+      "source": "arXiv",
+      "source_type": "paper",
+      "id": "93b51873036a"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "LLMベースのAIエージェントが不明確な要求に対して提示する曖昧さ解消の質問に対するユーザーの回答傾向を分析している。\n開発者や一般ユーザーがエージェントの提示する選択肢の最初の項目を受け入れる割合や独自の回答を入力する傾向を明らかにしている。\nシミュレートされたユーザーモデルの偏りを指摘し、開発プロセスの評価において適切なベースラインを設定することを提案している。",
+      "impact": "AI駆動開発においてコーディングエージェントが開発者と対話する際のインタラクション品質や、エージェントの評価手法を改善するための重要な示唆を与える。",
+      "tags": [
+        "Agent",
+        "CodingAgent",
+        "Evaluation",
+        "Research"
+      ]
+    },
+    "evaluated_at": "2027-01-01T10:57:56+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.48743",
+      "title": "GGUFlash: An Inference Engine for Fast, Lossless Speculative Decoding of Quantized GGUF LLMs",
+      "published": "2026-12-31T01:09:42+09:00",
+      "authors": [
+        "Chi Liu",
+        "Xin Chen",
+        "Yuchuan Weng",
+        "Srinivasan Manoharan"
+      ],
+      "source": "arXiv",
+      "source_type": "paper",
+      "id": "f8b0e2716d7e"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 5,
+      "summary": "量子化されたGGUFモデル向けに高速でロスレスな推論を実現するCUDA推論エンジンGGUFlashを提案している。\nロード時のINT8重み再パッキングや行不変リダクション、リカレント状態のロールバック機構を組み込んでいる。\nNVIDIA H100環境において標準的なllama.cppを大きく上回る高速化をトークン一致を維持したまま達成している。",
+      "impact": "オープンウェイトモデルのローカル推論およびサーバーデプロイにおいて、メモリ帯域のボトルネックを解消し実用的なスループットを大幅に向上させる基盤技術となる。",
+      "tags": [
+        "LocalLLM",
+        "Quantization",
+        "LLM",
+        "Tool"
+      ]
+    },
+    "evaluated_at": "2027-01-01T10:57:56+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/aifacwac/articles/bc3d68a6c29a83",
+      "title": "48GiB GPUで30B級QLoRAはどこまで回るか — Qwen3-32B NF4のVRAM・速度を実測",
+      "published": "2027-01-01T07:45:48+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "227d71dbee9b"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "48GiB GPU環境においてQwen3-32BのNF4 QLoRAが正常に完走することを実証している。\nピークのVRAM消費量は約26.71GiBに収まり、seq 2048でもOOMが発生しないことを確認した。\n100万トークン学習の時間や消費電力が具体的に計測されており、実務でのローカル学習の参考になる。",
+      "impact": "コンシューマー向けまたはミドルレンジの48GiB GPUで中規模LLMのファインチューニングを行う際の現実的なコストとVRAM見積もりの目安として活用できる。",
+      "tags": [
+        "LocalLLM",
+        "Quantization",
+        "LLM",
+        "Python"
+      ]
+    },
+    "evaluated_at": "2027-01-01T10:57:56+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.48948",
+      "title": "When a Second Look Helps Tool-Using Agents: Timing and Information in Pre-Execution Checks",
+      "published": "2026-12-31T02:37:30+09:00",
+      "authors": [
+        "Yiming Liu",
+        "Ziyue Zhang",
+        "Kepeng Zhou",
+        "Xin Yu",
+        "Chongle Pan"
+      ],
+      "source": "arXiv",
+      "source_type": "paper",
+      "id": "7394e6d66904"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 5,
+      "summary": "ツール利用型エージェントにおける事前実行チェック（セカンドルック）のタイミングと情報の効果を実験的に検証している。\nエラー発生前の一切情報がないチェックでも成功率が向上し、環境からのエラーメッセージを事前に見せることが有効であることを示した。\n検証結果に基づいて構築したチェック機構により、各種ベンチマークにおけるタスク成功率の大幅な向上を確認している。",
+      "impact": "コーディングエージェントやツール利用型エージェントの検証ハーネス（Verification Harness）や品質保証パイプラインを高度化するうえで、極めて実用的な設計指針を提供する。",
+      "tags": [
+        "Agent",
+        "Evaluation",
+        "AISF",
+        "Testing"
+      ]
+    },
+    "evaluated_at": "2027-01-01T10:57:56+09:00"
+  },
+  {
+    "item": {
+      "url": "https://arxiv.org/abs/2612.48737",
+      "title": "OpenPerspectiveAPI: Open Distillations of the Perspective API",
+      "published": "2026-12-31T01:07:51+09:00",
+      "authors": [
+        "Hewen Xu",
+        "Joel Mire",
+        "Maarten Sap"
+      ],
+      "source": "arXiv",
+      "source_type": "paper",
+      "id": "db5e9ab19803"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "終了予定のPerspective APIを代替するため、その出力を蒸留したオープンウェイトモデル「OpenPerspectiveAPI」を公開している。\n多様なデータセットから構築した大規模データで140Mパラメータのモデルを訓練し、元のAPIと同等の予測精度を達成している。\n複数言語やドメインにおける性能評価の結果とともに、Hugging Faceでのモデル公開やAPIラッパーの提供について述べている。",
+      "impact": "商用APIのシャットダウンに備えたローカルでの有害性検知・テキスト属性評価システムの構築や、モデル蒸留の好事例として活用できる。",
+      "tags": [
+        "LocalLLM",
+        "Research",
+        "LLM",
+        "Python"
+      ]
+    },
+    "evaluated_at": "2027-01-01T10:57:56+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/sk8jp/articles/baea906ebb8f50",
+      "title": "AI がレビューしているからバグは無い、と思っていた。コード全体から不具合を探す Claude Code のスキルを作った",
+      "published": "2027-01-01T01:11:05+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "c06e464af6ab"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "AIによるコード生成・レビュー体制を過信した結果生じる、脆弱性以外の不具合や機能不備の見落としについて論じている。\nClaude Codeを活用してコード全体から不具合を網羅的に探すためのカスタムスキルを作成した事例を紹介している。\nAI駆動開発において、自動レビューツールだけでは捉えきれないバグを発見するための実践的なアプローチを提示している。",
+      "impact": "AIソフトウェアファクトリーにおけるコードレビューの限界を補い、AI生成コードの品質保証やガバナンスを強化する具体的な開発ノウハウとして役立つ。",
+      "tags": [
+        "CodingAgent",
+        "CodeReview",
+        "AISF",
+        "Testing"
+      ]
+    },
+    "evaluated_at": "2027-01-01T10:57:56+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/wjsghk7664/articles/e5605c23058ba5",
+      "title": "RTX 3060 12GB (WDDM) で 30B Dense を 3-Way＋INT4 で 1,071 tok/s にした話",
+      "published": "2026-12-31T14:36:59+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "f114d9f30884"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "RTX 3060 12GBのWindows環境という制限されたハードウェア上で30B Denseモデルの実行検証を行った。\n3-Way分割とINT4量子化を組み合わせることで、実用的な推論速度とメモリ効率を達成している。\nローカル環境での大規模モデル運用におけるパフォーマンスチューニングの具体的な手法と効果を示している。",
+      "impact": "リソースが限られたオンデバイス環境やローカル環境において、大型モデルを効率的に動作させるためのハードウェア最適化手法の参考になる。",
+      "tags": [
+        "LocalLLM",
+        "Quantization",
+        "ML"
+      ]
+    },
+    "evaluated_at": "2027-01-01T10:57:56+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/mtk0/articles/local-llm-gguf-backdoor-measures",
+      "title": "ローカルLLMのモデルに仕込まれるバックドアを調べてみた（GGUFのセキュリティ対策メモ）",
+      "published": "2027-01-01T04:55:30+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "2403955a857b"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "ローカルLLMのモデルファイル（GGUF等）に仕込まれるバックドアの潜在的リスクについて調査を行っている。\nチャットテンプレートや重みデータ、追加コードなど脅威が潜む箇所と、公開リポジトリの調査事例をまとめている。\n外部からオープンウェイトモデルを取得して運用する際のセキュリティ対策の重要性を喚起している。",
+      "impact": "社内やローカル環境でオープンソースのモデルやGGUFファイルを利用する際のセキュリティ評価やガバナンス体制の構築に直結する。",
+      "tags": [
+        "Security",
+        "LocalLLM",
+        "AISF"
+      ]
+    },
+    "evaluated_at": "2027-01-01T10:57:56+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/amu_lab/books/brainmaxxing-guide",
+      "title": "brainmaxxing 完全ガイド — Claude Code に同じ訂正を二度しないための導入と運用",
+      "published": "2027-01-01T07:57:15+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "d7dd4111fafc"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "Claude Code向けにセッションをまたいだ記憶の永続化と最適化を行うツール群の導入および運用法を解説している。\nhookやコマンドを活用して記憶を管理・整理し、同じ指示の繰り返しを防止する仕組みを検証している。\n開発エージェントのコンテキスト管理と生産性向上のための高度な運用プラクティスを提供している。",
+      "impact": "コーディングエージェントのコンテキスト効率を高め、開発チーム全体でAIの学習・運用コストを削減するための知見が得られる。",
+      "tags": [
+        "AISF",
+        "CodingAgent",
+        "Productivity",
+        "Tool"
+      ]
+    },
+    "evaluated_at": "2027-01-01T10:57:56+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/tamon_it_lab/articles/38026a0bcf7417",
+      "title": "安いAIでモデルは作れた。でも間違い探しは任せきれない【実用化検証・後編】",
+      "published": "2026-12-31T10:57:54+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "ae29849c29b7"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "AIにドメイン駆動設計（DDD）の設計書や一覧作成を任せた際の実用化検証の後編記事。\nたたき台としては有用である一方、人間による確認や厳密な指示調整が不可欠であると結論づけている。\nAI生成物の品質評価と、実務導入における人間によるレビューの重要性を具体的に示している。",
+      "impact": "上流工程へのAI導入における品質保証の限界と、エンジニアによる適切なレビュー体制の必要性を確認できる。",
+      "tags": [
+        "AISF",
+        "CodeReview",
+        "Productivity"
+      ]
+    },
+    "evaluated_at": "2027-01-01T10:57:56+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/mtk0/articles/local-llm-web-vulnerability-scanner",
+      "title": "中国系攻撃グループの手口をもとに、ローカルLLMで動くWebアプリ脆弱性診断ツールを作ってみた",
+      "published": "2027-01-01T03:00:19+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "37dc4889c91d"
+    },
+    "triage": {
+      "category": "ローカルLLM",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "中国系攻撃グループの手口を参考に、ローカルLLMを活用したWebアプリ脆弱性診断ツールを自作した記録。\n従量課金を気にせず自律的に診断を繰り返せるよう、ローカルLLMを組み込んだ設計コンセプトを採用している。\n攻撃者の手法を取り入れた自動診断ツールの構築と、ローカルLLMの実務的な活用可能性を示している。",
+      "impact": "ローカルLLMを活用した自律的なセキュリティテストや脆弱性診断ツールの構築アプローチを学べる。",
+      "tags": [
+        "LocalLLM",
+        "Security",
+        "Agent"
+      ]
+    },
+    "evaluated_at": "2027-01-01T10:57:56+09:00"
+  },
+  {
+    "item": {
+      "url": "https://zenn.dev/phi_proto_lab/articles/5a07362d02530f",
+      "title": "最上位LLMが見逃す2つの罠（.resolve()とallow_reuse_address）—Clean-Room監査検証",
+      "published": "2027-01-01T02:54:21+09:00",
+      "source": "Zenn",
+      "source_type": "article",
+      "id": "66aa4d7578e0"
+    },
+    "triage": {
+      "category": "AISF・ガバナンス",
+      "priority_flag": "MUST_WATCH",
+      "relevance_score": 4,
+      "summary": "AIエージェントにコードのセキュリティチェックを行わせる際、生コードをそのまま投げるだけでは脆弱性を見逃す危険性を指摘している。\n最上位モデルであっても標準ライブラリの既定値の想起漏れや、巧妙な防御コードの誤認が発生することが検証されている。\nクリーンルーム監査検証などの構造的なアプローチを組み合わせることで、AI生成コードの品質保証とセキュリティ統制を高める知見を提供している。",
+      "impact": "AIによるコード生成・レビューを実務適用する際、プロンプトの渡し方や人間による検証プロセス（検証ハーネス）の重要性と、具体的なセキュリティ上の注意点を理解できる。",
+      "tags": [
+        "CodingAgent",
+        "Testing",
+        "CodeReview",
+        "Security"
+      ]
+    },
+    "evaluated_at": "2027-01-01T10:57:56+09:00"
   }
 ]
