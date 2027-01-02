@@ -3730,5 +3730,253 @@
   {
     "url": "https://zenn.dev/yamamotoxqx/articles/8b98df44c6b946",
     "seen_at": "2027-01-01T10:57:56+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/taichiendoh/articles/ai-coding-agent-gate-placement-kill-switch-design",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.42458",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/kojisumiyoshi/articles/ai-review-failures-not-repeated",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/tamon_it_lab/articles/31d22a4022d6bd",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.42349",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.41870",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/kojisumiyoshi/articles/ai-review-loop-when-to-stop",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.42292",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/kuu_dqx/articles/legacy-site-mobile-css-pixel-proof",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/yasur34/articles/f89db02113fdfd",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/daishiro/articles/vsat-vs-cloudflare-audit",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/m45r40w/articles/cloudflare-terraform-import-dmarc-dkim",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/yasur34/articles/68691e67be9d3f",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/purple_maple/articles/agent-sprite-forge-v110-windows-audit-2026",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/maruhana/articles/local-sql-reader-suggestions",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/warrobotsxyz/articles/ollama-num-ctx-speed",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/lecto/articles/0997415e7a47f2",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/hyuunyackman/articles/harness-basics",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/laiken/articles/20261228-tech-watch",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/localai_lab/articles/minicpm5-15b-a2-5b-vram-6gb",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/sinonomelab202/articles/f50709a9ed7238",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/getapipro/articles/4cd470151e82d6",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.45209",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.44975",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/yamk/articles/ai-coding-2026-retrospective",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.45092",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.44586",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://qiita.com/hxbot-mercywang/items/caaa7c8eaffa2cbc83e1",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.44951",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.44510",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/sui_ai_lab/articles/6f0cdaf2127599",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://qiita.com/fukukei23/items/522f7fa3adfe26411e73",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/xblacktea/articles/488d548ee56204",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/ryoushi_s/articles/33542531b42148",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/tottoko_hamu/articles/2026-12-20-154100",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/daisuke7/articles/d57c57c976183f",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/yuuichie/articles/757bb4d890b049",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://kn.itmedia.co.jp/kn/article/2612/30/2000004446/",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/perdurant_tech/articles/same-model-different-providers",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/hyuunyackman/articles/agents-md-basics",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://kn.itmedia.co.jp/kn/article/2612/30/2000004447/",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/asagi_lab/articles/ai-judgment-yardstick-prompts",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/stock_inc/articles/ai-employee-disposable-session",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://zenn.dev/vptensor35/articles/dc1f29b8a824bf",
+    "seen_at": "2027-01-02T11:02:33+09:00"
+  },
+  {
+    "url": "https://www.itmedia.co.jp/business/articles/2701/02/news002.html",
+    "seen_at": "2027-01-02T11:03:12+09:00"
+  },
+  {
+    "url": "https://qiita.com/vivoje/items/bec094ac8ca9a06d1446",
+    "seen_at": "2027-01-02T11:03:12+09:00"
+  },
+  {
+    "url": "https://atmarkit.itmedia.co.jp/ait/articles/2701/02/news005.html",
+    "seen_at": "2027-01-02T11:03:12+09:00"
+  },
+  {
+    "url": "https://zenn.dev/paxdare_labo/articles/coffee-ai-unit-price",
+    "seen_at": "2027-01-02T11:03:12+09:00"
+  },
+  {
+    "url": "https://zenn.dev/kurikinton/articles/9e9ee370eab245",
+    "seen_at": "2027-01-02T11:03:12+09:00"
+  },
+  {
+    "url": "https://qiita.com/xdaily/items/b370628b3aee4f9e0d80",
+    "seen_at": "2027-01-02T11:03:12+09:00"
+  },
+  {
+    "url": "https://zenn.dev/yuki_h_94/articles/decision-layer-app-03-learning-from-records",
+    "seen_at": "2027-01-02T11:03:12+09:00"
+  },
+  {
+    "url": "https://zenn.dev/geocheck_tech/articles/geocheck-vol4",
+    "seen_at": "2027-01-02T11:03:12+09:00"
+  },
+  {
+    "url": "https://qiita.com/babyllm-ai2026/items/2d4f6a78178bbc77c1cb",
+    "seen_at": "2027-01-02T11:03:12+09:00"
+  },
+  {
+    "url": "https://zenn.dev/autoenglab/articles/azure-devops-ai-agent-pr-checks",
+    "seen_at": "2027-01-02T11:03:12+09:00"
+  },
+  {
+    "url": "https://zenn.dev/hushed_lantern/articles/19c59ba17018e2",
+    "seen_at": "2027-01-02T11:03:12+09:00"
+  },
+  {
+    "url": "https://zenn.dev/ai_biz/articles/20260528060151",
+    "seen_at": "2027-01-02T11:03:12+09:00"
+  },
+  {
+    "url": "https://zenn.dev/ryuji_itoigawa/articles/c69ab7e3c8e808",
+    "seen_at": "2027-01-02T11:03:12+09:00"
+  },
+  {
+    "url": "https://zenn.dev/shinyahayakawa/articles/799e38e0849ed2",
+    "seen_at": "2027-01-02T11:03:12+09:00"
+  },
+  {
+    "url": "https://zenn.dev/hiroyamayu/articles/ai-nas-running-cost",
+    "seen_at": "2027-01-02T11:03:12+09:00"
   }
 ]

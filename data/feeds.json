@@ -1,5 +1,191 @@
 [
   {
+    "id": "7e6e3f48f539",
+    "url": "https://zenn.dev/ai_jikkencho/articles/ai-agent-holdout-zip-reverify",
+    "title": "AIエージェントの自己申告テストを信用しない：holdout非開示＋ZIP展開再検証の作り方",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2027-01-02T09:20:35+09:00",
+    "fetched_at": "2027-01-02T11:03:12+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "AIエージェントの自己申告テストを信用せず、ハードコードや境界値の破壊を防ぐ検証機構の構築法を解説している。\n原本不変・非公開ホールドアウト・AST検査・ZIP展開再検証の4段階からなるPythonスクリプトを提示している。\nAIによるコード修正の品質を担保し、信頼性の高い自動化パイプラインを実現するための実装例を示す。",
+    "impact": "AIコーディングエージェントの成果物を人間が過度に信頼するリスクを防ぎ、強固な検証ハーネスを構築する実務に直結する。",
+    "tags": [
+      "CodingAgent",
+      "Testing",
+      "AISF",
+      "Python"
+    ]
+  },
+  {
+    "id": "e95e6495008e",
+    "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+    "title": "2026 in LLMs: The year of tools in a loop",
+    "source": "Simon Willison",
+    "source_type": "article",
+    "published": "2027-01-02T08:58:18+09:00",
+    "fetched_at": "2027-01-02T11:03:12+09:00",
+    "category": "AI情勢・トレンド",
+    "priority_flag": "NORMAL",
+    "relevance_score": 5,
+    "summary": "2026年のLLM業界の主要なトレンドを総括し、ループ型ツール利用の定着を指摘している。\nコーディングエージェントの実用化によりソフトウェア開発の現場が大きく変容した。\nオープンウェイトモデルの追従やエージェントの進化など多角的な動向をまとめている。",
+    "impact": "AIエンジニアやITコンサルタントがAI業界の大きな地殻変動と技術的到達点を俯瞰し、次年度の戦略を立てるための必須の知見となる。",
+    "tags": [
+      "Agent",
+      "CodingAgent",
+      "LLM",
+      "Research"
+    ]
+  },
+  {
+    "id": "50fa5b329613",
+    "url": "https://zenn.dev/bytekiln/articles/e1ee74c1923306",
+    "title": "Claude Code の作業を途中から再開する：tasks.md と2つの hook",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2027-01-02T05:23:48+09:00",
+    "fetched_at": "2027-01-02T11:03:12+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "Claude Codeでの長期作業においてコンテキスト上限による中断やリセットを防ぐ手法を解説している。\n現在地をファイル（tasks.md）に保持し、SessionStart等のhookで自動読み込みさせる。\n会話のやり直しを防ぎ、セッションをまたいだ効率的なエージェント運用を実現できる。",
+    "impact": "コーディングエージェントを使った長時間の開発作業において、文脈の消失を防ぎ生産性を維持する実践的なノウハウとして活用できる。",
+    "tags": [
+      "Agent",
+      "CodingAgent",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "9674627c56e2",
+    "url": "https://zenn.dev/wireharbor/books/multi-agent-orchestration-guide",
+    "title": "AI 開発チームを統括する — マルチエージェント並列オーケストレーション実践設計",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2027-01-02T05:23:25+09:00",
+    "fetched_at": "2027-01-02T11:03:12+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "複数のAIエージェントを安全に並列稼働させるための実践的な設計ガイドラインである。\nCoordinatorやWorker等の3役分離やgit worktreeによる隔離手法を解説している。\n暗黙的なMemoryの廃止や二段レビュー機構など、大規模改修を安全に完走させる仕組みを提示する。",
+    "impact": "複数エージェントによる自律的なソフトウェア開発を実務導入する際、ガバナンスや競合を防ぐアーキテクチャの標準的な参考資料となる。",
+    "tags": [
+      "Agent",
+      "AISF",
+      "CodingAgent",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "8b9b33297894",
+    "url": "https://zenn.dev/wireharbor/articles/retiring-implicit-agent-memory",
+    "title": "AI コーディングエージェントの暗黙「memory」を捨てて、正本台帳と Playbook に分離した理由",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2027-01-02T05:23:13+09:00",
+    "fetched_at": "2027-01-02T11:03:12+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "AIコーディングエージェントの自動記憶（Memory）機能の運用における課題と限界を論じている。\n暗黙的なメモリ蓄積がコンテキストの汚染や意図しない挙動を引き起こす問題点を指摘する。\n暗黙メモリを廃止し、正本台帳とPlaybookへ明示的に分離する運用設計を提案している。",
+    "impact": "開発組織でコーディングエージェントを標準化・スケールさせる際、プロンプトや文脈管理のガバナンス体制構築に直結する知見である。",
+    "tags": [
+      "AISF",
+      "CodingAgent",
+      "Productivity",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "9b0bbcd0ccc4",
+    "url": "https://zenn.dev/wireharbor/articles/ai-agent-rule-budget-architecture",
+    "title": "CLAUDE.md が 500 行を超えて AI が守らなくなった話 — ルール分割とコンテキスト予算の設計",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2027-01-02T05:23:13+09:00",
+    "fetched_at": "2027-01-02T11:03:12+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "AIコーディング用のルールファイルが500行を超えた際にAIが指示を無視し始める現象と対策を論じている。\n長期運用でルールの追記を続けた結果コンテキストが肥大化し、品質統制が破綻する課題を指摘している。\nルールファイルの分割やコンテキスト予算の設計による、コーディングエージェントの統制維持手法を提示する。",
+    "impact": "コーディングエージェントを組織導入する際のプロンプト・ルール管理のベストプラクティスとして極めて示唆に富む。",
+    "tags": [
+      "CodingAgent",
+      "AISF",
+      "Productivity",
+      "Evaluation"
+    ]
+  },
+  {
+    "id": "a3174a3e9a64",
+    "url": "https://zenn.dev/ai_shihan/articles/6a7aaeb1883c5a",
+    "title": "AIが手順書に数行足したら、後ろの41行が途中にも複製された —— replace の置換文字列は $' を展開する",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2027-01-02T04:44:38+09:00",
+    "fetched_at": "2027-01-02T11:03:12+09:00",
+    "category": "エージェント・開発",
+    "priority_flag": "NORMAL",
+    "relevance_score": 4,
+    "summary": "Claude Codeを用いた手順書自動編集の際、JavaScriptのreplaceメソッドの仕様に起因するバグ事例を扱っている。\n置換文字列内の特殊パターンにより意図しない文字列の複製が発生した原因と回避策を解説している。\nAIが生成したコードやスクリプトを実務適用する際に潜む言語仕様の罠と対策を共有する。",
+    "impact": "コーディングエージェントを活用したファイル自動編集タスクにおいて、意図しない破壊的変更を防ぐための注意点となる。",
+    "tags": [
+      "CodingAgent",
+      "Tool",
+      "Backend",
+      "Productivity"
+    ]
+  },
+  {
+    "id": "e2f9f7f8e621",
+    "url": "https://zenn.dev/neuroboy/articles/neuroboy-9b-lora-cartridge-mcp",
+    "title": "Qwen3.5-9B + 32MB LoRAを5msで切り替えるローカルAIとClaude Code向け無料MCPサーバーを作った",
+    "source": "Zenn",
+    "source_type": "article",
+    "published": "2027-01-01T13:45:06+09:00",
+    "fetched_at": "2027-01-02T11:03:12+09:00",
+    "category": "ローカルLLM",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "Apple Silicon上で1つのベースコアを常駐させ、専門タスク用のLoRAカートリッジを高速に切り替えるシステムを開発した。\n約32MBのLoRAを5ms未満で動的に差し替えることで、重いモデルの再ロード待ち時間を解消している。\nClaude CodeやCursorからAPIキー不要で利用できる無料のMCPサーバーとして実装されている。",
+    "impact": "ローカル開発環境におけるマルチタスクAIの効率化や、オンデバイス環境での動的なモデルアダプテーションの優れた実装パターンを提供する。",
+    "tags": [
+      "LocalLLM",
+      "Quantization",
+      "Tool",
+      "Architecture"
+    ]
+  },
+  {
+    "id": "34e5f66a0dca",
+    "url": "https://arxiv.org/abs/2612.51150",
+    "title": "Can We Catch Silent Handoff Failures in Agent Teams Before Code Exists? A Metamorphic Testing Approach",
+    "source": "arXiv",
+    "source_type": "paper",
+    "published": "2027-01-01T03:51:02+09:00",
+    "fetched_at": "2027-01-02T11:03:12+09:00",
+    "category": "AISF・ガバナンス",
+    "priority_flag": "MUST_WATCH",
+    "relevance_score": 5,
+    "summary": "マルチエージェント開発における中間成果物の引き継ぎミスをコード生成前に検知する手法を提案している。\nメタモルフィックテストを用いたGraphMetaフレームワークにより、上流のサイレント障害を特定する。\n実験の結果、下流でのSQL失敗予測やモジュール不具合の検出において高い効果を示した。",
+    "impact": "複数エージェントによる自動ソフトウェア開発（AISF）の品質保証や、中間インターフェースの検証メカニズムとして実務への応用が期待できる。",
+    "tags": [
+      "AISF",
+      "Agent",
+      "Testing",
+      "Evaluation"
+    ],
+    "authors": [
+      "Ruiyang Huang",
+      "Chenxi Wang",
+      "Lei Wei",
+      "Fengrui Liu",
+      "Haoyu Wang"
+    ]
+  },
+  {
     "id": "8bbf61855bc3",
     "url": "https://qiita.com/ioniq7/items/e4bdf21db2470ca6832a",
     "title": "AIが勝手にAGENTS.mdを書き換え作業を拒否？Opus 5.5の過剰なライセンス監査と実務の防衛策",
